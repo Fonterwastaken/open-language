@@ -23,8 +23,8 @@ bounded lifecycle, and see exactly what the system accepts and refuses.
 ## 1. Install and verify (fresh checkout)
 
 ```sh
-git clone https://github.com/Fonterwastaken/open-language-oss.git
-cd open-language-oss
+git clone https://github.com/Fonterwastaken/open-language-public.git
+cd open-language-public
 npm ci
 npm test
 ```

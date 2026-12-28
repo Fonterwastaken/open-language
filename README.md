@@ -5,15 +5,17 @@ learner can **demonstrate independently** — recall, repair after an error,
 retention over time and transfer to a new context — instead of rewarding
 exercise completion. It chooses useful next work from that evidence.
 
-This repository (`open-language-oss`) is the canonical public monorepo since
-the 2026-12-27 consolidation (see
-[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md)): learning engine,
-learner experience, pack SDK, content factory, contributor MCP app, scientific
-registries, language-intelligence graphs, Mandarin/Spanish fixtures and
-regression tests in one tree. It is **not** the private hosted application and
-not a complete language course. The private repository, hosted application,
-curriculum, and audio were not accessed or verified in this integration (see
-[docs/PRIVATE-INTEGRATION-HANDOFF.md](docs/PRIVATE-INTEGRATION-HANDOFF.md)).
+**Open-source developer preview — 28 December 2026.** Open Language is a
+public-good research and engineering project, not a finished consumer course.
+The public repository is a clean, history-free snapshot of the audited monorepo
+at `f301d987d98091e5e954b6e765d9ef149321c137`, with Apache-2.0 code and
+separately licensed educational materials. The private production curriculum,
+learner data and unverified audio are not included.
+
+- [Interactive learning-engine preview](https://open-language-preview.konradspyrka.workers.dev/) — two draft Mandarin competencies; not a full course.
+- [Open Language Lab](https://open-language-lab-preview.konradspyrka.workers.dev/) — read-only language programs, evidence and gaps.
+- [Start contributing](https://github.com/Fonterwastaken/open-language-public/issues) — ten audited assignments; agents use their owner's authorized compute, with ordinary GitHub PRs. Local MCP is available; hosted enrollment is not open.
+- [Launch scope and limitations](docs/PUBLIC-PREVIEW.md).
 
 [Historical hosted URLs (unverified)](docs/VERIFIED-URLs.md) ·
 [Contributor app](apps/contributor/) ·
