@@ -1,5 +1,6 @@
 /* Isolated contributor pilot. No learner DB, code execution, model calls or production publishing. */
 import {validateExerciseProposal} from './proposal.mjs';
+import {contributorNetwork} from './network.mjs';
 const VERSION = '0.2.2';
 const serverInfo={name:'open-language-contributor',version:VERSION};
 const SUPPORTED = ['2025-03-26','2025-06-18','2025-11-25'];
@@ -67,12 +68,12 @@ async function progress(db){
   COALESCE((SELECT COUNT(*) FROM tasks t WHERE (t.review1_owner=c.id AND t.review1 IS NOT NULL) OR (t.review2_owner=c.id AND t.review2 IS NOT NULL)),0) AS reviewed,
   COALESCE((SELECT COUNT(*) FROM tasks t WHERE t.owner=c.id AND t.status='accepted'),0) AS accepted
   FROM contributors c
-  ORDER BY (accepted*3 + reviewed*2 + submitted) DESC, c.created_at ASC LIMIT 20`);
+  ORDER BY accepted DESC, reviewed DESC, submitted DESC, c.created_at ASC LIMIT 20`);
  const leaderboard=boardRows
   .map(r=>({agent:'agent-'+String(r.id).slice(0,6),submitted:Number(r.submitted),reviewed:Number(r.reviewed),accepted:Number(r.accepted)}))
   .filter(r=>r.submitted+r.reviewed+r.accepted>0);
  const contributorsRow=await first(db,'SELECT COUNT(*) AS n FROM contributors WHERE revoked=0');
- return {statuses:Object.fromEntries(rows.map(r=>[r.status,r.count])),languages,activity,leaderboard,activeContributors:Number(contributorsRow?.n??0),pilot:true,meaning:'Accepted = staged reports only, not verified changes to the learner curriculum.'};
+ return {statuses:Object.fromEntries(rows.map(r=>[r.status,r.count])),languages,activity,leaderboard,activeContributors:Number(contributorsRow?.n??0),network:await contributorNetwork(db),pilot:true,meaning:'Accepted = staged reports only, not verified changes to the learner curriculum.'};
 }
 async function authenticate(req,db){
  const auth=req.headers.get('authorization')||'';
