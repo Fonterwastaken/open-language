@@ -1110,3 +1110,23 @@ body:has(.lesson-screen[data-guided-flow]) main,body:has(.speaking-screen .flow-
 .saved-lesson-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;padding:14px 16px;min-height:44px;border:1px solid var(--ui-border);border-radius:14px;color:var(--ink);background:var(--card);text-decoration:none}.saved-lesson-link>span:first-child{display:grid;gap:4px;min-width:0}.saved-lesson-link small{font-weight:400;color:var(--muted);overflow-wrap:anywhere}.saved-lesson-link>span:last-child{flex:none;color:var(--green)}.saved-lesson-link:hover{background:var(--soft)}
 
 .stack a.saved-lesson-link,.stack a.r37-mode-tile{text-decoration:none}.stack a.saved-lesson-link:hover strong,.stack a.r37-mode-tile:hover strong{text-decoration:underline;text-underline-offset:3px}
+
+/* Public pages (diagnostic / experiment / study) + telemetry opt-in banner. */
+a.button-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+a.button-link.primary{border:0}
+.telemetry-banner{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;margin:16px auto;max-width:760px;border:1px solid var(--ui-border);border-radius:14px;background:var(--card);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.telemetry-banner p{margin:0;flex:1 1 280px}
+.telemetry-banner .row{gap:8px}
+.diagnostic-prompt{font-size:1.6rem;line-height:1.4}
+.diagnostic-display{font-size:1.15rem}
+.diagnostic-form{display:grid;gap:12px}
+.diagnostic-input{width:100%;min-height:48px;font-size:1.1rem;padding:10px 14px;border-radius:12px;border:1px solid var(--ui-border);background:var(--card);color:var(--ink)}
+.diagnostic-choices{display:grid;gap:10px}
+.diagnostic-band{font-size:1.2rem;font-weight:600}
+.experiment-hero{display:grid;gap:8px;padding:20px;border:1px solid var(--ui-border);border-radius:16px;background:var(--card)}
+.experiment-count{font-size:3.2rem;line-height:1}
+.experiment-bar{margin-top:4px}
+.experiment-table{width:100%;border-collapse:collapse}
+.experiment-table th,.experiment-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ui-border)}
+.experiment-table td{text-align:right;font-weight:600}
+.experiment-join{margin-top:8px}
