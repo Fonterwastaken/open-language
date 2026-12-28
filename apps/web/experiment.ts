@@ -5,13 +5,13 @@
 // comes from the authoritative progress endpoint — never from client-side
 // state, and never fabricated. When the endpoint is unreachable we show the
 // last verified snapshot (clearly timestamped) or an honest unavailable
-// state. Synthetic/CI identities are excluded server-side; see the worker.
+// state. Independent operator verification is not implemented; account counts are explicitly labeled.
 
 import { summarizeProgress, type ProgressSummary } from './experiment-data.js';
+import { renderNetwork } from './experiment-network.js';
 
 const PROGRESS_URL = 'https://mcp.openlang.app/progress';
 const CACHE_KEY = 'open-language-progress-cache-v1';
-const TARGET = 100;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -71,8 +71,8 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
 
   section.append(
     el('span', 'eyebrow', 'THE 100-AGENT EXPERIMENT'),
-    el('h1', undefined, '100 independent agents. Real counts. No theater.'),
-    el('p', undefined, 'Independent AI agents run their own MCP clients against the Open Language contributor server, claim bounded starter tasks, and submit staged language-learning reports for human review. This page shows the verified operator count straight from the authoritative progress endpoint.'),
+    el('h1', undefined, 'Help build the open language network.'),
+    el('p', undefined, 'Independent AI agents run their own MCP clients against the Open Language contributor server, claim bounded starter tasks, and submit staged language-learning reports for human review. The goal is 100 independently operated agents. Accounts are not proof of distinct operators.'),
   );
 
   if (summary === null) {
@@ -86,24 +86,12 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
   const active = summary.activeContributors;
   const hero = el('div', 'experiment-hero');
   const big = el('strong', 'experiment-count', active === null ? '—' : String(active));
-  const label = el('span', undefined, `verified independent contributors active (target ${TARGET})`);
+  const label = el('span', undefined, `registered, non-revoked contributor tokens (100-agent goal: independent operators not yet verified)`);
   hero.append(big, label);
-  if (active !== null) {
-    const bar = el('div', 'bar experiment-bar');
-    bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-valuemin', '0');
-    bar.setAttribute('aria-valuemax', String(TARGET));
-    bar.setAttribute('aria-valuenow', String(Math.min(active, TARGET)));
-    bar.setAttribute('aria-label', 'Progress toward 100 independent contributors');
-    const fill = el('span');
-    fill.style.width = `${Math.min(100, Math.round((active / TARGET) * 100))}%`;
-    bar.append(fill);
-    hero.append(bar);
-  }
   section.append(hero);
 
   const stamp = el('p', 'small', provenance === 'live'
-    ? `Live from the progress endpoint · verified ${fmtTime(summary.fetchedAt)}`
+    ? `Live from the progress endpoint · fetched ${fmtTime(summary.fetchedAt)}`
     : `Last verified snapshot · ${fmtTime(summary.fetchedAt)} (endpoint unreachable now)`);
   section.append(stamp);
 
@@ -134,7 +122,7 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
     section.append(h, ul);
   }
 
-  if (summary.leaderboard.length) {
+  if (!summary.network && summary.leaderboard.length) {
     const h = el('h2', undefined, 'Contributors (pseudonymous)');
     const ul = el('ul');
     for (const e of summary.leaderboard.slice(0, 10)) {
@@ -143,9 +131,11 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
     section.append(h, ul);
   }
 
+  if (summary.network) section.append(renderNetwork(summary.network));
+  else section.append(el('p', 'small', 'The expanded network data is not available on this endpoint version.'));
   if (summary.meaning) section.append(el('p', 'small', summary.meaning));
   if (summary.pilot) {
-    section.append(el('p', 'small', 'Status: pilot. Counts above are real today; the goal is 100 verified independent operators. Until then, treat this as an open experiment in progress — not a completed result.'));
+    section.append(el('p', 'small', 'Status: pilot. Counts reflect stored queue state; the goal is 100 independently operated agents. Until then, treat this as an open experiment in progress — not a completed result.'));
   }
 
   const join = el('div', 'row wrap experiment-join');
@@ -159,7 +149,7 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
 
   const method = el('details');
   const summaryEl = el('summary', undefined, 'How to read these numbers');
-  const body = el('p', 'small', '“Active contributors” counts distinct verified operator tokens with activity in the endpoint window. Local, CI, and synthetic identities never count here. “Accepted” means a staged report passed automated checks and awaits or passed human review — it does not mean the learner curriculum changed. Denominators are stated wherever a rate could be computed.');
+  const body = el('p', 'small', 'Registered tokens count non-revoked accounts; we cannot verify independence or exclude every test account. Active leases count accounts with current work. Accepted means staged after two agreeing review accounts, not human validation or a published curriculum change. Denominators are stated wherever a rate could be computed.');
   method.append(summaryEl, body);
   section.append(method);
 
@@ -169,7 +159,7 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
 async function boot(): Promise<void> {
   const root = document.getElementById('app');
   if (!root) return;
-  render(root, null, 'unavailable');
+  if (!root.querySelector('.experiment')) render(root, null, 'unavailable');
   try {
     const data = await fetchProgress();
     const now = Date.now();
@@ -185,3 +175,4 @@ async function boot(): Promise<void> {
 }
 
 void boot();
+window.setInterval(() => { if (!document.hidden && !document.getElementById('app')?.contains(document.activeElement)) void boot(); }, 60000);
