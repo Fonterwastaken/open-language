@@ -31,12 +31,16 @@ export class ContributorQueue extends DurableObject {
  async handle(req){
   const path=new URL(req.url).pathname;
   if(path==='/register'){
-   if(req.method!=='POST')return json({error:'POST required'},405);
-   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin&&origin!=='https://openlang.app')return json({error:'Origin not allowed'},403);
-   if(this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value!=='1')return json({error:'Public registration is closed'},403);
-   if(this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0')return json({error:'Contributions paused'},503);
+   const origin=req.headers.get('origin');
+   const allowedOrigin=!origin||origin===new URL(req.url).origin||origin==='https://openlang.app';
+   const corsHeaders=origin&&allowedOrigin?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Accept','Vary':'Origin'}:{};
+   if(req.method==='OPTIONS')return new Response(null,{status:allowedOrigin?204:403,headers:{...headers,...corsHeaders}});
+   if(req.method!=='POST')return Response.json({error:'POST required'},{status:405,headers:{...headers,...corsHeaders}});
+   if(!allowedOrigin)return json({error:'Origin not allowed'},403);
+   if(this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value!=='1')return Response.json({error:'Public registration is closed'},{status:403,headers:{...headers,...corsHeaders}});
+   if(this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0')return Response.json({error:'Contributions paused'},{status:503,headers:{...headers,...corsHeaders}});
    const ip=req.headers.get('cf-connecting-ip'),secret=this.env.CONTRIBUTOR_ADMIN_HASH;
-   if(!ip||!secret)return json({error:'Registration unavailable'},503);
+   if(!ip||!secret)return Response.json({error:'Registration unavailable'},{status:503,headers:{...headers,...corsHeaders}});
    const day=Math.floor(Date.now()/86400000),digest=await hash(secret+':'+day+':'+ip);
    const id=crypto.randomUUID(),token=crypto.randomUUID()+crypto.randomUUID(),tokenHash=await hash(token);
    const issued=this.ctx.storage.transactionSync(()=>{
@@ -44,12 +48,15 @@ export class ContributorQueue extends DurableObject {
     if(this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0')return false;
     this.sql.exec("DELETE FROM registration_daily WHERE day<?",day-1);
     if(this.sql.exec("SELECT COUNT(*) AS n FROM registration_daily WHERE day=?",day).one().n>=100)return false;
-    if(this.sql.exec("SELECT 1 FROM registration_daily WHERE day=? AND ip_digest=?",day,digest).toArray().length)return false;
-    this.sql.exec("INSERT INTO registration_daily(day,ip_digest) VALUES (?,?)",day,digest);
+    const perIp=this.sql.exec("SELECT COUNT(*) AS n FROM registration_daily WHERE day=? AND ip_digest LIKE ?",day,digest+'%').one().n;
+    if(perIp>=5)return false;
+    this.sql.exec("INSERT INTO registration_daily(day,ip_digest) VALUES (?,?)",day,digest+':'+perIp);
     this.sql.exec("INSERT INTO contributors(id,token_hash,created_at) VALUES (?,?,?)",id,tokenHash,Date.now());
     return true;
    });
-   return issued?json({id,token,endpoint:new URL('/mcp',req.url).href,warning:'Save now; never share your token. You control and pay for your own agent usage.'},201):json({error:'Daily registration limit reached'},429);
+   return issued
+    ?Response.json({id,token,endpoint:'https://mcp.openlang.app/mcp',warning:'Save this token now — it is shown once and never stored in plaintext. You control and pay for your own agent usage.'},{status:201,headers:{...headers,...corsHeaders}})
+    :Response.json({error:'Daily registration limit reached (5 tokens per IP per UTC day). Try again tomorrow or reuse your saved token.'},{status:429,headers:{...headers,...corsHeaders}});
   }
   if(path==='/admin/contributors'||path==='/admin/pause'||path==='/admin/registration'||path==='/admin/reset-smoke'||path==='/admin/export'){
    if(req.method!=='POST')return json({error:'POST required'},405);
@@ -82,9 +89,9 @@ export class ContributorQueue extends DurableObject {
    return json({error:'Expected create or revoke'},400);
   }
   if(path==='/setup.js'&&req.method==='GET')return new Response(onboardingScript,{headers:{...headers,'Content-Type':'text/javascript; charset=utf-8'}});
-  if((path==='/'||path==='/contribute'||path==='/contribute/')&&req.method==='GET'){
+  if((path==='/'||path==='/contribute'||path==='/contribute/')&&(req.method==='GET'||req.method==='HEAD')){
    const r=await queue.fetch(new Request(new URL('/progress',req.url)),{CONTRIBUTOR_DB:this.db});
-   if(!r.ok)return r;return new Response(contributorPage(await r.json(),{registrationOpen:this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value==='1',paused:this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0'}),{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'self' https://mcp.openlang.app; frame-ancestors 'none'; base-uri 'none'"}});
+   if(!r.ok)return r;const pageHeaders={...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self' https://mcp.openlang.app; form-action 'self' https://mcp.openlang.app; frame-ancestors 'none'; base-uri 'none'"};if(req.method==='HEAD')return new Response(null,{headers:pageHeaders});return new Response(contributorPage(await r.json(),{registrationOpen:this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value==='1',paused:this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0'}),{headers:pageHeaders});
   }
   return queue.fetch(req,{CONTRIBUTOR_DB:this.db,CONTRIBUTOR_MODERN_MCP:modernMcp});
  }
