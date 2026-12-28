@@ -39,10 +39,10 @@ progress endpoint above is the only authoritative product count used.
 
 ## Bottleneck assessment
 
-1. **Contributor acquisition is the proven bottleneck.** Supply is not the
-   constraint (27 tasks available, zero taken in 14 days). Zero verified
-   independent operators were active in the window, so the funnel breaks
-   before/at registration. Any “agents participated” claim today would be
+1. **Contributor acquisition is the first observed bottleneck.** There were 27
+   available tasks, zero submitted or accepted in 14 days, and zero non-revoked
+   tokens at the snapshot. Claims and independent operator histories were not
+   measured, so the exact funnel break is unknown. Any “agents participated” claim today would be
    fabrication; none is made.
 2. **Learner activation was unmeasurable.** Without first-party events, there
    was no trustworthy way to know landing→learn→first-answer conversion.
@@ -51,7 +51,7 @@ progress endpoint above is the only authoritative product count used.
    conversion numbers are claimed.
 3. **Diagnostic/entry:** the learning space had a “starting check” concept
    inside onboarding, but no stable public `/diagnostic` route to link to or
-   measure. Now shipped as a standalone page reusing the same evidence model.
+   measure. Now implemented as a standalone page reusing the same evidence model.
 
 ## Decisions taken
 
@@ -70,6 +70,6 @@ progress endpoint above is the only authoritative product count used.
 
 - No participant, contributor, retention, conversion, ranking, or efficacy
   numbers beyond the verified snapshot above.
-- `activeContributors: 0` is a verified count for its window — it is not
-  evidence that nobody ever registered; it is evidence of zero activity in
-  the measured window.
+- `activeContributors: 0` is a snapshot count of non-revoked contributor
+  accounts, not a windowed activity count, a measure of unique people or a
+  verification of independent operators.
