@@ -3,6 +3,10 @@
   "main": "./edge.mjs",
   "compatibility_date": "2026-12-26",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "mcp.openlang.app", "custom_domain": true },
+    { "pattern": "openlang.app/contribute*", "zone_name": "openlang.app" }
+  ],
   "durable_objects": {
     "bindings": [{ "name": "CONTRIBUTOR_QUEUE", "class_name": "ContributorQueue" }]
   },

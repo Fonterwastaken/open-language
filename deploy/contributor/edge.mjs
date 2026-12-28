@@ -14,15 +14,17 @@ export class ContributorQueue extends DurableObject {
   super(ctx,env);this.sql=ctx.storage.sql;this.db=sqliteAdapter(this.sql);
   ctx.blockConcurrencyWhile(async()=>{
    this.sql.exec(schema);
-   const ready=this.sql.exec("SELECT value FROM config WHERE key='seed_r1'").toArray()[0];
+   const ready=this.sql.exec("SELECT value FROM config WHERE key='seed_public_v2'").toArray()[0];
    if(!ready){ctx.storage.transactionSync(()=>{
-    const rows=ctx.id.name==='mandarin-smoke-v1'?[['synthetic-smoke.tsv',1,'我学习中文。','I study Chinese.']]:seed;
-    for(const [file,line,sentence,translation] of rows){
-     const id=file.replace('.tsv','')+'-'+line;
-     const context=JSON.stringify({sentence,translation,source_path:'content/mandarin/'+file,source_line:line,objective:'Review correspondence, naturalness, register and possible ambiguity. Report a precise issue or uncertainty, or explain why it is correct. Cite public linguistic evidence; do not copy source text. No assessment claims.'});
-     this.sql.exec('INSERT OR IGNORE INTO tasks(id,language,kind,priority,revision,context) VALUES (?,?,?,?,?,?)',id,'zh','context_review',file.startsWith('r99')?20:10,REV,context);
+    if(ctx.id.name==='mandarin-smoke-v1'){
+     this.sql.exec('INSERT OR IGNORE INTO tasks(id,language,kind,priority,revision,context) VALUES (?,?,?,?,?,?)','synthetic-smoke-1','zh','context_review',10,REV,JSON.stringify({sentence:'我学习中文。',translation:'I study Chinese.',synthetic:true}));
+    }else{
+     for(const row of seed){
+      if(!row||typeof row!=='object'||typeof row.id!=='string'||typeof row.language!=='string')continue;
+      this.sql.exec('INSERT OR IGNORE INTO tasks(id,language,kind,priority,revision,context) VALUES (?,?,?,?,?,?)',row.id,row.language,row.kind??'unit_review',Number.isFinite(row.priority)?row.priority:10,REV,JSON.stringify(row.context??{}));
+     }
     }
-    this.sql.exec("INSERT INTO config(key,value) VALUES ('seed_r1','1')");
+    this.sql.exec("INSERT INTO config(key,value) VALUES ('seed_public_v2','1')");
    })}
   });
  }
@@ -30,7 +32,7 @@ export class ContributorQueue extends DurableObject {
   const path=new URL(req.url).pathname;
   if(path==='/register'){
    if(req.method!=='POST')return json({error:'POST required'},405);
-   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return json({error:'Origin not allowed'},403);
+   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin&&origin!=='https://openlang.app')return json({error:'Origin not allowed'},403);
    if(this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value!=='1')return json({error:'Public registration is closed'},403);
    if(this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0')return json({error:'Contributions paused'},503);
    const ip=req.headers.get('cf-connecting-ip'),secret=this.env.CONTRIBUTOR_ADMIN_HASH;
@@ -80,11 +82,11 @@ export class ContributorQueue extends DurableObject {
    return json({error:'Expected create or revoke'},400);
   }
   if(path==='/setup.js'&&req.method==='GET')return new Response(onboardingScript,{headers:{...headers,'Content-Type':'text/javascript; charset=utf-8'}});
-  if(path==='/'&&req.method==='GET'){
+  if((path==='/'||path==='/contribute'||path==='/contribute/')&&req.method==='GET'){
    const r=await queue.fetch(new Request(new URL('/progress',req.url)),{CONTRIBUTOR_DB:this.db});
-   if(!r.ok)return r;return new Response(contributorPage(await r.json(),{registrationOpen:this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value==='1',paused:this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0'}),{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
+   if(!r.ok)return r;return new Response(contributorPage(await r.json(),{registrationOpen:this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value==='1',paused:this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0'}),{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'self' https://mcp.openlang.app; frame-ancestors 'none'; base-uri 'none'"}});
   }
   return queue.fetch(req,{CONTRIBUTOR_DB:this.db,CONTRIBUTOR_MODERN_MCP:modernMcp});
  }
 }
-export default {async fetch(req,env){const url=new URL(req.url);const smoke=url.pathname.startsWith('/smoke/');if(smoke){url.pathname=url.pathname.slice(6);if(!['/mcp','/admin/contributors','/admin/pause','/admin/reset-smoke','/admin/export'].includes(url.pathname))return json({error:'Not found'},404);req=new Request(url,req)}return env.CONTRIBUTOR_QUEUE.getByName(smoke?'mandarin-smoke-v1':'mandarin-pilot-v1').handle(req)}};
+export default {async fetch(req,env){const url=new URL(req.url);if(url.pathname==='/contribute/setup.js'||url.pathname==='/setup.js')url.pathname='/setup.js';if(url.pathname==='/contribute/progress')url.pathname='/progress';if(url.pathname==='/contribute/health')url.pathname='/health';if(url.pathname==='/contribute/register')url.pathname='/register';const isProdHost=url.hostname==='mcp.openlang.app'||url.hostname==='openlang.app';const smoke=!isProdHost&&url.pathname.startsWith('/smoke/');if(smoke){url.pathname=url.pathname.slice(6);if(!['/mcp','/admin/contributors','/admin/pause','/admin/reset-smoke','/admin/export'].includes(url.pathname))return json({error:'Not found'},404);}req=new Request(url,req);return env.CONTRIBUTOR_QUEUE.getByName(smoke?'mandarin-smoke-v1':'mandarin-pilot-v2').handle(req)}};
