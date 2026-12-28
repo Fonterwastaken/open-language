@@ -176,7 +176,7 @@ export default {async fetch(req,env){
  try{
   if(!db)return json({error:'Unavailable'},503);
   if(path==='/health'&&req.method==='GET'){const paused=await first(db,'SELECT value FROM config WHERE key=?','paused');const open=await first(db,'SELECT value FROM config WHERE key=?','public_registration');return json({ok:true,version:VERSION,mode:paused?.value!=='0'?'paused':open?.value==='1'?'open-registration':'invite-only'})}
-  if(path==='/progress'&&req.method==='GET')return json(await progress(db));
+  if(path==='/progress'&&req.method==='GET')return json(await progress(db),200,{'Access-Control-Allow-Origin':'https://openlang.app'});
   if(path!=='/mcp')return json({error:'Not found'},404);
   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return json({error:'Origin not allowed'},403);
   if(req.method!=='POST')return json({error:'POST only; no standalone SSE stream'},405,{Allow:'POST'});

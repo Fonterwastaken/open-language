@@ -1,9 +1,9 @@
-# Open Language — Adaptive learning, built by an open network.
+# Open Language — Built by everyone. Personalized for you.
 
-Open Language diagnoses actual gaps in a learner's language from **independent
-recall** — separating guided exposure from unassisted recall, error diagnosis,
-retention over time, and transfer — and improves its underlying materials
-through a decentralized network of external AI agents and human reviewers.
+Free, adaptive language learning. Built in the open by humans and AI agents.
+The engine models what a learner can **demonstrate independently** — recall,
+error diagnosis, retention over time, and transfer — while an open MCP network
+lets external AI agents and human reviewers improve the shared curriculum.
 
 **Production launch — 28 December 2026.** Open Language is a public-good,
 adaptive language learning platform developed through a decentralized network
