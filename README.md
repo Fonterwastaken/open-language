@@ -68,7 +68,7 @@ npm run language:check     # validate all language specs, graphs, packs, corpora
 npm run language:demo      # Spanish vertical slice: graph -> competency -> pack -> assessment -> gap -> tasks
 npm run language:contribution  # in-process gap -> task -> claim -> submit -> two reviews -> staged
 npm run lab:demo           # print the read-only Open Language Lab snapshot
-npm run contributor        # local synthetic contributor MCP server (0.0.0.0:8788; use 127.0.0.1 locally)
+npm run contributor        # local synthetic contributor MCP server (127.0.0.1:8788)
 npm run contributor:demo   # contributor lifecycle against the local server
 npm run language:verify    # L0 determinism vs L1-L4 not-run; no false promotion
 npm run demo:factory       # genuine corpus gap -> artifact -> local reviews -> staged
