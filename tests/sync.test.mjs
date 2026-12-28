@@ -21,8 +21,8 @@ test('sync check without Core passes: identity, manifest, contract, exports', as
   assert.equal(code, 0, out);
   const s = JSON.parse(out);
   assert.equal(s.package, 'open-language-oss');
-  assert.equal(s.sharedFiles, 24);
-  assert.equal(s.ossOnlyFiles, 87); // includes the four new Factory modules and OSS-canonical runtime index/session
+  assert.equal(s.sharedFiles, 23);
+  assert.equal(s.ossOnlyFiles, 88); // includes the four new Factory modules and OSS-canonical runtime index/session and curriculum.ts
   assert.equal(s.exportsChecked, 26);
 });
 
