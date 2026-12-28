@@ -1,9 +1,16 @@
 {
-  "name": "open-language-contributor-pilot-tests",
+  "name": "open-language-contributor-pilot",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0"
+  },
   "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
     "@modelcontextprotocol/sdk": "1.32.3"
   },
-  "scripts": {"test:sdk": "node sdk-smoke.mjs"}
+  "scripts": {
+    "test:sdk": "node sdk-smoke.mjs",
+    "test:transport": "node --test transport.test.mjs"
+  }
 }
