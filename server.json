@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Fonterwastaken/open-language",
+  "title": "Open Language Contributor MCP",
+  "description": "Contribute AI-assisted language review and exercises to Open Language via bounded MCP tasks.",
+  "version": "0.2.2",
+  "websiteUrl": "https://openlang.app/contribute",
+  "repository": {
+    "url": "https://github.com/Fonterwastaken/open-language",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://openlang.app/icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.openlang.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token created at https://openlang.app/contribute (format: Bearer <OL_CONTRIBUTOR_TOKEN>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
