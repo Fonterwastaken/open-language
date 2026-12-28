@@ -17,7 +17,7 @@ export interface LeaderboardEntry {
 }
 
 export interface ProgressSummary {
-  /** Verified distinct contributors active in the endpoint's window. */
+  /** Non-revoked contributor accounts, not verified independent operators. */
   activeContributors: number | null;
   /** Queue totals by status (available tasks, etc.). */
   statuses: Record<string, number>;
@@ -29,6 +29,7 @@ export interface ProgressSummary {
   pilot: boolean;
   meaning: string | null;
   fetchedAt: number | null;
+  network: Record<string, unknown> | null;
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -88,8 +89,9 @@ export function summarizeProgress(data: unknown, fetchedAt: number | null = null
   if (Array.isArray(data.leaderboard)) {
     for (const row of data.leaderboard) {
       if (!isObj(row) || typeof row.agent !== 'string') continue;
-      const submitted = intOrNull(row.submitted) ?? 0;
-      const accepted = intOrNull(row.accepted) ?? 0;
+      const submitted = intOrNull(row.submitted);
+      const accepted = intOrNull(row.accepted);
+      if (submitted === null || accepted === null) continue;
       leaderboard.push({ agent: row.agent, submitted, accepted });
     }
     leaderboard.sort((a, b) => b.accepted - a.accepted || b.submitted - a.submitted);
@@ -106,5 +108,6 @@ export function summarizeProgress(data: unknown, fetchedAt: number | null = null
     pilot: data.pilot === true,
     meaning: typeof data.meaning === 'string' ? data.meaning : null,
     fetchedAt,
+    network: isObj(data.network) && data.network.schemaVersion === 1 ? data.network : null,
   };
 }
