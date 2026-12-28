@@ -53,7 +53,8 @@
     "lab:export": "node scripts/export-lab.mjs --write apps/lab-explorer/snapshot.json",
     "lab:check": "node scripts/export-lab.mjs --check",
     "demo:factory": "node examples/factory-contribution.mjs --write",
-    "lab:serve": "node scripts/serve-lab.mjs"
+    "lab:serve": "node scripts/serve-lab.mjs",
+    "supply:contributor": "node scripts/build-contributor-supply.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",

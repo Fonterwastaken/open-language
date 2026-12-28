@@ -104,7 +104,7 @@
     "packages/storage/src/index.ts": "cd62b8661fb7ad11fceb7a83d60044659f4a427177f373d560151cde1fb52ae4",
     "packages/storage/src/sqlite.ts": "4f03c20531e31dc2c750333f8ff66744ec1219236e2913de9d1f931ec290dcae",
     "packages/telemetry/src/aggregate.ts": "7d09651a1b1e6a0d58f79957eb9baf3b6172960ab3ed6526919df21b47e33c6d",
-    "packages/telemetry/src/d1.ts": "b2d88ac437f2af8cc0b37df1b639879964dd9d853e91ef345ba06e56ead698af",
+    "packages/telemetry/src/d1.ts": "e2c09c0e027ae64ce92528295ba69f5095289b4a57fba9aef6c57d55f7915a79",
     "packages/telemetry/src/index.ts": "017c4f7d1e7a10b7a6d6beb49227c44d070cbcfe1fa7b0477c0b545cda9dff25",
     "packages/telemetry/src/schema.ts": "9a1e216b6e4ad8d105c84d9867475a53788a5d9d98e4131e2c52acb517b0cb8b",
     "packages/telemetry/src/tracker.ts": "edc243c76e814e0917bf4aac0fffd04f882d455e6709bee18a3df7ceb01a5884"

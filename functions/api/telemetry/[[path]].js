@@ -6,9 +6,14 @@
 //                                 (TELEMETRY_REPORT_TOKEN) so analytics stay
 //                                 private; never public by default.
 //
+// Storage: env.TELEMETRY_DB when a dedicated database is provisioned;
+// otherwise the existing LEARNER_DB binding in the same environment is used
+// with a separate telemetry_events table. This avoids consuming another D1
+// database from the account quota. Preview bindings point at the preview DB.
+//
 // Honesty rules:
-//  - Until the operator provisions a TELEMETRY_DB D1 binding, ingest returns
-//    503 {provisioned:false}. We never fake acceptance.
+//  - Until either binding exists, ingest returns 503 {provisioned:false}.
+//    We never fake acceptance.
 //  - Server-side validation mirrors the client schema exactly (shared code in
 //    packages/telemetry). PII-shaped payloads are rejected, not stored.
 //  - POST requires an Origin in TELEMETRY_ALLOWED_ORIGINS (default
@@ -42,9 +47,12 @@ export const onRequest = async ({ request, env }) => {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
 
+  const db = env.TELEMETRY_DB || env.LEARNER_DB;
+  const storage = env.TELEMETRY_DB ? 'telemetry-db' : env.LEARNER_DB ? 'learner-db-shared-table' : 'unbound';
+
   if (path === '/api/telemetry/events' && request.method === 'POST') {
-    if (!env.TELEMETRY_DB) {
-      return json(503, { error: 'telemetry store not provisioned', provisioned: false });
+    if (!db) {
+      return json(503, { error: 'telemetry store not provisioned', provisioned: false, storage });
     }
     const origin = request.headers.get('origin') ?? '';
     if (!allowedOrigins(env).includes(origin)) {
@@ -58,11 +66,11 @@ export const onRequest = async ({ request, env }) => {
     }
     const events = Array.isArray(body?.events) ? body.events : null;
     if (!events) return json(400, { error: 'expected {events: [...]}' });
-    const result = await ingestBatch(env.TELEMETRY_DB, events, {
+    const result = await ingestBatch(db, events, {
       origin,
       allowedOrigins: allowedOrigins(env),
     });
-    return json(200, { accepted: result.accepted, rejected: result.rejected, issues: result.issues });
+    return json(200, { accepted: result.accepted, rejected: result.rejected, issues: result.issues, storage });
   }
 
   if (path === '/api/telemetry/report' && request.method === 'GET') {
@@ -75,12 +83,12 @@ export const onRequest = async ({ request, env }) => {
     if (!timingSafeEqual(presented, token)) {
       return json(401, { error: 'unauthorized' });
     }
-    if (!env.TELEMETRY_DB) {
-      return json(503, { error: 'telemetry store not provisioned', provisioned: false });
+    if (!db) {
+      return json(503, { error: 'telemetry store not provisioned', provisioned: false, storage });
     }
     const windowDaysRaw = Number(url.searchParams.get('windowDays') ?? '');
     const minSampleRaw = Number(url.searchParams.get('minSample') ?? '');
-    const report = await buildStoredReport(env.TELEMETRY_DB, {
+    const report = await buildStoredReport(db, {
       windowDays: Number.isFinite(windowDaysRaw) && windowDaysRaw > 0 ? windowDaysRaw : undefined,
       minSample: Number.isFinite(minSampleRaw) && minSampleRaw > 0 ? minSampleRaw : undefined,
     });

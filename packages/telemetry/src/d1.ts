@@ -55,6 +55,29 @@ export interface IngestResult {
   issues: { index: number; reason: string }[];
 }
 
+const ensuredStores = new WeakSet<object>();
+
+/**
+ * Create the narrow telemetry table/indexes when missing. This lets production
+ * share the already-provisioned learner D1 database (one additional table)
+ * instead of consuming another database from the account's D1 quota. A
+ * dedicated TELEMETRY_DB binding can still be used when quota allows.
+ */
+export async function ensureTelemetryStore(db: D1Database): Promise<void> {
+  if (!db || ensuredStores.has(db as unknown as object)) return;
+  const existing = await db
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='telemetry_events'",
+    )
+    .first();
+  if (!existing) {
+    for (const statement of TELEMETRY_TABLE_DDL.split(';').map((s) => s.trim()).filter(Boolean)) {
+      await db.prepare(statement).run();
+    }
+  }
+  ensuredStores.add(db as unknown as object);
+}
+
 /**
  * Validate and idempotently insert a batch of raw events. Returns accepted /
  * rejected counts and per-item rejection reasons. Never throws on bad input.
@@ -69,6 +92,7 @@ export async function ingestBatch(
   if (!Array.isArray(rawEvents)) {
     return { accepted: 0, rejected: 0, issues: [{ index: -1, reason: 'events must be an array' }] };
   }
+  await ensureTelemetryStore(db);
   const statements: D1PreparedStatement[] = [];
   const insert = db.prepare(
     `INSERT OR IGNORE INTO telemetry_events
@@ -164,6 +188,7 @@ export async function buildStoredReport(
   opts: ReportOptions & { limit?: number } = {},
 ): Promise<FunnelReport> {
   const limit = opts.limit ?? 50000;
+  await ensureTelemetryStore(db);
   const { results } = await db
     .prepare('SELECT * FROM telemetry_events ORDER BY at ASC LIMIT ?')
     .bind(limit)

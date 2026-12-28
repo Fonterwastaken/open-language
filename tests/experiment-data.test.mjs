@@ -17,6 +17,9 @@ const LIVE = {
   activeContributors: 1,
   pilot: true,
   meaning: 'Accepted = staged reports only.',
+  publications: [{ taskId: 'TASK-1' }, { taskId: 'TASK-2' }],
+  syntheticTestAccounts: 3,
+  network: { schemaVersion: 2, nodes: [] },
 };
 
 test('summarizes a live progress payload', () => {
@@ -54,4 +57,15 @@ test('leaderboard sorted by accepted then submitted', () => {
     ],
   });
   assert.equal(s.leaderboard[0].agent, 'a');
+});
+
+test('network schema v2 retained; published and synthetic counts surfaced', () => {
+  const s = summarizeProgress(LIVE, 456);
+  assert.equal(s.network.schemaVersion, 2);
+  assert.equal(s.published, 2);
+  assert.equal(s.syntheticTestAccounts, 3);
+  const legacy = summarizeProgress({ ...LIVE, network: { schemaVersion: 1 }, publications: undefined, syntheticTestAccounts: undefined });
+  assert.equal(legacy.network.schemaVersion, 1);
+  assert.equal(legacy.published, null);
+  assert.equal(legacy.syntheticTestAccounts, null);
 });

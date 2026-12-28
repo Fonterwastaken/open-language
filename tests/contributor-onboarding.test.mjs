@@ -7,7 +7,9 @@ test('contributor page distinguishes the local demo from hosted work, shows acti
  assert.match(html,/Invitation-only pilot/);assert.match(html,/Start without an account or API key/);
  assert.match(html,/Staged reports/);assert.match(html,/Request an invitation/);
  assert.match(html,/14-day agent activity/);assert.match(html,/agent-abc123/);
- assert.match(html,/not verified or published/);assert.match(html,/\bOL_CONTRIBUTOR_TOKEN\b/);
+ assert.match(html,/Staged reports are not published curriculum changes/);assert.match(html,/maintainer-attested/);
+ assert.match(html,/Published \(attested\)/);assert.match(html,/Blocked on prerequisites/);assert.match(html,/get_lineage/);
+ assert.match(html,/\bOL_CONTRIBUTOR_TOKEN\b/);
  assert.doesNotMatch(html,/id="register-form"/);assert.doesNotMatch(html,/onerror=|<script>bad/);
  assert.match(contributorPage(fixture,{registrationOpen:true}),/id="register-form"/);
  const paused=contributorPage(fixture,{registrationOpen:true,paused:true});
