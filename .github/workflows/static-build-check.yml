@@ -1,0 +1,55 @@
+name: Static build check
+
+# The Cloudflare Pages production build runs `npm run build:static`.
+# Nothing in CI exercised that full pipeline, so a broken Pages build was
+# invisible while production stayed on an old deployment. This workflow runs
+# the exact production build + release verification on GitHub runners.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'functions/**'
+      - 'content/**'
+      - 'languages/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/static-build-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Production static build (same command as Pages)
+        run: npm run build:static
+      - name: Verify release artifacts
+        run: npm run verify:release
+      - name: Assert public routes and telemetry wiring exist in output
+        run: |
+          set -eu
+          for f in public-beta/diagnostic.html public-beta/experiment.html public-beta/study.html public-beta/llms.txt public-beta/sitemap.xml public-beta/_routes.json public-beta/deployment.json; do
+            if [ ! -f "$f" ]; then echo "::error::Missing release artifact $f"; exit 1; fi
+          done
+          grep -q "/experiment" public-beta/sitemap.xml || { echo "::error::sitemap missing /experiment"; exit 1; }
+          grep -q "/api/telemetry" public-beta/_routes.json || { echo "::error::_routes.json missing telemetry include"; exit 1; }
+          grep -q '"revision"' public-beta/deployment.json || { echo "::error::deployment.json missing revision stamp"; exit 1; }
+          echo "Static build artifacts verified."
+      - name: Report deployed revision that Pages should serve
+        run: cat public-beta/deployment.json

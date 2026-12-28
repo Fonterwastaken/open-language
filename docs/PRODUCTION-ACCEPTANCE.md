@@ -6,8 +6,8 @@ local tests alone where production proof is required.
 
 | # | Requirement | Production evidence | Merged commit(s) | CI / test evidence | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Merge PR #27; deploy frontend + contributor backend; verify all production routes | PR #27 merge `74b2f94`; live: `/` , `/contribute`, `mcp.openlang.app/health` (0.2.2), `/progress`, well-known cards | `74b2f941747cb05de5a71709d63c1c58383e8211` | Post-merge CI + public-preview browser acceptance on `main` | **Frontend routes verified live post-merge for `/`, `/contribute`, `/health`, `/progress`, well-known. `/diagnostic`, `/experiment`, `/study`, `/sitemap.xml` fetch failed at first check — re-verification required after Pages build settles (see Blockers).** |
-| 2 | Activate production telemetry within D1 limits; verify ingestion + reporting | Endpoint `POST /api/telemetry/events`, report `GET /api/telemetry/report` | Activation commit on this branch (shared learner-D1 table, migration 0004, runtime ensure) | `tests/telemetry*.test.mjs` (21) pass locally; manual **Telemetry production check** workflow performs live ingest/idempotency/PII/report-gate checks | **Code complete; production verification pending Pages deploy + workflow run.** No new D1 consumed (count unchanged). |
+| 1 | Merge PR #27; deploy frontend + contributor backend; verify all production routes | Live `deployment.json` revision is `0fbc734` (PR #23 merge, 2026-12-28T15:31Z) — Pages production has **not** deployed #26/#27/#28. Live old surfaces: `/`, `/contribute`, `mcp.openlang.app/health` (0.2.2), `/progress`, well-known cards | PR #27 `74b2f94`, PR #28 `84b2ef3` (merged) | Post-merge Monorepo CI + preview success on `84b2ef3`; new **Static build check** workflow runs the exact Pages build on GitHub runners | **BLOCKED at Cloudflare Pages (operator): builds for recent main commits are not becoming production. Code-side build proven separately via Static build check; dashboard build logs must be inspected (see Blockers).** |
+| 2 | Activate production telemetry within D1 limits; verify ingestion + reporting | `POST /api/telemetry/events` (runs on Pages) | `418d489` (merged in PR #28) | Telemetry tests (21) pass; **Telemetry production check** runs `52371821709`, `52372039360` both concluded failure — consistent with old Pages deployment still serving the pre-activation function (honest 503). Sandbox cannot read run stdout (log host unreachable); conclusion recorded | **Blocked by Blocker 4 (Pages not deploying).** Code verified locally; live ingest verification re-runs automatically once Pages serves `84b2ef3`+. No new D1 consumed. |
 | 3 | Standalone contributor runner: connect → budget → work → inspect ≤ ~2 min; tested vs production MCP with synthetic accounts | Runner `config`/`doctor`/`session`; production flow via **Contributor synthetic E2E** workflow | Runner + E2E commits on this branch | Local: transport test (modern+legacy official clients), lineage test, runner smoke (config/doctor paths). Production: synthetic E2E workflow (admin-secret gated) | **Runner complete locally. Production run blocked on `OL_CONTRIBUTOR_ADMIN_TOKEN` secret (operator).** |
 | 4 | Continuously replenished, pedagogically prioritized tasks beyond the initial 27 | Queue grows from seeded 27 → 81 supply tasks (45 plan incl. 18 dependency-gated + 36 Mandarin curriculum batches); auto follow-ups on staged proposals | Supply builder + worker replenishment commits | `tests/contributor-lineage.test.mjs` replenishment + gating tests pass | **Implemented; live queue effect pending contributor Worker deploy (v0.3.0).** |
 | 5 | Full lineage: task → review → staging → publication → curriculum inclusion | `get_lineage` MCP tool; `GET /lineage/<task_id>`; publications on `/experiment`; admin `/admin/publish` with staged-digest attestation | Lineage commits on this branch | Lineage tests (events sequence, digest, follow-ups, synthetic gating) pass; digest cross-check built into production E2E script | **Implemented locally; production attestation pending Worker deploy + synthetic E2E run.** No fabricated publications: zero until a maintainer attests. |
@@ -28,9 +28,20 @@ local tests alone where production proof is required.
 3. **Optional `TELEMETRY_REPORT_TOKEN`** — ingestion works without it (runtime
    table creation on the existing learner D1); the private report endpoint
    stays `503 {configured:false}` until set.
-4. **Frontend route re-verification** — `/diagnostic`, `/experiment`,
-   `/study`, `/sitemap.xml` were not fetchable at the first post-merge check;
-   must be re-checked once the Pages build for the merge commit completes.
+4. **Cloudflare Pages production deployments are stale (hard evidence).**
+   `GET https://openlang.app/deployment.json` → revision
+   `0fbc73413a55de1d946605d8da8fcfa20e6dcfd9` = PR #23 merge
+   (2026-12-28T15:31Z). PR #26 (18:21Z), #27 (19:25Z) and #28 (19:42Z) merges
+   never became production: `/diagnostic`, `/experiment`, `/study`,
+   `/sitemap.xml`, `/llms.txt` are absent live, and the telemetry production
+   check fails against the pre-activation deployment. The pinned audio
+   snapshot origin is alive and matches its lock; the full static build now
+   runs in the **Static build check** GitHub workflow. Operator action:
+   open the Pages project's deployment/build logs for `main`, confirm
+   production branch + build command (`npm run build:static`) + output
+   directory (`public-beta`), fix/retry the failing build, then re-run the
+   Telemetry production check and re-verify all routes. Until then items
+   1, 2 and 6 cannot be marked production-verified.
 
 ## Critical acceptance test (operator journey)
 
