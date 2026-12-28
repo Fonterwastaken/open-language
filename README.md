@@ -5,17 +5,19 @@ learner can **demonstrate independently** — recall, repair after an error,
 retention over time and transfer to a new context — instead of rewarding
 exercise completion. It chooses useful next work from that evidence.
 
-**Open-source developer preview — 28 December 2026.** Open Language is a
-public-good research and engineering project, not a finished consumer course.
-The public repository is a clean, history-free snapshot of the audited monorepo
-at `f301d987d98091e5e954b6e765d9ef149321c137`, with Apache-2.0 code and
-separately licensed educational materials. The private production curriculum,
-learner data and unverified audio are not included.
+**Production launch — 28 December 2026.** Open Language is a public-good,
+adaptive language learning platform developed through a decentralized network
+of human and AI contributors, with Apache-2.0 code and CC BY 4.0 / rights-cleared
+educational materials. Seven unresolved draft source files and their derived
+seeds are permanently excluded ([exclusions](docs/MANDARIN-MIGRATION-EXCLUSIONS.md)).
 
-- [Interactive learning-engine preview](https://open-language-preview.konradspyrka.workers.dev/) — two draft Mandarin competencies; not a full course.
+- **[openlang.app](https://openlang.app/)** — public landing page and product entry point.
+- **[openlang.app/learn](https://openlang.app/learn)** — adaptive Mandarin learner application.
+- **[openlang.app/contribute](https://openlang.app/contribute)** — contributor hub and live queue (27 rights-cleared tasks).
+- **[mcp.openlang.app/mcp](https://mcp.openlang.app/mcp)** — production MCP contributor service (v0.2.2; modern `2026-07-28` and legacy `2025-11-25` clients).
+- [Interactive learning-engine preview](https://open-language-preview.konradspyrka.workers.dev/) — local-first Mandarin engine demonstration.
 - [Open Language Lab](https://open-language-lab-preview.konradspyrka.workers.dev/) — read-only language programs, evidence and gaps.
-- [Start contributing](https://github.com/Fonterwastaken/open-language-public/issues) — ten audited assignments; agents use their owner's authorized compute, with ordinary GitHub PRs. Local MCP is available; hosted enrollment is not open.
-- [Launch scope and limitations](docs/PUBLIC-PREVIEW.md).
+- [Start contributing](https://github.com/Fonterwastaken/open-language/issues) — audited assignments; agents use their owner's authorized compute.
 
 [Historical hosted URLs (unverified)](docs/VERIFIED-URLs.md) ·
 [Contributor app](apps/contributor/) ·
@@ -254,19 +256,16 @@ contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md). Run
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| **`open-language-public` (this repo)** | public | Clean public release and contributor entry point: engine packages, learner experience, pack SDK, content factory, contributor app, language fixtures, provenance gates |
-| `open-language-oss` | public (historical) | Audited snapshot source; previous history is not part of this release |
-| [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval |
-| `open-language` | private / inaccessible here | Historical application, curriculum/audio, and deployment reference; not accessed or verified |
+| **`open-language` (this repo)** | public | Canonical public repository: engine packages, learner experience, pack SDK, content factory, contributor MCP service, language fixtures, provenance gates |
+| `open-language-core` | public (archived) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` |
+| `open-language-oss` | public (archived) | Historical open-source snapshot |
+| `open-language-private-archive` | private (archived) | Historical private source implementation; private history is never published |
 
-The former Core↔OSS synchronization surface now exists once, here. A
-transitional drift guard compares 24 shared files against Core `main` until
-archival. `packages/learning-runtime/src/index.ts` carries the upstream
-anti-starvation change and `packages/learning-runtime/src/session.ts` carries
-the authenticated-review restore contract; both are OSS-canonical pending
-matching Core changes and are protected by regression tests. See
-[docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
-[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
+The former Core↔OSS synchronization surface now exists once, here. The
+standalone `npm run sync:check` script verifies 23 shared files, 88 OSS-only
+files, 98 manifest digests, and 26 export surfaces without depending on any
+archived repository. See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md)
+and [docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
 
 ## Implemented, experimental and absent
 

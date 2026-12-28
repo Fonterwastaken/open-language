@@ -64,18 +64,9 @@ jobs:
           kill "$(cat /tmp/contributor.pid)" || true
           if [[ $status -ne 0 ]]; then cat /tmp/contributor.log; fi
           exit $status
-      # Transitional drift guard: until open-language-core is archived by the
-      # owner, the 24 still-shared files are compared against Core main.
-      # Runtime index.ts and session.ts are OSS-canonical pending matching Core
-      # changes. Remove this checkout + sync step when archival happens
-      # (see docs/MONOREPO-MIGRATION.md).
-      - uses: actions/checkout@v4
-        with:
-          repository: Fonterwastaken/open-language-core
-          ref: main
-          path: .core-sibling
-      - name: Cross-repo drift guard (transitional, remove at Core archival)
-        run: npm run sync:check -- --core .core-sibling
+      # Canonical monorepo integrity check (standalone; open-language-core archived).
+      - name: Monorepo sync and manifest check
+        run: npm run sync:check
 
   clean-acceptance:
     runs-on: ubuntu-latest

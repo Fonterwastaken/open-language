@@ -7,9 +7,9 @@ test('contributor page distinguishes the local demo from invitation-only hosted 
  assert.match(html,/Invitation-only pilot/);assert.match(html,/Start without an account or API key/);
  assert.match(html,/Staged reports/);assert.match(html,/Request an invitation/);
  assert.match(html,/not verified or published/);assert.match(html,/\bOL_CONTRIBUTOR_TOKEN\b/);
- assert.doesNotMatch(html,/<form action="\/register"/);assert.doesNotMatch(html,/onerror=|<script>bad/);
- assert.match(contributorPage(fixture,{registrationOpen:true}),/<form action="\/register"/);
+ assert.doesNotMatch(html,/<form action="https:\/\/mcp\.openlang\.app\/register"/);assert.doesNotMatch(html,/onerror=|<script>bad/);
+ assert.match(contributorPage(fixture,{registrationOpen:true}),/<form action="https:\/\/mcp\.openlang\.app\/register"/);
  const paused=contributorPage(fixture,{registrationOpen:true,paused:true});
- assert.match(paused,/Contributions paused/);assert.doesNotMatch(paused,/<form action="\/register"/);
+ assert.match(paused,/Contributions paused/);assert.doesNotMatch(paused,/<form action="https:\/\/mcp\.openlang\.app\/register"/);
  assert.match(onboardingScript,/navigator.clipboard.writeText/);
 });
