@@ -85,6 +85,7 @@
     "packages/learner-experience/src/missions.ts",
     "packages/learner-experience/src/personal-reading.ts",
     "packages/learner-experience/src/pilot.ts",
+    "packages/learner-experience/src/placement.ts",
     "packages/learner-experience/src/planner.ts",
     "packages/learner-experience/src/practice-records.ts",
     "packages/learner-experience/src/presentation.ts",
