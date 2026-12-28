@@ -118,6 +118,7 @@ export async function contributorNetwork(db, now = Date.now()) {
   }
   for (const row of taskRows) {
     if (nodesById.has(row.id)) continue;
+    if (isSyntheticTask(row)) continue;
     const ctx = parseJson(row.context, {});
     nodesById.set(row.id, {
       id: row.id,

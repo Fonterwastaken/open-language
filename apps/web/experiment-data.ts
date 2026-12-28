@@ -27,6 +27,10 @@ export interface ProgressSummary {
   windowDays: number | null;
   leaderboard: LeaderboardEntry[];
   pilot: boolean;
+  /** Maintainer-attested publications (non-synthetic). Null when endpoint omits them. */
+  published: number | null;
+  /** Labelled synthetic test accounts, excluded from headline counts. */
+  syntheticTestAccounts: number | null;
   meaning: string | null;
   fetchedAt: number | null;
   network: Record<string, unknown> | null;
@@ -106,8 +110,10 @@ export function summarizeProgress(data: unknown, fetchedAt: number | null = null
     windowDays,
     leaderboard,
     pilot: data.pilot === true,
+    published: Array.isArray(data.publications) ? data.publications.length : null,
+    syntheticTestAccounts: intOrNull(data.syntheticTestAccounts),
     meaning: typeof data.meaning === 'string' ? data.meaning : null,
     fetchedAt,
-    network: isObj(data.network) && data.network.schemaVersion === 1 ? data.network : null,
+    network: isObj(data.network) && (data.network.schemaVersion === 1 || data.network.schemaVersion === 2) ? data.network : null,
   };
 }

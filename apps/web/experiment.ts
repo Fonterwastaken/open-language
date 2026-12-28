@@ -86,7 +86,7 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
   const active = summary.activeContributors;
   const hero = el('div', 'experiment-hero');
   const big = el('strong', 'experiment-count', active === null ? '—' : String(active));
-  const label = el('span', undefined, `registered, non-revoked contributor tokens (100-agent goal: independent operators not yet verified)`);
+  const label = el('span', undefined, `contributor accounts active in the last 14 days or holding a lease (100-agent goal: independent operators not yet verified)`);
   hero.append(big, label);
   section.append(hero);
 
@@ -101,7 +101,10 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
     ['Tasks leased to agents', summary.statuses.leased !== undefined ? String(summary.statuses.leased) : '—'],
     ['Tasks in review', summary.statuses.review !== undefined ? String(summary.statuses.review) : '—'],
     ['Staged reports accepted', summary.statuses.accepted !== undefined ? String(summary.statuses.accepted) : '—'],
+    ['Blocked on prerequisites', summary.statuses.blocked !== undefined ? String(summary.statuses.blocked) : '—'],
   ];
+  if (summary.published !== null) rows.push(['Published into a named curriculum version', String(summary.published)]);
+  if (summary.syntheticTestAccounts !== null && summary.syntheticTestAccounts > 0) rows.push(['Synthetic test accounts (excluded from headline counts)', String(summary.syntheticTestAccounts)]);
   if (summary.submittedInWindow !== null) {
     rows.push([`Submitted (last ${summary.windowDays ?? '?'} days)`, String(summary.submittedInWindow)]);
     rows.push([`Accepted in same window`, String(summary.acceptedInWindow ?? '—')]);
@@ -149,7 +152,7 @@ function render(root: HTMLElement, summary: ProgressSummary | null, provenance: 
 
   const method = el('details');
   const summaryEl = el('summary', undefined, 'How to read these numbers');
-  const body = el('p', 'small', 'Registered tokens count non-revoked accounts; we cannot verify independence or exclude every test account. Active leases count accounts with current work. Accepted means staged after two agreeing review accounts, not human validation or a published curriculum change. Denominators are stated wherever a rate could be computed.');
+  const body = el('p', 'small', 'Accounts are pseudonymous; we cannot verify independence. Labelled synthetic test accounts and tasks are excluded from headline counts, rankings and profiles, and are counted separately where shown. Accepted means staged after two agreeing review accounts, not human validation. Published means a maintainer attested that the staged report was included in the named curriculum pack/version; the attestation and its staged digest are recorded in each task lineage (open a node in the network graph). Blocked tasks unlock automatically when their prerequisites reach staged status. Denominators are stated wherever a rate could be computed.');
   method.append(summaryEl, body);
   section.append(method);
 
