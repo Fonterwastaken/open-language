@@ -1,0 +1,35 @@
+name: Contributor synthetic E2E (production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: 'Contributor MCP endpoint'
+        required: false
+        default: 'https://mcp.openlang.app/mcp'
+      admin_host:
+        description: 'Contributor admin/progress host'
+        required: false
+        default: 'https://mcp.openlang.app'
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/contributor-synthetic-e2e.mjs
+        env:
+          OL_CONTRIBUTOR_ENDPOINT: ${{ inputs.endpoint }}
+          OL_CONTRIBUTOR_ADMIN_HOST: ${{ inputs.admin_host }}
+          OL_ADMIN_TOKEN: ${{ secrets.OL_CONTRIBUTOR_ADMIN_TOKEN }}

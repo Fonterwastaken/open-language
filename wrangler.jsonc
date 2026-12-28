@@ -12,7 +12,9 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/learner",
-      "/api/learner/*"
+      "/api/learner/*",
+      "/api/telemetry",
+      "/api/telemetry/*"
     ]
   },
   "previews": {

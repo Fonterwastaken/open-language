@@ -23,6 +23,8 @@
   --shadow: 0 1px 2px #0d1f1610, 0 6px 20px -12px #0d1f1630;
   --han: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif CJK SC", serif;
   --rail: 232px;
+  /* names used by generated SVG and page scripts */
+  --green: var(--accent); --clay: var(--red); --paper: var(--surface); --card: var(--surface);
   color-scheme: light;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
@@ -105,21 +107,21 @@ nav#nav {
   background: var(--surface); border-top: 1px solid var(--line);
   padding: 6px 8px max(6px, env(safe-area-inset-bottom));
 }
-nav a { display: grid; justify-items: center; gap: 2px; padding: 4px 0; font-size: 0.75rem; font-weight: 550; color: var(--muted); border-radius: 12px; }
-nav a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav#nav a { display: grid; justify-items: center; gap: 2px; padding: 4px 0; font-size: 0.75rem; font-weight: 550; color: var(--muted); border-radius: 12px; }
+nav#nav a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav-glyph { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 999px; }
-nav a[aria-current="page"] { color: var(--ink); }
-nav a[aria-current="page"] .nav-glyph { background: var(--accent-soft); color: var(--accent); }
+nav#nav a[aria-current="page"] { color: var(--ink); }
+nav#nav a[aria-current="page"] .nav-glyph { background: var(--accent-soft); color: var(--accent); }
 
 @media (min-width: 920px) {
   nav#nav {
     inset: 76px auto 0 max(0px, calc(50% - 520px)); width: var(--rail); grid-auto-flow: row; align-content: start; gap: 4px;
     background: transparent; border: 0; padding: 12px 20px;
   }
-  nav a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; font-size: 0.9375rem; }
-  nav a:hover { background: var(--soft); }
-  nav a[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); }
-  nav a[aria-current="page"] .nav-glyph { background: transparent; }
+  nav#nav a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; font-size: 0.9375rem; }
+  nav#nav a:hover { background: var(--soft); }
+  nav#nav a[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); }
+  nav#nav a[aria-current="page"] .nav-glyph { background: transparent; }
   .nav-glyph { width: 32px; }
   body:has(nav#nav:not(:empty)) main { max-width: 1040px; padding-left: calc(var(--rail) + 12px); padding-bottom: 64px; }
 }
@@ -522,6 +524,37 @@ canvas { max-width: 100%; background: var(--surface); border: 1px solid var(--gr
 .learner-course > a { justify-self: start; }
 .learner-heading { display: grid; gap: 6px; }
 .stack > .textbutton:first-child { justify-self: start; margin-left: -8px; }
+
+/* Public pages (diagnostic, experiment, study) and the usage-count consent banner */
+.top > nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; min-width: 0; }
+.top > nav a { min-height: 40px; padding: 8px; font-size: 0.875rem; }
+.top:has(> nav) { flex-wrap: wrap; }
+a.button-link { min-height: 48px; }
+.telemetry-banner {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; max-width: 680px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.telemetry-banner p { flex: 1 1 280px; font-size: 0.875rem; }
+body:has(nav#nav:not(:empty)) .telemetry-banner { bottom: calc(68px + env(safe-area-inset-bottom)); }
+body:has(.lesson-screen) .telemetry-banner { display: none; }
+@media (min-width: 920px) { body:has(nav#nav:not(:empty)) .telemetry-banner { bottom: 16px; } }
+body:has(> .telemetry-banner:not([hidden])) main { padding-bottom: 260px; }
+.diagnostic-prompt { font-size: 1.5rem; line-height: 1.4; }
+.diagnostic-prompt[lang^="zh"] { font-family: inherit; }
+.diagnostic-form label { display: grid; gap: 6px; font-weight: 600; }
+.feedback:empty { display: none; }
+small a, .small a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.diagnostic-display { font-size: 1.25rem; }
+.diagnostic-form, .diagnostic-choices { display: grid; gap: 10px; }
+.diagnostic-input { font-size: 1.125rem; }
+.diagnostic-band { font-size: 1.25rem; font-weight: 650; color: var(--ink); }
+.experiment-hero { display: grid; gap: 8px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.experiment-count { font-size: 3.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.experiment-bar, .experiment-join { margin-top: 6px; }
+.experiment-table { width: 100%; border-collapse: collapse; }
+.experiment-table th, .experiment-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.experiment-table td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Narrow screens: the brand stays on one line. */
 .brand, .brand span { white-space: nowrap; }

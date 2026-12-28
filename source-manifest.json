@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "originalSourceModules": 64,
-  "addedSourceModules": 34,
-  "totalSourceModules": 98,
+  "addedSourceModules": 40,
+  "totalSourceModules": 104,
   "files": {
     "packages/language-intelligence/src/assignments.ts": "c39f204350e105c7ea57ccae5758712b0b7d0e19a043fa56a50c4f8925a92c75",
     "packages/language-intelligence/src/competency.ts": "8db61e17807884903ad9664ef40eb45f33f5726801c73f4f62e4255d671c894b",
@@ -54,6 +54,7 @@
     "packages/learner-experience/src/outcomes.ts": "c1ca8b8024e9eaf336e475be14c868a2f3a2aeb0f24d636c2d992e8b3c36fbf3",
     "packages/learner-experience/src/personal-reading.ts": "a52976d131e3f5fd7930432983efda06c5c460c0638e67a7f714d452aac7d014",
     "packages/learner-experience/src/pilot.ts": "b9a296e55ff2a7877498d9c5030d3fe599bb2ed4c4afd7182a81b278ea352045",
+    "packages/learner-experience/src/placement.ts": "64858691b4178654ca355ba5fb7c2aa23cf31350c2bac7f5e6f83e87c4c6a419",
     "packages/learner-experience/src/planner.ts": "3b2dc168605b2fae496727cc9c08e7eda091100252b32c0035116a01e1516459",
     "packages/learner-experience/src/practice-records.ts": "74c9e6a3e2d548a7748e3da091e80e3e5d12d3b29cbafb2fb89dbd647173ddac",
     "packages/learner-experience/src/presentation.ts": "45e1bdd21895710b53b663cd20b7df9d836313afb606cfce273e3fce35029b3c",
@@ -101,6 +102,11 @@
     "packages/speech-core/src/sandhi.ts": "7660fefb1b920e3f1c24ce59a5c1139a0877a8453e37d6a0454ea1183381ca0e",
     "packages/storage/src/history.ts": "1ef0e15dffe366c36ac4324aa7b50ca054871900aea0a93dc9583586efdc3431",
     "packages/storage/src/index.ts": "cd62b8661fb7ad11fceb7a83d60044659f4a427177f373d560151cde1fb52ae4",
-    "packages/storage/src/sqlite.ts": "4f03c20531e31dc2c750333f8ff66744ec1219236e2913de9d1f931ec290dcae"
+    "packages/storage/src/sqlite.ts": "4f03c20531e31dc2c750333f8ff66744ec1219236e2913de9d1f931ec290dcae",
+    "packages/telemetry/src/aggregate.ts": "7d09651a1b1e6a0d58f79957eb9baf3b6172960ab3ed6526919df21b47e33c6d",
+    "packages/telemetry/src/d1.ts": "e2c09c0e027ae64ce92528295ba69f5095289b4a57fba9aef6c57d55f7915a79",
+    "packages/telemetry/src/index.ts": "017c4f7d1e7a10b7a6d6beb49227c44d070cbcfe1fa7b0477c0b545cda9dff25",
+    "packages/telemetry/src/schema.ts": "9a1e216b6e4ad8d105c84d9867475a53788a5d9d98e4131e2c52acb517b0cb8b",
+    "packages/telemetry/src/tracker.ts": "edc243c76e814e0917bf4aac0fffd04f882d455e6709bee18a3df7ceb01a5884"
   }
 }
