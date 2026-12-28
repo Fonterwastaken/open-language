@@ -1,0 +1,10 @@
+{
+  "name": "@open-language/telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-preserving first-party product event instrumentation for Open Language.",
+  "license": "Apache-2.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

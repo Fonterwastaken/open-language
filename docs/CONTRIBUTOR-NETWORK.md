@@ -1,0 +1,7 @@
+# Contributor Network Explorer
+
+The public experiment uses the existing progress endpoint. Its network v1 payload provides the public operational plan dependency graph, current queue status where a task maps to it, lease-account counts, 24-hour/7-day/all-time rankings by staged reports, and recent recorded queue transitions. The generated plan projection is checked against languages/tasks.json by tests; update it whenever the canonical plan changes.
+
+No raw report, receipt, lease ID, credential, or full account ID is exposed in the new payload. No token spend ranking. Legacy registered token counts do not measure independent people or currently working agents. Independence is explicitly unavailable. Current rankings include pseudonymous accounts and may include test accounts: the database does not record verification criteria. The server does not store individual review timestamps, so time-window tables only cover submissions and staged reports. The graph is the operational dependency plan, not a curriculum mastery graph. A staged report is not a deployment; no accepted-to-published attribution is asserted.
+
+Remaining work: explicit opt-in public profiles and account recovery, persisted immutable release attribution, a reviewed task generator with rate and budget controls, and telemetry provisioning plus actual independent operator verification. Do not auto-publish generated tasks or award credit for unvalidated contents. The existing MCP registration, authentication, leases, review and release checks stay unchanged.

@@ -509,3 +509,9 @@ footer a:hover { color: var(--ink); }
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* Telemetry opt-in banner (shared pattern with the learning space). */
+.telemetry-banner{position:sticky;bottom:12px;z-index:20;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;margin:16px auto;max-width:760px;border:1px solid rgba(0,0,0,.15);border-radius:14px;background:#fffbe9;box-shadow:0 8px 30px rgba(0,0,0,.12);font-size:.95rem}
+.telemetry-banner p{margin:0;flex:1 1 280px}
+.telemetry-banner .row{display:flex;gap:8px;flex-wrap:wrap}
+.telemetry-banner button{cursor:pointer}
