@@ -50,13 +50,17 @@ export function recordConversation(pack:Pack,run:DialogueRun,mission:Mission|und
 export function rankConversations(pack:Pack,state:LearnerState,records:PracticeRecord[],goal:string,now=Date.now()){
  const transfer=conversationTransferCandidates(pack,records,now);
  const known=familiarUnits(pack,state),productive=productiveUnits(pack,state);
+ // With zero demonstrated vocabulary, alphabetical ordering or a goal bonus must not select a complex mission by default.
+ const coldStart=known.size===0&&productive.size===0;
+ const starterOrder=['greetings','meet','cafe'];
+ const attempted=new Set(records.filter(r=>r.kind==='conversation').map(r=>r.contentId));
  const completed=new Map<string,number>();for(const r of records){if(r.kind==='conversation'){const result=practiceResult(pack,r);if(result?.achieved&&result.independent===result.total)completed.set(r.contentId,(completed.get(r.contentId)??0)+1)}}
  const travel=/travel|hotel|station|airport|train|ticket|directions|transport|flight|bus/i;
  return dialogues.map(d=>{
   const mission=nextMission(d,records.filter((r):r is Extract<PracticeRecord,{kind:'conversation'}>=>r.kind==='conversation')),turns=mission?d.turns.filter(t=>mission.expected[t.id]):d.turns;
   const tokens=turns.flatMap(t=>tokenize(t.partner,pack).filter(x=>/\p{Script=Han}/u.test(x.text)));
   const familiarity=tokens.length?tokens.filter(t=>t.units.some(u=>known.has(u.id))).length/tokens.length:0;
-  const replies=turns.flatMap(t=>t.replies.filter(r=>!mission||r.id===mission.expected[t.id]).flatMap(r=>tokenize(r.forms[0]??'',pack).filter(x=>x.lexical)));const responseFamiliarity=replies.length?replies.filter(t=>t.units.some(u=>productive.has(u.id))).length/replies.length:0;const done=completed.get(d.id)??0;const next=transfer.get(d.id);const transferReady=next&&familiarity>=.85&&responseFamiliarity>=.75?next:undefined;return {dialogue:d,familiarity,responseFamiliarity,transfer:transferReady,mode:familiarity>=.85&&responseFamiliarity>=.75?'written' as const:'guided' as const,score:.6*familiarity+.4*responseFamiliarity+(transferReady?(transferReady.afterMs>=DAY?.6:.35):0)+(done?-Math.min(.25,done*.10):.1)+(goal==='travel'&&travel.test(d.title+' '+d.description)?.15:0)};
+  const replies=turns.flatMap(t=>t.replies.filter(r=>!mission||r.id===mission.expected[t.id]).flatMap(r=>tokenize(r.forms[0]??'',pack).filter(x=>x.lexical)));const responseFamiliarity=replies.length?replies.filter(t=>t.units.some(u=>productive.has(u.id))).length/replies.length:0;const done=completed.get(d.id)??0;const next=transfer.get(d.id);const transferReady=next&&familiarity>=.85&&responseFamiliarity>=.75?next:undefined;return {dialogue:d,familiarity,responseFamiliarity,transfer:transferReady,mode:familiarity>=.85&&responseFamiliarity>=.75?'written' as const:'guided' as const,score:.6*familiarity+.4*responseFamiliarity+(transferReady?(transferReady.afterMs>=DAY?.6:.35):0)+(done?-Math.min(.25,done*.10):.1)+(goal==='travel'&&travel.test(d.title+' '+d.description)?.15:0)+(coldStart&&!attempted.has(d.id)&&starterOrder.includes(d.id)?1-.1*starterOrder.indexOf(d.id):0)};
  }).sort((a,b)=>b.score-a.score||a.dialogue.id.localeCompare(b.dialogue.id));
 }
 
