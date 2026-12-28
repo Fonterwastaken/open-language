@@ -11,6 +11,10 @@ let revision=process.env.CF_PAGES_COMMIT_SHA??'';if(!/^[a-f0-9]{40}$/.test(revis
 const origin=process.env.OL_PUBLIC_ORIGIN;
 if(origin){const u=new URL(origin);if(u.protocol!=='https:'||u.pathname!=='/'||u.username||u.password||u.search||u.hash||!/^https:\/\/[a-zA-Z0-9.-]+\/?$/.test(origin))throw Error('OL_PUBLIC_ORIGIN must be the final HTTPS origin, without a path.');for(const path of ['index.html','landing/index.html','learn.html']){const canonical=new URL(path==='learn.html'?'/learn':'/',u).href;const html=await readFile(dir+'/'+path,'utf8');const meta=(html.includes('rel="canonical"')?'':`<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">`)+(html.includes('property="og:image"')?'':`<meta property="og:image" content="${new URL('/landing/share.png',u).href}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`);if(meta)await writeFile(dir+'/'+path,html.replace('</head>',meta+'</head>'))}}
 await writeFile(dir+'/_routes.json',JSON.stringify({version:1,include:['/api/learner/*','/api/telemetry/*'],exclude:[]}));
+const seoBase=(origin??'https://openlang.app').replace(/\/$/,'');
+const seoPages=['','/diagnostic','/experiment','/study'];
+await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seoPages.map(p=>`  <url><loc>${seoBase}${p||'/'}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(dir+'/robots.txt',`User-agent: *\nAllow: /\nDisallow: /learn\n\nSitemap: ${seoBase}/sitemap.xml\n`);
 await writeFile(dir+'/404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/styles.css"><title>Page not found</title><main class="stack"><h1>Page not found.</h1><p>Return to your learning space.</p><a class="secondary" href="/learn">Open Language</a></main></html>');
 await writeFile(dir+'/_headers',`/*
   X-Content-Type-Options: nosniff
