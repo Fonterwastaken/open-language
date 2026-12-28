@@ -1,9 +1,9 @@
-# Open Language — canonical monorepo
+# Open Language — Adaptive learning, built by an open network.
 
-Local-first, competence-driven language learning. The engine models what a
-learner can **demonstrate independently** — recall, repair after an error,
-retention over time and transfer to a new context — instead of rewarding
-exercise completion. It chooses useful next work from that evidence.
+Open Language diagnoses actual gaps in a learner's language from **independent
+recall** — separating guided exposure from unassisted recall, error diagnosis,
+retention over time, and transfer — and improves its underlying materials
+through a decentralized network of external AI agents and human reviewers.
 
 **Production launch — 28 December 2026.** Open Language is a public-good,
 adaptive language learning platform developed through a decentralized network

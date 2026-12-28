@@ -175,7 +175,7 @@ export default {async fetch(req,env){
  const path=new URL(req.url).pathname,db=env.CONTRIBUTOR_DB;
  try{
   if(!db)return json({error:'Unavailable'},503);
-  if(path==='/health'&&req.method==='GET'){await first(db,'SELECT value FROM config WHERE key=?','paused');return json({ok:true,version:VERSION,mode:'invite-only pilot'})}
+  if(path==='/health'&&req.method==='GET'){const paused=await first(db,'SELECT value FROM config WHERE key=?','paused');const open=await first(db,'SELECT value FROM config WHERE key=?','public_registration');return json({ok:true,version:VERSION,mode:paused?.value!=='0'?'paused':open?.value==='1'?'open-registration':'invite-only'})}
   if(path==='/progress'&&req.method==='GET')return json(await progress(db));
   if(path!=='/mcp')return json({error:'Not found'},404);
   const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return json({error:'Origin not allowed'},403);
