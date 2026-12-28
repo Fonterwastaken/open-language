@@ -18,7 +18,7 @@ system. There are deliberately **no third-party trackers or pixels**.
    automated-known / human-like only from explicit flags. *Human-like is never
    reported as confirmed human.* Synthetic, CI, and local events are excluded
    from product denominators in reports.
-5. **No fabricated acceptance.** Until the operator provisions `TELEMETRY_DB`,
+5. **No fabricated acceptance.** Until either a dedicated `TELEMETRY_DB` or the existing `LEARNER_DB` binding is present,
    the ingest endpoint returns `503 {provisioned:false}`. It never pretends
    events were stored.
 
@@ -69,16 +69,33 @@ learners, and contributors are separate units and are never mixed.
 
 Production runs on Cloudflare Pages; bindings are dashboard-managed.
 
-1. Create the database: `wrangler d1 create open-language-telemetry`.
-2. Apply the schema: `wrangler d1 execute open-language-telemetry --file=migrations/telemetry/0001_telemetry_events.sql`.
-3. Bind it on the Pages project as `TELEMETRY_DB`.
-4. (Optional) set `TELEMETRY_ALLOWED_ORIGINS` (comma-separated; default
-   `https://openlang.app`) and `TELEMETRY_REPORT_TOKEN` (secret) to enable
-   `GET /api/telemetry/report`.
+To avoid consuming another database from the Cloudflare account's D1 quota,
+the preferred production configuration is to reuse the existing
+environment-specific `LEARNER_DB` binding and store events in a separate
+`telemetry_events` table:
 
-Until step 3, `POST /api/telemetry/events` returns 503 honestly. The report
-endpoint returns 503 until a token is configured, and then requires
-`Authorization: Bearer <token>` — analytics are never public by default.
+1. Apply `migrations/learner-cloud/0004_telemetry_events.sql` to the
+   production learner D1 database (or let the function create the identical
+   table on first use via `ensureTelemetryStore`).
+2. Keep the existing `LEARNER_DB` binding on the Pages project. Preview
+   Workers bind the separate preview database, so preview telemetry never
+   touches production rows.
+3. Set `TELEMETRY_REPORT_TOKEN` (secret) to enable
+   `GET /api/telemetry/report`. Without it the report endpoint returns
+   `503 {configured:false}`; with it, a bearer token is required. Analytics
+   are never public by default.
+4. Optional: set `TELEMETRY_ALLOWED_ORIGINS` (comma-separated; default
+   `https://openlang.app`).
+
+A dedicated `TELEMETRY_DB` binding, when quota allows, takes precedence over
+the shared-table fallback. Until either binding exists, the endpoint returns
+503 honestly.
+
+Verify a deployment with the manual GitHub Actions workflow
+**Telemetry production check** (`.github/workflows/telemetry-production-check.yml`).
+It sends one explicitly flagged self-test event, one duplicate delivery, and
+one PII-shaped payload that must be rejected; it does not send product-user
+or learner data.
 
 ## Privacy pointers
 
