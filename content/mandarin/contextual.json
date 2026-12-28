@@ -1,0 +1,1612 @@
+[
+  {
+    "id": "desire.practice",
+    "skill": "desire.production",
+    "partition": "practice",
+    "setting": "Cafe",
+    "partner": "你想喝什么？",
+    "intent": "Order coffee. Say that you want to drink coffee.",
+    "answers": [
+      "我想喝咖啡",
+      "想喝咖啡",
+      "我想喝咖啡谢谢",
+      "我想喝一杯咖啡",
+      "想喝一杯咖啡",
+      "我想喝点咖啡",
+      "想喝点咖啡"
+    ],
+    "hint": "我想 + 喝 + drink",
+    "explanation": "想 expresses a wish; the subject can be omitted when it is clear.",
+    "requires": [
+      "lex.5496-5561.recall",
+      "desire.production"
+    ],
+    "topic": "Food & drink",
+    "reaction": "好的。",
+    "partnerMeaning": "What would you like to drink?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "desire.assessment",
+    "skill": "desire.production",
+    "partition": "assessment",
+    "setting": "At lunch",
+    "partner": "你想吃什么？",
+    "intent": "Say that you want to eat noodles.",
+    "answers": [
+      "我想吃面条",
+      "想吃面条"
+    ],
+    "hint": "我想 + 喝 + drink",
+    "explanation": "想 expresses a wish; the subject can be omitted when it is clear.",
+    "requires": [
+      "lex.5403.recall",
+      "lex.9762-6761.recall",
+      "desire.production"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "想吃面条"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "negation.practice",
+    "skill": "negation.production",
+    "partition": "practice",
+    "setting": "Cafe",
+    "partner": "你想喝咖啡吗？",
+    "intent": "Say you do not want coffee.",
+    "answers": [
+      "我不想喝咖啡",
+      "不想喝咖啡",
+      "我不想喝咖啡谢谢",
+      "不想喝咖啡谢谢"
+    ],
+    "hint": "不想 + verb",
+    "explanation": "不 goes before 想.",
+    "requires": [
+      "lex.5496-5561.recall",
+      "negation.production"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "不想喝咖啡"
+        ]
+      ],
+      [
+        [
+          "我不想喝咖啡谢谢"
+        ]
+      ],
+      [
+        [
+          "不想喝咖啡谢谢"
+        ]
+      ]
+    ],
+    "reaction": "好的。",
+    "partnerMeaning": "Do you want coffee?",
+    "reactionMeaning": "Okay.",
+    "errors": [
+      {
+        "id": "negation.missing",
+        "answers": [
+          "我想喝咖啡",
+          "想喝咖啡"
+        ],
+        "feedback": "This says you want coffee. Put 不 before 想 to express that you do not want it."
+      }
+    ]
+  },
+  {
+    "id": "negation.assessment",
+    "skill": "negation.production",
+    "partition": "assessment",
+    "setting": "Lunch invitation",
+    "partner": "你想吃米饭吗？",
+    "intent": "Say you do not want to eat rice.",
+    "answers": [
+      "我不想吃米饭",
+      "不想吃米饭"
+    ],
+    "hint": "不想 + verb",
+    "explanation": "不 goes before 想.",
+    "requires": [
+      "lex.5403.recall",
+      "lex.7c73-996d.recall",
+      "negation.production"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "不想吃米饭"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "question.practice",
+    "skill": "question.production",
+    "partition": "practice",
+    "setting": "At a cafe",
+    "partner": "你好！",
+    "intent": "Ask if the other person wants coffee. Use 吗.",
+    "answers": [
+      "你想喝咖啡吗",
+      "想喝咖啡吗",
+      "你想喝点咖啡吗",
+      "想喝点咖啡吗"
+    ],
+    "hint": "Statement + 吗",
+    "explanation": "吗 changes a statement into a yes/no question.",
+    "requires": [
+      "lex.5496-5561.recall",
+      "question.production"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "你想喝咖啡吗"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "想喝咖啡吗"
+        ]
+      ],
+      [
+        [
+          "你想喝点咖啡吗"
+        ]
+      ],
+      [
+        [
+          "想喝点咖啡吗"
+        ]
+      ]
+    ],
+    "reaction": "想。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "Yes, I do."
+  },
+  {
+    "id": "question.assessment",
+    "skill": "question.production",
+    "partition": "assessment",
+    "setting": "Lunch invitation",
+    "partner": "你好！",
+    "intent": "Ask if the other person wants to eat noodles.",
+    "answers": [
+      "你想吃面条吗",
+      "想吃面条吗"
+    ],
+    "hint": "Statement + 吗",
+    "explanation": "吗 changes a statement into a yes/no question.",
+    "requires": [
+      "lex.5403.recall",
+      "lex.9762-6761.recall",
+      "question.production"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "你想吃面条吗"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "想吃面条吗"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.identity.practice",
+    "skill": "grammar.identity.writing",
+    "partition": "practice",
+    "setting": "New colleague",
+    "partner": "你好！",
+    "intent": "Introduce the third person as a teacher: he is a teacher.",
+    "answers": [
+      "他是老师"
+    ],
+    "hint": "A 是 B",
+    "explanation": "是 links a person to an identity.",
+    "requires": [
+      "lex.4ed6.recall",
+      "grammar.identity.writing"
+    ],
+    "topic": "Meeting people",
+    "reaction": "明白了。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.identity.assessment",
+    "skill": "grammar.identity.writing",
+    "partition": "assessment",
+    "setting": "Meet a new colleague",
+    "partner": "你好！",
+    "intent": "Identify her as a student.",
+    "answers": [
+      "她是学生"
+    ],
+    "hint": "A 是 B",
+    "explanation": "是 links a person to an identity.",
+    "requires": [
+      "lex.5979.recall",
+      "grammar.identity.writing"
+    ],
+    "topic": "Meeting people"
+  },
+  {
+    "id": "grammar.identity-negative.practice",
+    "skill": "grammar.identity-negative.writing",
+    "partition": "practice",
+    "setting": "At reception",
+    "partner": "他是医生吗？",
+    "intent": "Correct the assumption: he is not a doctor.",
+    "answers": [
+      "他不是医生"
+    ],
+    "hint": "A 不是 B",
+    "explanation": "不 precedes 是.",
+    "requires": [
+      "lex.4ed6.recall",
+      "grammar.identity-negative.writing"
+    ],
+    "topic": "Meeting people",
+    "reaction": "明白了。",
+    "partnerMeaning": "Is he a doctor?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.identity-negative.assessment",
+    "skill": "grammar.identity-negative.writing",
+    "partition": "assessment",
+    "setting": "At school",
+    "partner": "她是老师吗？",
+    "intent": "Say that she is not a teacher.",
+    "answers": [
+      "她不是老师"
+    ],
+    "hint": "A 不是 B",
+    "explanation": "不 precedes 是.",
+    "requires": [
+      "lex.5979.recall",
+      "grammar.identity-negative.writing"
+    ],
+    "topic": "Meeting people"
+  },
+  {
+    "id": "grammar.name.practice",
+    "skill": "grammar.name.writing",
+    "partition": "practice",
+    "setting": "Meeting someone",
+    "partner": "你叫什么名字？",
+    "intent": "Introduce yourself as 小雨.",
+    "answers": [
+      "我叫小雨",
+      "叫小雨",
+      "我的名字叫小雨",
+      "我的名字是小雨"
+    ],
+    "hint": "我叫 + name",
+    "explanation": "Use 叫 to introduce a name.",
+    "requires": [
+      "grammar.name.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "叫小雨"
+        ]
+      ],
+      [
+        [
+          "我的名字叫小雨"
+        ]
+      ],
+      [
+        [
+          "我的名字是小雨"
+        ]
+      ]
+    ],
+    "reaction": "很高兴认识你。",
+    "partnerMeaning": "What is your name?",
+    "reactionMeaning": "Nice to meet you."
+  },
+  {
+    "id": "grammar.name.assessment",
+    "skill": "grammar.name.writing",
+    "partition": "assessment",
+    "setting": "A second introduction",
+    "partner": "你叫什么名字？",
+    "intent": "Introduce yourself as 小雪.",
+    "answers": [
+      "我叫小雪",
+      "叫小雪"
+    ],
+    "hint": "我叫 + name",
+    "explanation": "Use 叫 to introduce a name.",
+    "requires": [
+      "grammar.name.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "叫小雪"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.possession.practice",
+    "skill": "grammar.possession.writing",
+    "partition": "practice",
+    "setting": "Packing a bag",
+    "partner": "你有什么？",
+    "intent": "Say that you have a phone.",
+    "answers": [
+      "我有手机",
+      "有手机",
+      "我有一部手机",
+      "有一部手机"
+    ],
+    "hint": "A 有 B",
+    "explanation": "有 means have; the subject can be omitted in a reply.",
+    "requires": [
+      "grammar.possession.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "有手机"
+        ]
+      ],
+      [
+        [
+          "我有一部手机"
+        ]
+      ],
+      [
+        [
+          "有一部手机"
+        ]
+      ]
+    ],
+    "reaction": "好的。",
+    "partnerMeaning": "What do you have?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "grammar.possession.assessment",
+    "skill": "grammar.possession.writing",
+    "partition": "assessment",
+    "setting": "Packing for a trip",
+    "partner": "你有什么？",
+    "intent": "Say that you have a ticket.",
+    "answers": [
+      "我有票",
+      "有票"
+    ],
+    "hint": "A 有 B",
+    "explanation": "有 means have; the subject can be omitted in a reply.",
+    "requires": [
+      "lex.7968.recall",
+      "grammar.possession.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "有票"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.negative-possession.practice",
+    "skill": "grammar.negative-possession.writing",
+    "partition": "practice",
+    "setting": "At the ticket counter",
+    "partner": "你有票吗？",
+    "intent": "Say that you do not have a ticket.",
+    "answers": [
+      "我没有票",
+      "没有票",
+      "我没有票啊",
+      "没有票啊"
+    ],
+    "hint": "没有 + noun",
+    "explanation": "Use 没有 rather than 不有 to express not having something.",
+    "requires": [
+      "lex.7968.recall",
+      "grammar.negative-possession.writing"
+    ],
+    "errors": [
+      {
+        "id": "grammar.negative-possession.pattern",
+        "answers": [
+          "我不有票",
+          "不有票"
+        ],
+        "feedback": "Use 没有 to say that you do not have something, not 不有."
+      }
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "没有票"
+        ]
+      ],
+      [
+        [
+          "我没有票啊"
+        ]
+      ],
+      [
+        [
+          "没有票啊"
+        ]
+      ]
+    ],
+    "reaction": "好的。",
+    "partnerMeaning": "Do you have a ticket?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "grammar.negative-possession.assessment",
+    "skill": "grammar.negative-possession.writing",
+    "partition": "assessment",
+    "setting": "Borrowing something",
+    "partner": "你有水吗？",
+    "intent": "Say that you do not have water.",
+    "answers": [
+      "我没有水",
+      "没有水"
+    ],
+    "hint": "没有 + noun",
+    "explanation": "Use 没有 rather than 不有 to express not having something.",
+    "requires": [
+      "grammar.negative-possession.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "没有水"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.location.assessment",
+    "skill": "grammar.location.writing",
+    "partition": "assessment",
+    "setting": "Meeting a friend",
+    "partner": "你在哪里？",
+    "intent": "Say that you are at the shop.",
+    "answers": [
+      "我在商店",
+      "在商店"
+    ],
+    "hint": "在 + place",
+    "explanation": "在 marks location.",
+    "requires": [
+      "lex.5546-5e97.recall",
+      "grammar.location.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "在商店"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.location-question.practice",
+    "skill": "grammar.location-question.writing",
+    "partition": "practice",
+    "setting": "Looking for someone",
+    "partner": "你好！",
+    "intent": "Ask where the doctor is.",
+    "answers": [
+      "医生在哪里",
+      "医生在哪儿",
+      "请问医生在哪里",
+      "请问医生在哪儿"
+    ],
+    "hint": "A 在哪里？",
+    "explanation": "The question word replaces the unknown place. 哪儿 is another common form.",
+    "requires": [
+      "lex.533b-751f.recall",
+      "grammar.location-question.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "医生在哪里"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "医生在哪儿"
+        ]
+      ],
+      [
+        [
+          "请问医生在哪里"
+        ]
+      ],
+      [
+        [
+          "请问医生在哪儿"
+        ]
+      ]
+    ],
+    "reaction": "在医院。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "At the hospital."
+  },
+  {
+    "id": "grammar.location-question.assessment",
+    "skill": "grammar.location-question.writing",
+    "partition": "assessment",
+    "setting": "Looking for your things",
+    "partner": "你好！",
+    "intent": "Ask where the computer is.",
+    "answers": [
+      "电脑在哪里",
+      "电脑在哪儿"
+    ],
+    "hint": "A 在哪里？",
+    "explanation": "The question word replaces the unknown place. 哪儿 is another common form.",
+    "requires": [
+      "lex.7535-8111.recall",
+      "grammar.location-question.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "电脑在哪里"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "电脑在哪儿"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.motion.practice",
+    "skill": "grammar.motion.writing",
+    "partition": "practice",
+    "setting": "Going out",
+    "partner": "你去哪里？",
+    "intent": "Say that you are going to Shanghai.",
+    "answers": [
+      "我去上海",
+      "去上海"
+    ],
+    "hint": "去 + place",
+    "explanation": "去 describes movement toward a destination.",
+    "requires": [
+      "lex.4e0a-6d77.recall",
+      "grammar.motion.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "去上海"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "Where are you going?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.motion.assessment",
+    "skill": "grammar.motion.writing",
+    "partition": "assessment",
+    "setting": "Planning a trip",
+    "partner": "你去哪里？",
+    "intent": "Say that you are going to Beijing.",
+    "answers": [
+      "我去北京",
+      "去北京"
+    ],
+    "hint": "去 + place",
+    "explanation": "去 describes movement toward a destination.",
+    "requires": [
+      "lex.5317-4eac.recall",
+      "grammar.motion.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "去北京"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.verb-object.practice",
+    "skill": "grammar.verb-object.writing",
+    "partition": "practice",
+    "setting": "At lunch",
+    "partner": "你吃什么？",
+    "intent": "Say you eat noodles.",
+    "answers": [
+      "我吃面条",
+      "吃面条"
+    ],
+    "hint": "Subject + verb + object",
+    "explanation": "The object follows the verb.",
+    "requires": [
+      "lex.9762-6761.recall",
+      "grammar.verb-object.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "吃面条"
+        ]
+      ]
+    ],
+    "reaction": "好的。",
+    "partnerMeaning": "What do you eat?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "grammar.verb-object.assessment",
+    "skill": "grammar.verb-object.writing",
+    "partition": "assessment",
+    "setting": "At a cafe",
+    "partner": "你喝什么？",
+    "intent": "Say you drink tea.",
+    "answers": [
+      "我喝茶",
+      "喝茶"
+    ],
+    "hint": "Subject + verb + object",
+    "explanation": "The object follows the verb.",
+    "requires": [
+      "grammar.verb-object.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "喝茶"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.like.practice",
+    "skill": "grammar.like.writing",
+    "partition": "practice",
+    "setting": "Talking about hobbies",
+    "partner": "你喜欢什么？",
+    "intent": "Say that you like movies.",
+    "answers": [
+      "我喜欢电影",
+      "喜欢电影",
+      "我喜欢看电影",
+      "喜欢看电影"
+    ],
+    "hint": "喜欢 + object",
+    "explanation": "Use 喜欢 to express a preference.",
+    "requires": [
+      "grammar.like.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "喜欢电影"
+        ]
+      ],
+      [
+        [
+          "我喜欢看电影"
+        ]
+      ],
+      [
+        [
+          "喜欢看电影"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "What do you like?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.like.assessment",
+    "skill": "grammar.like.writing",
+    "partition": "assessment",
+    "setting": "At a cafe",
+    "partner": "你喜欢什么？",
+    "intent": "Say that you like coffee.",
+    "answers": [
+      "我喜欢咖啡",
+      "喜欢咖啡"
+    ],
+    "hint": "喜欢 + object",
+    "explanation": "Use 喜欢 to express a preference.",
+    "requires": [
+      "grammar.like.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "喜欢咖啡"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.adjective.practice",
+    "skill": "grammar.adjective.writing",
+    "partition": "practice",
+    "setting": "After a long day",
+    "partner": "你怎么样？",
+    "intent": "Say that you are tired (use 很).",
+    "answers": [
+      "我很累",
+      "很累"
+    ],
+    "hint": "很 + adjective",
+    "explanation": "很 often links a subject to a gradable adjective.",
+    "requires": [
+      "grammar.adjective.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "很累"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "How are you?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.adjective.assessment",
+    "skill": "grammar.adjective.writing",
+    "partition": "assessment",
+    "setting": "Before lunch",
+    "partner": "你怎么样？",
+    "intent": "Say that you are hungry (use 很).",
+    "answers": [
+      "我很饿",
+      "很饿"
+    ],
+    "hint": "很 + adjective",
+    "explanation": "很 often links a subject to a gradable adjective.",
+    "requires": [
+      "grammar.adjective.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "很饿"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.time-before-verb.practice",
+    "skill": "grammar.time-before-verb.writing",
+    "partition": "practice",
+    "setting": "Planning tomorrow",
+    "partner": "你明天去哪里？",
+    "intent": "Say you are going to school tomorrow.",
+    "answers": [
+      "我明天去学校",
+      "明天我去学校",
+      "明天去学校"
+    ],
+    "hint": "Time before the verb",
+    "explanation": "Time can come before or after the subject, but before 去.",
+    "requires": [
+      "grammar.time-before-verb.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "我"
+        ],
+        [
+          "明天"
+        ],
+        [
+          "去学校"
+        ]
+      ],
+      [
+        [
+          "明天"
+        ],
+        [
+          "",
+          "我"
+        ],
+        [
+          "去学校"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "Where are you going tomorrow?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.time-before-verb.assessment",
+    "skill": "grammar.time-before-verb.writing",
+    "partition": "assessment",
+    "setting": "Planning today",
+    "partner": "你今天去哪里？",
+    "intent": "Say you are going to the hospital today.",
+    "answers": [
+      "我今天去医院",
+      "今天我去医院",
+      "今天去医院"
+    ],
+    "hint": "Time before the verb",
+    "explanation": "Time can come before or after the subject, but before 去.",
+    "requires": [
+      "grammar.time-before-verb.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "我"
+        ],
+        [
+          "今天"
+        ],
+        [
+          "去医院"
+        ]
+      ],
+      [
+        [
+          "今天"
+        ],
+        [
+          "",
+          "我"
+        ],
+        [
+          "去医院"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.classifier-specific.practice",
+    "skill": "grammar.classifier-specific.writing",
+    "partition": "practice",
+    "setting": "At a bookstore",
+    "partner": "你要什么？",
+    "intent": "Ask for three books. Give only the quantity phrase.",
+    "answers": [
+      "三本书"
+    ],
+    "hint": "Number + 本 + book",
+    "explanation": "本 is the classifier for books.",
+    "requires": [
+      "grammar.classifier-specific.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "reaction": "好的。",
+    "partnerMeaning": "What would you like?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "grammar.classifier-specific.assessment",
+    "skill": "grammar.classifier-specific.writing",
+    "partition": "assessment",
+    "setting": "At the cafe",
+    "partner": "你要什么？",
+    "intent": "Ask for two cups of tea. Give only the quantity phrase.",
+    "answers": [
+      "两杯茶"
+    ],
+    "hint": "Number + 本 + book",
+    "explanation": "本 is the classifier for books.",
+    "requires": [
+      "grammar.classifier-specific.writing"
+    ],
+    "topic": "Food & drink"
+  },
+  {
+    "id": "grammar.price.practice",
+    "skill": "grammar.price.writing",
+    "partition": "practice",
+    "setting": "At the shop",
+    "partner": "你好！",
+    "intent": "Ask how much the phone costs.",
+    "answers": [
+      "手机多少钱",
+      "请问手机多少钱",
+      "请问手机多少钱啊"
+    ],
+    "hint": "Noun + 多少钱",
+    "explanation": "多少钱 asks the price.",
+    "requires": [
+      "lex.624b-673a.recall",
+      "grammar.price.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "手机多少钱"
+        ]
+      ],
+      [
+        [
+          "请问手机多少钱"
+        ]
+      ],
+      [
+        [
+          "请问手机多少钱啊"
+        ]
+      ]
+    ],
+    "reaction": "一百块。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "One hundred yuan."
+  },
+  {
+    "id": "grammar.price.assessment",
+    "skill": "grammar.price.writing",
+    "partition": "assessment",
+    "setting": "At a store",
+    "partner": "你好！",
+    "intent": "Ask how much the computer costs.",
+    "answers": [
+      "电脑多少钱"
+    ],
+    "hint": "Noun + 多少钱",
+    "explanation": "多少钱 asks the price.",
+    "requires": [
+      "lex.7535-8111.recall",
+      "grammar.price.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "电脑多少钱"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.permission.practice",
+    "skill": "grammar.permission.writing",
+    "partition": "practice",
+    "setting": "At a cafe",
+    "partner": "你好！",
+    "intent": "Ask if you may drink tea.",
+    "answers": [
+      "我可以喝茶吗",
+      "可以喝茶吗",
+      "请问我可以喝茶吗",
+      "请问可以喝茶吗"
+    ],
+    "hint": "可以 + verb + 吗",
+    "explanation": "可以 asks permission; 我 is optional when context is clear.",
+    "requires": [
+      "drink.recall",
+      "tea.recall",
+      "grammar.permission.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "我可以喝茶吗"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "可以喝茶吗"
+        ]
+      ],
+      [
+        [
+          "请问我可以喝茶吗"
+        ]
+      ],
+      [
+        [
+          "请问可以喝茶吗"
+        ]
+      ]
+    ],
+    "reaction": "可以。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "Yes, you may."
+  },
+  {
+    "id": "grammar.permission.assessment",
+    "skill": "grammar.permission.writing",
+    "partition": "assessment",
+    "setting": "Visiting someone",
+    "partner": "你好！",
+    "intent": "Ask if you may drink water.",
+    "answers": [
+      "我可以喝水吗",
+      "可以喝水吗"
+    ],
+    "hint": "可以 + verb + 吗",
+    "explanation": "可以 asks permission; 我 is optional when context is clear.",
+    "requires": [
+      "drink.recall",
+      "water.recall",
+      "grammar.permission.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "我可以喝水吗"
+        ]
+      ],
+      [
+        [
+          "",
+          "请问"
+        ],
+        [
+          "可以喝水吗"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.also.practice",
+    "skill": "grammar.also.writing",
+    "partition": "practice",
+    "setting": "Meeting a friend",
+    "partner": "我喜欢音乐。",
+    "intent": "Say that you also like music.",
+    "answers": [
+      "我也喜欢音乐",
+      "也喜欢音乐"
+    ],
+    "hint": "也 before the verb",
+    "explanation": "也 expresses also and comes before 喜欢.",
+    "requires": [
+      "lex.97f3-4e50.recall",
+      "grammar.also.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "也喜欢音乐"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "I like music.",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.also.assessment",
+    "skill": "grammar.also.writing",
+    "partition": "assessment",
+    "setting": "Talking about hobbies",
+    "partner": "我喜欢电影。",
+    "intent": "Say that you also like movies.",
+    "answers": [
+      "我也喜欢电影",
+      "也喜欢电影"
+    ],
+    "hint": "也 before the verb",
+    "explanation": "也 expresses also and comes before 喜欢.",
+    "requires": [
+      "lex.7535-5f71.recall",
+      "grammar.also.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "也喜欢电影"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.together.practice",
+    "skill": "grammar.together.writing",
+    "partition": "practice",
+    "setting": "Making plans",
+    "partner": "你好！",
+    "intent": "Suggest going to the shop together: we go to the shop together.",
+    "answers": [
+      "我们一起去商店",
+      "一起去商店",
+      "我们一起去商店吧",
+      "一起去商店吧"
+    ],
+    "hint": "一起 + action",
+    "explanation": "一起 means together.",
+    "requires": [
+      "lex.5546-5e97.recall",
+      "grammar.together.writing"
+    ],
+    "topic": "Getting around & plans",
+    "reaction": "明白了。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.together.assessment",
+    "skill": "grammar.together.writing",
+    "partition": "assessment",
+    "setting": "Making plans",
+    "partner": "你好！",
+    "intent": "Suggest going to the hospital together.",
+    "answers": [
+      "我们一起去医院",
+      "一起去医院"
+    ],
+    "hint": "一起 + action",
+    "explanation": "一起 means together.",
+    "requires": [
+      "lex.533b-9662.recall",
+      "grammar.together.writing"
+    ],
+    "topic": "Getting around & plans"
+  },
+  {
+    "id": "grammar.progressive.practice",
+    "skill": "grammar.progressive.writing",
+    "partition": "practice",
+    "setting": "On the phone",
+    "partner": "你在做什么？",
+    "intent": "Say that you are watching a movie right now (use 正在).",
+    "answers": [
+      "我正在看电影",
+      "正在看电影"
+    ],
+    "hint": "正在 + action",
+    "explanation": "正在 emphasizes an ongoing action.",
+    "requires": [
+      "lex.7535-5f71.recall",
+      "grammar.progressive.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "正在看电影"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "What are you doing?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.progressive.assessment",
+    "skill": "grammar.progressive.writing",
+    "partition": "assessment",
+    "setting": "At home",
+    "partner": "你在做什么？",
+    "intent": "Say that you are drinking tea right now (use 正在).",
+    "answers": [
+      "我正在喝茶",
+      "正在喝茶"
+    ],
+    "hint": "正在 + action",
+    "explanation": "正在 emphasizes an ongoing action.",
+    "requires": [
+      "tea.recall",
+      "grammar.progressive.writing"
+    ],
+    "topic": "Meeting people",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "正在喝茶"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.negative-past.practice",
+    "skill": "grammar.negative-past.writing",
+    "partition": "practice",
+    "setting": "After lunch",
+    "partner": "你喝咖啡了吗？",
+    "intent": "Say that you did not drink coffee.",
+    "answers": [
+      "我没喝咖啡",
+      "我没有喝咖啡",
+      "没喝咖啡",
+      "没有喝咖啡"
+    ],
+    "hint": "没(有) + verb",
+    "explanation": "Use 没 or 没有 for this past negation.",
+    "requires": [
+      "lex.5496-5561.recall",
+      "grammar.negative-past.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "没",
+          "没有"
+        ],
+        [
+          "喝咖啡"
+        ]
+      ]
+    ],
+    "reaction": "好的。",
+    "partnerMeaning": "Did you drink coffee?",
+    "reactionMeaning": "Okay."
+  },
+  {
+    "id": "grammar.negative-past.assessment",
+    "skill": "grammar.negative-past.writing",
+    "partition": "assessment",
+    "setting": "After shopping",
+    "partner": "你买手机了吗？",
+    "intent": "Say that you did not buy a phone.",
+    "answers": [
+      "我没买手机",
+      "我没有买手机",
+      "没买手机",
+      "没有买手机"
+    ],
+    "hint": "没(有) + verb",
+    "explanation": "Use 没 or 没有 for this past negation.",
+    "requires": [
+      "lex.624b-673a.recall",
+      "grammar.negative-past.writing"
+    ],
+    "topic": "Shopping & essentials",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "没",
+          "没有"
+        ],
+        [
+          "买手机"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.experience-guo.practice",
+    "skill": "grammar.experience-guo.writing",
+    "partition": "practice",
+    "setting": "Talking about travel",
+    "partner": "你去过哪里？",
+    "intent": "Say you have been to Shanghai.",
+    "answers": [
+      "我去过上海",
+      "去过上海"
+    ],
+    "hint": "Verb + 过",
+    "explanation": "过 marks prior experience.",
+    "requires": [
+      "grammar.experience-guo.writing"
+    ],
+    "topic": "Getting around & plans",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "去过上海"
+        ]
+      ]
+    ],
+    "reaction": "明白了。",
+    "partnerMeaning": "Where have you been?",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.experience-guo.assessment",
+    "skill": "grammar.experience-guo.writing",
+    "partition": "assessment",
+    "setting": "Talking about food",
+    "partner": "你吃过什么？",
+    "intent": "Say you have eaten noodles before.",
+    "answers": [
+      "我吃过面条",
+      "吃过面条"
+    ],
+    "hint": "Verb + 过",
+    "explanation": "过 marks prior experience.",
+    "requires": [
+      "lex.9762-6761.recall",
+      "grammar.experience-guo.writing"
+    ],
+    "topic": "Food & drink",
+    "grammar": [
+      [
+        [
+          "",
+          "我"
+        ],
+        [
+          "吃过面条"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "grammar.comparison.practice",
+    "skill": "grammar.comparison.writing",
+    "partition": "practice",
+    "setting": "Comparing people",
+    "partner": "你好！",
+    "intent": "Say she is taller than him.",
+    "answers": [
+      "她比他高"
+    ],
+    "hint": "A 比 B + adjective",
+    "explanation": "比 introduces the comparison.",
+    "requires": [
+      "grammar.comparison.writing"
+    ],
+    "topic": "Meeting people",
+    "reaction": "明白了。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.comparison.assessment",
+    "skill": "grammar.comparison.writing",
+    "partition": "assessment",
+    "setting": "Comparing schedules",
+    "partner": "你好！",
+    "intent": "Say he is busier than her.",
+    "answers": [
+      "他比她忙"
+    ],
+    "hint": "A 比 B + adjective",
+    "explanation": "比 introduces the comparison.",
+    "requires": [
+      "grammar.comparison.writing"
+    ],
+    "topic": "Meeting people"
+  },
+  {
+    "id": "grammar.negative-command.practice",
+    "skill": "grammar.negative-command.writing",
+    "partition": "practice",
+    "setting": "Giving advice",
+    "partner": "你好！",
+    "intent": "Tell someone not to drink tea.",
+    "answers": [
+      "别喝茶",
+      "不要喝茶",
+      "请别喝茶",
+      "请不要喝茶"
+    ],
+    "hint": "别 + verb",
+    "explanation": "别 expresses a negative instruction.",
+    "requires": [
+      "tea.recall",
+      "grammar.negative-command.writing"
+    ],
+    "topic": "Meeting people",
+    "reaction": "明白了。",
+    "partnerMeaning": "Hello!",
+    "reactionMeaning": "I understand."
+  },
+  {
+    "id": "grammar.negative-command.assessment",
+    "skill": "grammar.negative-command.writing",
+    "partition": "assessment",
+    "setting": "Giving advice",
+    "partner": "你好！",
+    "intent": "Tell someone not to eat rice.",
+    "answers": [
+      "别吃米饭"
+    ],
+    "hint": "别 + verb",
+    "explanation": "别 expresses a negative instruction.",
+    "requires": [
+      "lex.7c73-996d.recall",
+      "grammar.negative-command.writing"
+    ],
+    "topic": "Meeting people"
+  }
+]

@@ -10,6 +10,9 @@
   },
   "scripts": {
     "build": "tsc",
+    "generate:mandarin": "mkdir -p work language-packs && node scripts/build-mandarin.mjs",
+    "build:static": "npm run generate:mandarin && npm run build && node scripts/compile.mjs && node scripts/build-speech-lab.mjs && node scripts/build.mjs && OL_PUBLIC_ORIGIN=${OL_PUBLIC_ORIGIN:-https://openlang.app} node scripts/static-release.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "demo": "npm run build && node examples/demo.mjs",
     "science:demo": "npm run build && node examples/science-demo.mjs",
@@ -54,6 +57,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
+    "hanzi-writer-data": "^2.0.1",
     "playwright": "1.57.0",
     "typescript": "5.8.3"
   },

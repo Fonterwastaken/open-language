@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "id": "cmn-Hans.en",
+  "version": "0.2.0",
+  "targetLanguage": "cmn-Hans",
+  "teachingLocale": "en",
+  "direction": "ltr",
+  "title": "Mandarin",
+  "script": "Hans",
+  "normalization": {
+    "caseFold": true,
+    "ignorePunctuation": true
+  },
+  "provenance": {
+    "author": "Open Language draft",
+    "license": "CC BY 4.0 proposed; not yet formally released",
+    "reviewStatus": "draft"
+  },
+  "units": [
+    {
+      "id": "hello",
+      "kind": "lexeme",
+      "form": "你好",
+      "gloss": "hello",
+      "transliteration": "nǐ hǎo"
+    },
+    {
+      "id": "i",
+      "kind": "lexeme",
+      "form": "我",
+      "gloss": "I / me",
+      "transliteration": "wǒ"
+    },
+    {
+      "id": "water",
+      "kind": "lexeme",
+      "form": "水",
+      "gloss": "water",
+      "transliteration": "shuǐ"
+    },
+    {
+      "id": "tea",
+      "kind": "lexeme",
+      "form": "茶",
+      "gloss": "tea",
+      "transliteration": "chá"
+    },
+    {
+      "id": "drink",
+      "kind": "lexeme",
+      "form": "喝",
+      "gloss": "to drink",
+      "transliteration": "hē"
+    },
+    {
+      "id": "desire",
+      "kind": "construction",
+      "form": "想",
+      "gloss": "want / intend",
+      "transliteration": "xiǎng"
+    },
+    {
+      "id": "negation",
+      "kind": "construction",
+      "form": "不",
+      "gloss": "not",
+      "transliteration": "bù"
+    },
+    {
+      "id": "question",
+      "kind": "construction",
+      "form": "吗",
+      "gloss": "yes/no question particle",
+      "transliteration": "ma"
+    },
+    {
+      "id": "you",
+      "kind": "lexeme",
+      "form": "你",
+      "gloss": "you",
+      "transliteration": "nǐ"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "hello.recognition",
+      "unitId": "hello",
+      "modality": "recognition",
+      "prerequisites": [],
+      "label": "Recognize a greeting",
+      "weight": 1
+    },
+    {
+      "id": "i.recall",
+      "unitId": "i",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall the word for I",
+      "weight": 1
+    },
+    {
+      "id": "water.recall",
+      "unitId": "water",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall the word for water",
+      "weight": 1
+    },
+    {
+      "id": "tea.recall",
+      "unitId": "tea",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall the word for tea",
+      "weight": 1
+    },
+    {
+      "id": "drink.recall",
+      "unitId": "drink",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall the verb drink",
+      "weight": 1
+    },
+    {
+      "id": "desire.production",
+      "unitId": "desire",
+      "modality": "writing",
+      "prerequisites": [
+        "i.recall",
+        "drink.recall",
+        "water.recall",
+        "tea.recall"
+      ],
+      "label": "Express a wish",
+      "weight": 1
+    },
+    {
+      "id": "negation.production",
+      "unitId": "negation",
+      "modality": "writing",
+      "prerequisites": [
+        "desire.production"
+      ],
+      "label": "Express a negative wish",
+      "weight": 1
+    },
+    {
+      "id": "question.production",
+      "unitId": "question",
+      "modality": "writing",
+      "prerequisites": [
+        "desire.production",
+        "you.recall"
+      ],
+      "label": "Form a yes/no question",
+      "weight": 1
+    },
+    {
+      "id": "you.recall",
+      "unitId": "you",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall the word for you",
+      "weight": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "hello.1",
+      "competencyIds": [
+        "hello.recognition"
+      ],
+      "type": "recognize",
+      "prompt": "What does this greeting mean?",
+      "answers": [
+        "Hello"
+      ],
+      "hint": "A common greeting.",
+      "explanation": "你好 means hello.",
+      "durationSec": 20,
+      "display": "你好",
+      "transliteration": "nǐ hǎo",
+      "choices": [
+        "Hello",
+        "Thank you",
+        "Goodbye"
+      ],
+      "partition": "practice",
+      "contextId": "hello.1"
+    },
+    {
+      "id": "hello.2",
+      "competencyIds": [
+        "hello.recognition"
+      ],
+      "type": "recognize",
+      "prompt": "Choose the greeting for “Hello”.",
+      "answers": [
+        "你好"
+      ],
+      "hint": "It starts with 你.",
+      "explanation": "你好 · nǐ hǎo.",
+      "durationSec": 20,
+      "choices": [
+        "再见",
+        "你好",
+        "谢谢"
+      ],
+      "partition": "practice",
+      "contextId": "hello.2"
+    },
+    {
+      "id": "i.1",
+      "competencyIds": [
+        "i.recall"
+      ],
+      "type": "recall",
+      "prompt": "Type the Mandarin word for “I”.",
+      "answers": [
+        "我",
+        "wǒ",
+        "wo3"
+      ],
+      "hint": "wǒ",
+      "explanation": "我 means I or me. Pinyin: wǒ.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "i.1"
+    },
+    {
+      "id": "i.2",
+      "competencyIds": [
+        "i.recall"
+      ],
+      "type": "recall",
+      "prompt": "Complete the phrase: ___ 想喝茶 (I want to drink tea).",
+      "answers": [
+        "我",
+        "wǒ",
+        "wo3"
+      ],
+      "hint": "The subject is wǒ.",
+      "explanation": "我想喝茶。 I want to drink tea.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "i.2"
+    },
+    {
+      "id": "water.1",
+      "competencyIds": [
+        "water.recall"
+      ],
+      "type": "recall",
+      "prompt": "Type “water” in Mandarin.",
+      "answers": [
+        "水",
+        "shuǐ",
+        "shui3"
+      ],
+      "hint": "shuǐ",
+      "explanation": "水 · shuǐ · water.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "water.1"
+    },
+    {
+      "id": "water.2",
+      "competencyIds": [
+        "water.recall"
+      ],
+      "type": "recall",
+      "prompt": "Complete: 喝___ (drink water).",
+      "answers": [
+        "水",
+        "shuǐ",
+        "shui3"
+      ],
+      "hint": "It is pronounced shuǐ.",
+      "explanation": "喝水 means drink water.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "water.2"
+    },
+    {
+      "id": "tea.1",
+      "competencyIds": [
+        "tea.recall"
+      ],
+      "type": "recall",
+      "prompt": "Type “tea” in Mandarin.",
+      "answers": [
+        "茶",
+        "chá",
+        "cha2"
+      ],
+      "hint": "chá",
+      "explanation": "茶 · chá · tea.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "tea.1"
+    },
+    {
+      "id": "tea.2",
+      "competencyIds": [
+        "tea.recall"
+      ],
+      "type": "recall",
+      "prompt": "Complete: 喝___ (drink tea).",
+      "answers": [
+        "茶",
+        "chá",
+        "cha2"
+      ],
+      "hint": "chá, rising tone.",
+      "explanation": "喝茶 means drink tea.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "tea.2"
+    },
+    {
+      "id": "drink.1",
+      "competencyIds": [
+        "drink.recall"
+      ],
+      "type": "recall",
+      "prompt": "Type the verb “drink”.",
+      "answers": [
+        "喝",
+        "hē",
+        "he1"
+      ],
+      "hint": "hē",
+      "explanation": "喝 · hē · drink.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "drink.1"
+    },
+    {
+      "id": "drink.2",
+      "competencyIds": [
+        "drink.recall"
+      ],
+      "type": "recall",
+      "prompt": "Complete: ___水 (drink water).",
+      "answers": [
+        "喝",
+        "hē",
+        "he1"
+      ],
+      "hint": "hē, high level tone.",
+      "explanation": "喝水 means drink water.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "drink.2"
+    },
+    {
+      "id": "desire.1",
+      "competencyIds": [
+        "desire.production"
+      ],
+      "type": "construct",
+      "prompt": "Write “I want to drink tea” in Mandarin (type Hanzi or pinyin).",
+      "answers": [
+        "我想喝茶",
+        "wǒ xiǎng hē chá",
+        "wo3 xiang3 he1 cha2"
+      ],
+      "hint": "我 + 想 + 喝 + 茶",
+      "explanation": "想 before a verb expresses a wish.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "desire.1"
+    },
+    {
+      "id": "desire.2",
+      "competencyIds": [
+        "desire.production"
+      ],
+      "type": "construct",
+      "prompt": "Write “I want to drink water”.",
+      "answers": [
+        "我想喝水",
+        "wǒ xiǎng hē shuǐ",
+        "wo3 xiang3 he1 shui3"
+      ],
+      "hint": "Use 我想喝 + water.",
+      "explanation": "我想喝水。",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "desire.2"
+    },
+    {
+      "id": "negation.1",
+      "competencyIds": [
+        "negation.production"
+      ],
+      "type": "construct",
+      "prompt": "Write “I do not want to drink tea”.",
+      "answers": [
+        "我不想喝茶",
+        "wǒ bù xiǎng hē chá",
+        "wo3 bu4 xiang3 he1 cha2"
+      ],
+      "hint": "Place 不 before 想.",
+      "explanation": "我不想喝茶。",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "negation.1",
+      "errorPatterns": [
+        {
+          "id": "negation.missing",
+          "answers": [
+            "我想喝茶"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negation.2",
+      "competencyIds": [
+        "negation.production"
+      ],
+      "type": "construct",
+      "prompt": "Write “I do not want to drink water”.",
+      "answers": [
+        "我不想喝水",
+        "wǒ bù xiǎng hē shuǐ",
+        "wo3 bu4 xiang3 he1 shui3"
+      ],
+      "hint": "我不想喝 + water.",
+      "explanation": "我不想喝水。",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "negation.2",
+      "errorPatterns": [
+        {
+          "id": "negation.missing",
+          "answers": [
+            "我想喝水"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.1",
+      "competencyIds": [
+        "question.production"
+      ],
+      "type": "construct",
+      "prompt": "Ask “Do you want to drink tea?”",
+      "answers": [
+        "你想喝茶吗",
+        "nǐ xiǎng hē chá ma",
+        "ni3 xiang3 he1 cha2 ma"
+      ],
+      "hint": "你 + 想喝茶 + 吗",
+      "explanation": "吗 turns this statement into a yes/no question.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "question.1",
+      "errorPatterns": [
+        {
+          "id": "question.missing",
+          "answers": [
+            "你想喝茶"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question.2",
+      "competencyIds": [
+        "question.production"
+      ],
+      "type": "construct",
+      "prompt": "Ask “Do you want to drink water?”",
+      "answers": [
+        "你想喝水吗",
+        "nǐ xiǎng hē shuǐ ma",
+        "ni3 xiang3 he1 shui3 ma"
+      ],
+      "hint": "End with 吗.",
+      "explanation": "你想喝水吗？",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "question.2",
+      "errorPatterns": [
+        {
+          "id": "question.missing",
+          "answers": [
+            "你想喝水"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "you.1",
+      "competencyIds": [
+        "you.recall"
+      ],
+      "type": "recall",
+      "prompt": "Type the Mandarin word for “you” (singular).",
+      "answers": [
+        "你",
+        "nǐ",
+        "ni3"
+      ],
+      "hint": "nǐ",
+      "explanation": "你 means you.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "you.1"
+    },
+    {
+      "id": "you.2",
+      "competencyIds": [
+        "you.recall"
+      ],
+      "type": "recall",
+      "prompt": "Complete: ___想喝茶 (you want to drink tea).",
+      "answers": [
+        "你",
+        "nǐ",
+        "ni3"
+      ],
+      "hint": "The subject is nǐ.",
+      "explanation": "你想喝茶。 You want to drink tea.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "you.2"
+    },
+    {
+      "id": "negation.probe",
+      "competencyIds": [
+        "negation.production"
+      ],
+      "type": "recall",
+      "prompt": "Which character makes 我想喝茶 negative? Type just that character.",
+      "answers": [
+        "不",
+        "bù",
+        "bu4"
+      ],
+      "hint": "The negative particle goes before 想.",
+      "explanation": "不 negates 想.",
+      "durationSec": 12,
+      "partition": "practice",
+      "contextId": "negation.probe",
+      "probeFor": [
+        "negation.missing"
+      ]
+    },
+    {
+      "id": "question.probe",
+      "competencyIds": [
+        "question.production"
+      ],
+      "type": "recall",
+      "prompt": "Which sentence-final particle marks a basic yes/no question?",
+      "answers": [
+        "吗",
+        "ma"
+      ],
+      "hint": "The particle comes at the end.",
+      "explanation": "吗 marks this yes/no question.",
+      "durationSec": 12,
+      "partition": "practice",
+      "contextId": "question.probe",
+      "probeFor": [
+        "question.missing"
+      ]
+    },
+    {
+      "id": "desire.transfer.1",
+      "competencyIds": [
+        "desire.production"
+      ],
+      "type": "construct",
+      "prompt": "A friend is choosing a drink. Write: “You want to drink tea.”",
+      "answers": [
+        "你想喝茶",
+        "nǐ xiǎng hē chá",
+        "ni3 xiang3 he1 cha2"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "desire.transfer.1",
+      "requiresCompetencies": [
+        "you.recall"
+      ]
+    },
+    {
+      "id": "desire.transfer.2",
+      "competencyIds": [
+        "desire.production"
+      ],
+      "type": "construct",
+      "prompt": "Describe your friend’s wish in writing: “You want to drink water.”",
+      "answers": [
+        "你想喝水",
+        "nǐ xiǎng hē shuǐ",
+        "ni3 xiang3 he1 shui3"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "desire.transfer.2",
+      "requiresCompetencies": [
+        "you.recall"
+      ]
+    },
+    {
+      "id": "negation.transfer.1",
+      "competencyIds": [
+        "negation.production"
+      ],
+      "type": "construct",
+      "prompt": "Correct a misunderstanding: write “You do not want to drink tea.”",
+      "answers": [
+        "你不想喝茶",
+        "nǐ bù xiǎng hē chá",
+        "ni3 bu4 xiang3 he1 cha2"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "negation.transfer.1",
+      "requiresCompetencies": [
+        "you.recall"
+      ]
+    },
+    {
+      "id": "negation.transfer.2",
+      "competencyIds": [
+        "negation.production"
+      ],
+      "type": "construct",
+      "prompt": "Clarify your friend’s preference: write “You do not want to drink water.”",
+      "answers": [
+        "你不想喝水",
+        "nǐ bù xiǎng hē shuǐ",
+        "ni3 bu4 xiang3 he1 shui3"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "negation.transfer.2",
+      "requiresCompetencies": [
+        "you.recall"
+      ]
+    },
+    {
+      "id": "question.transfer.1",
+      "competencyIds": [
+        "question.production"
+      ],
+      "type": "construct",
+      "prompt": "Ask whether you yourself want to drink tea: write “Do I want to drink tea?”",
+      "answers": [
+        "我想喝茶吗",
+        "wǒ xiǎng hē chá ma",
+        "wo3 xiang3 he1 cha2 ma"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "question.transfer.1",
+      "requiresCompetencies": []
+    },
+    {
+      "id": "question.transfer.2",
+      "competencyIds": [
+        "question.production"
+      ],
+      "type": "construct",
+      "prompt": "Ask yourself whether you want to drink water. Write “Do I want to drink water?”",
+      "answers": [
+        "我想喝水吗",
+        "wǒ xiǎng hē shuǐ ma",
+        "wo3 xiang3 he1 shui3 ma"
+      ],
+      "hint": "No hints in assessment.",
+      "explanation": "This item is reserved for assessment.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "question.transfer.2",
+      "requiresCompetencies": []
+    }
+  ],
+  "compatibleVersions": [
+    "0.1.0"
+  ]
+}

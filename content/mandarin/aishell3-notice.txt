@@ -1,0 +1,4 @@
+AISHELL-3 recordings and transcripts — Apache License 2.0
+Beijing Shell Shell Technology Co., Ltd. Original corpus: https://www.openslr.org/93/
+Reference: Yao Shi, Hui Bu, Xin Xu, Shaoji Zhang, Ming Li, AISHELL-3: A Multi-speaker Mandarin TTS Corpus and the Baselines. https://arxiv.org/abs/2010.11567
+Distribution: https://github.com/fbngrm/mandarin-sentence-audio/tree/431c2d31d96db79999366f3d2ae82603c7b80005 (MIT-era release v1.1.0); original WAV converted to mono 24 kHz 48 kbps MP3 by Fabian Grimme. No further audio modification by Open Language. Exact transcript and taught pinyin matched; independent review pending.

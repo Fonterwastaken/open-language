@@ -1,0 +1,699 @@
+[
+  {
+    "id": "sufficient-condition",
+    "form": "只要 A，就 B",
+    "gloss": "Express a sufficient condition",
+    "explanation": "只要 introduces a condition sufficient for the result in 就. It does not assert that the condition is necessary.",
+    "deps": [],
+    "examples": [
+      [
+        "As long as you study, you can learn.",
+        "只要你学习你就能学会"
+      ],
+      [
+        "As long as you have enough time, come to my home.",
+        "只要你有很多时间你就来我家"
+      ],
+      [
+        "As long as the weather is good, we will go to the park.",
+        "只要天气好我们就去公园"
+      ],
+      [
+        "As long as you work hard, you can improve.",
+        "只要你努力你就能提高"
+      ]
+    ],
+    "variants": [
+      [
+        "As long as you have money, you can buy a ticket.",
+        "只要你有钱你就能买票"
+      ],
+      [
+        "As long as you are healthy, you can exercise.",
+        "只要你健康你就能运动"
+      ],
+      [
+        "As long as you practise, you can improve your Chinese.",
+        "只要你练习你就能提高中文水平"
+      ]
+    ],
+    "wrong": "只有你学习你才能学会",
+    "feedback": "只有…才 marks a necessary condition, not the sufficient condition requested."
+  },
+  {
+    "id": "necessary-condition",
+    "form": "只有 A，才 B",
+    "gloss": "Express a necessary condition",
+    "explanation": "只有 introduces a necessary condition for the outcome with 才.",
+    "deps": [],
+    "examples": [
+      [
+        "Only if you have a ticket can you board the train.",
+        "只有你有票你才能上车"
+      ],
+      [
+        "Only if you have enough time can you come.",
+        "只有你有很多时间你才能来"
+      ],
+      [
+        "Only if you have money can you buy a computer.",
+        "只有你有钱你才能买电脑"
+      ],
+      [
+        "Only by practising can you improve.",
+        "只有你练习你才能提高"
+      ]
+    ],
+    "variants": [
+      [
+        "Only if you study can you pass the exam.",
+        "只有你学习你才能通过考试"
+      ],
+      [
+        "Only if the weather is good can we go swimming.",
+        "只有天气好我们才能游泳"
+      ],
+      [
+        "Only if you have a passport can you go abroad.",
+        "只有你有护照你才能出国"
+      ]
+    ],
+    "wrong": "只要你有票你就能上车",
+    "feedback": "只要…就 expresses a sufficient condition rather than a necessary one."
+  },
+  {
+    "id": "even-if",
+    "form": "即使 A，也 B",
+    "gloss": "Express a hypothetical concession",
+    "explanation": "即使 introduces a hypothetical obstacle; 也 marks the result that still holds.",
+    "deps": [],
+    "examples": [
+      [
+        "Even if it rains, I will go to school.",
+        "即使下雨我也去学校"
+      ],
+      [
+        "Even if he is tired, he will study.",
+        "即使他累他也学习"
+      ],
+      [
+        "Even if I am busy, I will call you.",
+        "即使我忙我也给你打电话"
+      ],
+      [
+        "Even if it is expensive, she will buy it.",
+        "即使很贵她也买"
+      ]
+    ],
+    "variants": [
+      [
+        "Even if it is cold, we will exercise.",
+        "即使天气冷我们也运动"
+      ],
+      [
+        "Even if the exam is difficult, I will take it.",
+        "即使考试难我也参加"
+      ],
+      [
+        "Even if you are angry, I will listen to you.",
+        "即使你生气我也听你说"
+      ]
+    ],
+    "wrong": "因为下雨所以我去学校",
+    "feedback": "因为…所以 gives a reason, not an obstacle that fails to change the outcome."
+  },
+  {
+    "id": "not-only",
+    "form": "不仅 A，而且 B",
+    "gloss": "Add a second positive point",
+    "explanation": "不仅 introduces the first point and 而且 adds the second.",
+    "deps": [],
+    "examples": [
+      [
+        "He not only speaks Chinese, but also speaks English.",
+        "他不仅会说中文而且会说英语"
+      ],
+      [
+        "She is not only smart but also diligent.",
+        "她不仅聪明而且努力"
+      ],
+      [
+        "This hotel is not only clean but also convenient.",
+        "这个酒店不仅干净而且方便"
+      ],
+      [
+        "The food is not only tasty but also cheap.",
+        "这个菜不仅好吃而且便宜"
+      ]
+    ],
+    "variants": [
+      [
+        "This book is not only interesting but also important.",
+        "这本书不仅有趣而且重要"
+      ],
+      [
+        "He not only works but also studies.",
+        "他不仅工作而且学习"
+      ],
+      [
+        "This room is not only big but also quiet.",
+        "这个房间不仅大而且安静"
+      ]
+    ],
+    "wrong": "他会说中文但是不会说英语",
+    "feedback": "但是 introduces a contrast; the requested sentence adds another ability."
+  },
+  {
+    "id": "purpose",
+    "form": "为了 A，B",
+    "gloss": "Explain the purpose of an action",
+    "explanation": "为了 introduces an intended purpose, followed by the action taken to achieve it.",
+    "deps": [],
+    "examples": [
+      [
+        "To learn Chinese, I practise every day.",
+        "为了学中文我每天练习"
+      ],
+      [
+        "For my health, I exercise every day.",
+        "为了健康我每天运动"
+      ],
+      [
+        "To save money, I take the bus.",
+        "为了节省钱我坐公交车"
+      ],
+      [
+        "To prepare for the exam, she reviews every day.",
+        "为了准备考试她每天复习"
+      ]
+    ],
+    "variants": [
+      [
+        "To meet my friend, I go to the park.",
+        "为了见朋友我去公园"
+      ],
+      [
+        "To improve my Chinese, I read books.",
+        "为了提高中文水平我看书"
+      ],
+      [
+        "To buy a ticket, I go to the station.",
+        "为了买票我去车站"
+      ]
+    ],
+    "wrong": "因为我学中文所以我每天练习",
+    "feedback": "因为 gives a reason; 为了 gives the purpose of practising."
+  },
+  {
+    "id": "alternative-statement",
+    "form": "A 或者 B",
+    "gloss": "Offer alternatives in a statement",
+    "explanation": "或者 links alternatives in a statement, unlike 还是 in an ordinary alternative question.",
+    "deps": [],
+    "examples": [
+      [
+        "I can drink tea or water.",
+        "我可以喝茶或者水"
+      ],
+      [
+        "She can go on Saturday or Sunday.",
+        "她可以星期六或者星期天去"
+      ],
+      [
+        "I want to eat rice or dumplings.",
+        "我想吃米饭或者饺子"
+      ],
+      [
+        "He can take the subway or a bus.",
+        "他可以坐地铁或者公交车"
+      ]
+    ],
+    "variants": [
+      [
+        "We can meet at the park or the library.",
+        "我们可以在公园或者图书馆见面"
+      ],
+      [
+        "I plan to buy a book or a dictionary.",
+        "我打算买书或者词典"
+      ],
+      [
+        "You can call or send a message.",
+        "你可以打电话或者发消息"
+      ]
+    ],
+    "wrong": "你想喝茶还是水",
+    "feedback": "That asks a question; the requested sentence states alternatives."
+  },
+  {
+    "id": "disposal-put",
+    "form": "把 A 放在 B",
+    "gloss": "Describe where an affected object is placed",
+    "explanation": "把 places a definite affected object before a verb phrase that describes the result or location.",
+    "deps": [],
+    "examples": [
+      [
+        "Put the book on the table.",
+        "把书放在桌子上"
+      ],
+      [
+        "Put the key in the bag.",
+        "把钥匙放在包里"
+      ],
+      [
+        "Put the phone on the bed.",
+        "把手机放在床上"
+      ],
+      [
+        "Put the cup on the table.",
+        "把杯子放在桌子上"
+      ]
+    ],
+    "variants": [
+      [
+        "Put the milk in the refrigerator.",
+        "把牛奶放在冰箱里"
+      ],
+      [
+        "Put the ticket in the wallet.",
+        "把票放在钱包里"
+      ],
+      [
+        "Put the clothes on the chair.",
+        "把衣服放在椅子上"
+      ]
+    ],
+    "wrong": "把书在桌子上放",
+    "feedback": "The pattern requested places 放 before the location phrase 在桌子上. Other word orders can be possible in different contexts."
+  },
+  {
+    "id": "passive-event",
+    "form": "A 被 B V 了",
+    "gloss": "Describe an affected object",
+    "explanation": "被 introduces the agent of an event affecting the subject. A result or completed event is natural in these examples.",
+    "deps": [],
+    "examples": [
+      [
+        "The book was taken away by him.",
+        "书被他拿走了"
+      ],
+      [
+        "The phone was found by her.",
+        "手机被她找到了"
+      ],
+      [
+        "The door was opened by the guest.",
+        "门被客人打开了"
+      ],
+      [
+        "The window was closed by him.",
+        "窗户被他关上了"
+      ]
+    ],
+    "variants": [
+      [
+        "The key was found by the driver.",
+        "钥匙被司机找到了"
+      ],
+      [
+        "The document was deleted by my colleague.",
+        "文件被同事删除了"
+      ],
+      [
+        "The clothes were washed by her.",
+        "衣服被她洗了"
+      ]
+    ],
+    "wrong": "他把书拿走了",
+    "feedback": "The active 把 sentence is meaningful, but the requested focus is the affected book."
+  },
+  {
+    "id": "degree-complement",
+    "form": "V 得 A",
+    "gloss": "Describe how an action is performed",
+    "explanation": "得 connects the verb to a descriptive complement.",
+    "deps": [],
+    "examples": [
+      [
+        "He runs very fast.",
+        "他跑得很快"
+      ],
+      [
+        "She speaks very slowly.",
+        "她说得很慢"
+      ],
+      [
+        "He writes very well.",
+        "他写得很好"
+      ],
+      [
+        "I sleep very well.",
+        "我睡得很好"
+      ]
+    ],
+    "variants": [
+      [
+        "She sings very well.",
+        "她唱得很好"
+      ],
+      [
+        "He learns very quickly.",
+        "他学得很快"
+      ],
+      [
+        "You speak very clearly.",
+        "你说得很清楚"
+      ]
+    ],
+    "wrong": "他跑很快得",
+    "feedback": "得 belongs directly after the verb before the descriptive complement."
+  },
+  {
+    "id": "direction-from-to",
+    "form": "从 A 到 B",
+    "gloss": "Describe a route or range",
+    "explanation": "从 marks the starting point; 到 marks the endpoint.",
+    "deps": [],
+    "examples": [
+      [
+        "I go from home to school.",
+        "我从家到学校"
+      ],
+      [
+        "He goes from Beijing to Shanghai.",
+        "他从北京到上海"
+      ],
+      [
+        "She goes from the hotel to the station.",
+        "她从酒店到车站"
+      ],
+      [
+        "We go from school to the park.",
+        "我们从学校到公园"
+      ]
+    ],
+    "variants": [
+      [
+        "I work from Monday to Friday.",
+        "我从星期一工作到星期五"
+      ],
+      [
+        "He studies from morning to evening.",
+        "他从早上学习到晚上"
+      ],
+      [
+        "She walks from the station to the hotel.",
+        "她从车站走到酒店"
+      ]
+    ],
+    "wrong": "我到家从学校",
+    "feedback": "The requested route starts at home and ends at school; 从 marks its start."
+  },
+  {
+    "id": "duration-since",
+    "form": "从 A 开始",
+    "gloss": "Describe the starting time of an activity",
+    "explanation": "从 introduces the starting time, with 开始 introducing the action.",
+    "deps": [],
+    "examples": [
+      [
+        "I start working from Monday.",
+        "我从星期一开始工作"
+      ],
+      [
+        "She starts studying from tomorrow.",
+        "她从明天开始学习"
+      ],
+      [
+        "He starts exercising from next week.",
+        "他从下周开始运动"
+      ],
+      [
+        "We start reviewing from today.",
+        "我们从今天开始复习"
+      ]
+    ],
+    "variants": [
+      [
+        "I start practising from next month.",
+        "我从下个月开始练习"
+      ],
+      [
+        "You start reading from tonight.",
+        "你从今天晚上开始看书"
+      ],
+      [
+        "She starts learning Chinese from next year.",
+        "她从明年开始学中文"
+      ]
+    ],
+    "wrong": "我从星期一结束工作",
+    "feedback": "结束 means finish, not start."
+  },
+  {
+    "id": "already-event",
+    "form": "已经 V 了",
+    "gloss": "Express that something has already happened",
+    "explanation": "已经 indicates the event or state is already true, often with 了 in completed-event contexts.",
+    "deps": [],
+    "examples": [
+      [
+        "I have already bought the ticket.",
+        "我已经买了票"
+      ],
+      [
+        "He has already arrived at the hotel.",
+        "他已经到了酒店"
+      ],
+      [
+        "She has already received the email.",
+        "她已经收到了邮件"
+      ],
+      [
+        "We have already finished the task.",
+        "我们已经完成了任务"
+      ]
+    ],
+    "variants": [
+      [
+        "I have already found the key.",
+        "我已经找到了钥匙"
+      ],
+      [
+        "They have already paid the bill.",
+        "他们已经买单了"
+      ],
+      [
+        "He has already booked a room.",
+        "他已经预订了房间"
+      ]
+    ],
+    "wrong": "我还没买票",
+    "feedback": "还没 means not yet, the opposite time relation."
+  },
+  {
+    "id": "not-yet",
+    "form": "还没 V",
+    "gloss": "Describe something not yet done",
+    "explanation": "还没 or 还没有 marks an expected event that has not happened yet.",
+    "deps": [],
+    "examples": [
+      [
+        "I have not yet eaten breakfast.",
+        "我还没吃早餐"
+      ],
+      [
+        "He has not yet arrived at school.",
+        "他还没到学校"
+      ],
+      [
+        "She has not yet received the message.",
+        "她还没收到消息"
+      ],
+      [
+        "We have not yet paid the bill.",
+        "我们还没买单"
+      ]
+    ],
+    "variants": [
+      [
+        "I have not yet found my phone.",
+        "我还没找到手机"
+      ],
+      [
+        "He has not yet finished his homework.",
+        "他还没完成作业"
+      ],
+      [
+        "She has not yet booked a hotel.",
+        "她还没预订酒店"
+      ]
+    ],
+    "wrong": "我已经吃了早餐",
+    "feedback": "已经…了 indicates the event has happened."
+  },
+  {
+    "id": "again-future",
+    "form": "再 V",
+    "gloss": "Describe doing something again later",
+    "explanation": "再 commonly marks a future or requested repetition; 又 commonly marks repetition already realized.",
+    "deps": [],
+    "examples": [
+      [
+        "Please say it again.",
+        "请再说一遍"
+      ],
+      [
+        "I will go to Beijing again tomorrow.",
+        "我明天再去北京"
+      ],
+      [
+        "Let's meet again next week.",
+        "我们下周再一起见面吧"
+      ],
+      [
+        "Please read it again.",
+        "请再读一遍"
+      ]
+    ],
+    "variants": [
+      [
+        "I will call you again tonight.",
+        "我今天晚上再给你打电话"
+      ],
+      [
+        "She will try again tomorrow.",
+        "她明天再试"
+      ],
+      [
+        "Let's eat together again next month.",
+        "我们下个月再一起吃饭吧"
+      ]
+    ],
+    "wrong": "请又说一遍",
+    "feedback": "再 is used for a requested repetition; 又 typically refers to repetition already realized."
+  },
+  {
+    "id": "minimum",
+    "form": "至少 A",
+    "gloss": "Express a lower bound",
+    "explanation": "至少 marks the minimum quantity or degree.",
+    "deps": [],
+    "examples": [
+      [
+        "I need at least two tickets.",
+        "我至少需要两张票"
+      ],
+      [
+        "He has at least three books.",
+        "他至少有三本书"
+      ],
+      [
+        "She needs at least two cups of water.",
+        "她至少需要两杯水"
+      ],
+      [
+        "We need at least five chairs.",
+        "我们至少需要五把椅子"
+      ]
+    ],
+    "variants": [
+      [
+        "I study at least one hour every day.",
+        "我每天至少学习一个小时"
+      ],
+      [
+        "They need at least two rooms.",
+        "他们至少需要两个房间"
+      ],
+      [
+        "I need at least three days.",
+        "我至少需要三天"
+      ]
+    ],
+    "wrong": "我最多需要两张票",
+    "feedback": "最多 sets an upper bound; 至少 sets a lower bound."
+  },
+  {
+    "id": "instead",
+    "form": "不是 A，而是 B",
+    "gloss": "Correct a mistaken identification",
+    "explanation": "不是…而是 rejects the first identification and supplies the correct one.",
+    "deps": [],
+    "examples": [
+      [
+        "He is not a doctor, but a teacher.",
+        "他不是医生而是老师"
+      ],
+      [
+        "This is not tea, but coffee.",
+        "这不是茶而是咖啡"
+      ],
+      [
+        "She is not a driver, but a nurse.",
+        "她不是司机而是护士"
+      ],
+      [
+        "This is not a school, but a hospital.",
+        "这不是学校而是医院"
+      ]
+    ],
+    "variants": [
+      [
+        "That is not a book, but a dictionary.",
+        "那不是书而是词典"
+      ],
+      [
+        "He is not my brother, but my colleague.",
+        "他不是我哥哥而是我同事"
+      ],
+      [
+        "This is not a hotel, but a restaurant.",
+        "这不是酒店而是饭店"
+      ]
+    ],
+    "wrong": "他是医生不是老师",
+    "feedback": "This reverses the requested identity."
+  },
+  {
+    "id": "besides-also",
+    "form": "除了 A 以外，还 B",
+    "gloss": "Add an item beyond a stated one",
+    "explanation": "除了…以外 with 还 adds another member to what has already been mentioned.",
+    "deps": [],
+    "examples": [
+      [
+        "Besides Chinese, he also studies English.",
+        "除了中文以外他还学英语"
+      ],
+      [
+        "Besides tea, I also like coffee.",
+        "除了茶以外我还喜欢咖啡"
+      ],
+      [
+        "Besides rice, she also eats noodles.",
+        "除了米饭以外她还吃面条"
+      ],
+      [
+        "Besides reading, I also like listening to music.",
+        "除了看书以外我还喜欢听音乐"
+      ]
+    ],
+    "variants": [
+      [
+        "Besides Beijing, I have also been to Shanghai.",
+        "除了北京以外我还去过上海"
+      ],
+      [
+        "Besides exercise, he also likes swimming.",
+        "除了运动以外他还喜欢游泳"
+      ],
+      [
+        "Besides fruit, she also wants to buy vegetables.",
+        "除了水果以外她还想买蔬菜"
+      ]
+    ],
+    "wrong": "除了中文以外他不学英语",
+    "feedback": "The second statement excludes English rather than adding it."
+  }
+]

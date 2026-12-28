@@ -1,0 +1,240 @@
+{
+  "classifier-general": [
+    [
+      "两个同事",
+      "Two colleagues."
+    ],
+    [
+      "三个司机",
+      "Three drivers."
+    ],
+    [
+      "四个邻居",
+      "Four neighbors."
+    ]
+  ],
+  "demonstrative": [
+    [
+      "这瓶水",
+      "This bottle of water."
+    ],
+    [
+      "那本词典",
+      "That dictionary."
+    ],
+    [
+      "这碗米饭",
+      "This bowl of rice."
+    ]
+  ],
+  "superlative": [
+    [
+      "他最认真",
+      "He is the most diligent."
+    ],
+    [
+      "她最紧张",
+      "She is the most nervous."
+    ],
+    [
+      "我最开心",
+      "I am the happiest."
+    ]
+  ],
+  "reason-result": [
+    [
+      "因为我生病所以我休息",
+      "Because I am ill, I rest."
+    ],
+    [
+      "因为他很忙所以他不去公园",
+      "Because he is busy, he does not go to the park."
+    ],
+    [
+      "因为她很累所以她想睡觉",
+      "Because she is tired, she wants to sleep."
+    ]
+  ],
+  "condition": [
+    [
+      "如果你生病你就休息",
+      "If you are ill, rest."
+    ],
+    [
+      "如果你不忙你就给我打电话",
+      "If you are not busy, call me."
+    ],
+    [
+      "如果我不累我就去游泳",
+      "If I am not tired, I will go swimming."
+    ]
+  ],
+  "frequency": [
+    [
+      "她常常做饭",
+      "She often cooks."
+    ],
+    [
+      "我常常去市场",
+      "I often go to the market."
+    ],
+    [
+      "他常常给朋友打电话",
+      "He often calls his friends."
+    ]
+  ],
+  "sequence": [
+    [
+      "我先洗衣服再打扫",
+      "I wash clothes first, then clean."
+    ],
+    [
+      "他先买票再坐火车",
+      "He buys a ticket first, then takes the train."
+    ],
+    [
+      "她先复习再考试",
+      "She reviews first, then takes the exam."
+    ]
+  ],
+  "intention": [
+    [
+      "我打算明年旅行",
+      "I plan to travel next year."
+    ],
+    [
+      "他打算去游泳",
+      "He plans to go swimming."
+    ],
+    [
+      "她打算买一本词典",
+      "She plans to buy a dictionary."
+    ]
+  ],
+  "advice": [
+    [
+      "你应该多喝水",
+      "You should drink more water."
+    ],
+    [
+      "他应该在家休息",
+      "He should rest at home."
+    ],
+    [
+      "她应该复习中文",
+      "She should review Chinese."
+    ]
+  ],
+  "necessity": [
+    [
+      "我必须完成作业",
+      "I must finish my homework."
+    ],
+    [
+      "你必须买车票",
+      "You must buy a transport ticket."
+    ],
+    [
+      "他必须去公司",
+      "He must go to the company."
+    ]
+  ],
+  "opinion": [
+    [
+      "我觉得这家酒店很方便",
+      "I think this hotel is convenient."
+    ],
+    [
+      "她觉得这个问题很简单",
+      "She thinks this question is simple."
+    ],
+    [
+      "他觉得豆腐很好吃",
+      "He thinks tofu is delicious."
+    ]
+  ],
+  "concession": [
+    [
+      "虽然我很紧张但是我很开心",
+      "Although I am nervous, I am happy."
+    ],
+    [
+      "虽然她很忙但是她常常运动",
+      "Although she is busy, she often exercises."
+    ],
+    [
+      "虽然这个问题很难但是我想试",
+      "Although this question is difficult, I want to try."
+    ]
+  ],
+  "alternative": [
+    [
+      "你想吃豆腐还是蔬菜",
+      "Would you like tofu or vegetables?"
+    ],
+    [
+      "你想坐地铁还是坐出租车",
+      "Would you like to take the subway or a taxi?"
+    ],
+    [
+      "你想看书还是听音乐",
+      "Would you like to read a book or listen to music?"
+    ]
+  ],
+  "accompaniment": [
+    [
+      "我跟同事一起喝咖啡",
+      "I drink coffee with a colleague."
+    ],
+    [
+      "他跟父母一起吃饭",
+      "He eats with his parents."
+    ],
+    [
+      "她跟邻居一起散步",
+      "She takes a walk with a neighbor."
+    ]
+  ],
+  "distance": [
+    [
+      "药店离医院很近",
+      "The pharmacy is close to the hospital."
+    ],
+    [
+      "公司离市场很远",
+      "The company is far from the market."
+    ],
+    [
+      "图书馆离学校很近",
+      "The library is close to the school."
+    ]
+  ],
+  "result-find": [
+    [
+      "我找到钥匙了",
+      "I found the key."
+    ],
+    [
+      "他找到车票了",
+      "He found the transport ticket."
+    ],
+    [
+      "她找到眼镜了",
+      "She found the glasses."
+    ]
+  ],
+  "progressive-change": [
+    [
+      "我越来越喜欢中文",
+      "I like Chinese more and more."
+    ],
+    [
+      "他越来越紧张",
+      "He is getting more and more nervous."
+    ],
+    [
+      "天气越来越热",
+      "The weather is getting hotter."
+    ]
+  ]
+}

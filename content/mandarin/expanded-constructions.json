@@ -1,0 +1,3528 @@
+[
+  {
+    "id": "a-not-a",
+    "form": "V 不 V",
+    "gloss": "Polar A-not-A question",
+    "explanation": "Repeat the verb or adjective around 不 to form a polar question. Do not add 吗 to the A-not-A form.",
+    "deps": [],
+    "examples": [
+      [
+        "Are you going to the bank tomorrow?",
+        "你明天去不去银行"
+      ],
+      [
+        "Do you want to read this book?",
+        "你想不想看这本书"
+      ],
+      [
+        "Are you busy this afternoon?",
+        "你今天下午忙不忙"
+      ],
+      [
+        "Is this room clean?",
+        "这个房间干净不干净"
+      ]
+    ],
+    "variants": [
+      [
+        "Is she going to listen to music?",
+        "她去不去听音乐"
+      ],
+      [
+        "Is the restaurant far away?",
+        "那家饭店远不远"
+      ],
+      [
+        "Are you coming to my home tonight?",
+        "你今天晚上来不来我家"
+      ]
+    ],
+    "wrong": "你明天不去银行",
+    "feedback": "The contrast states that you will not go; 去不去 asks whether you will go."
+  },
+  {
+    "id": "have-not-have",
+    "form": "有没有 N",
+    "gloss": "Possession question",
+    "explanation": "Use 有没有 before a noun to ask whether something exists or is possessed.",
+    "deps": [],
+    "examples": [
+      [
+        "Do you have a new map?",
+        "你有没有新的地图"
+      ],
+      [
+        "Is there any hot water in the room?",
+        "房间里有没有热水"
+      ],
+      [
+        "Do you have a train ticket for tomorrow?",
+        "你有没有明天的火车票"
+      ],
+      [
+        "Does this shop have notebooks?",
+        "这家商店有没有笔记本"
+      ]
+    ],
+    "variants": [
+      [
+        "Does your friend have a bicycle?",
+        "你的朋友有没有自行车"
+      ],
+      [
+        "Are there any students in the classroom?",
+        "教室里有没有学生"
+      ],
+      [
+        "Do you have a Chinese dictionary?",
+        "你有没有汉语词典"
+      ]
+    ],
+    "wrong": "你没有新的地图",
+    "feedback": "没有 states absence; 有没有 asks a question."
+  },
+  {
+    "id": "who",
+    "form": "谁 + predicate",
+    "gloss": "Ask about a person",
+    "explanation": "谁 occupies the position of the person being asked about; it need not move to the beginning.",
+    "deps": [],
+    "examples": [
+      [
+        "Who wants to drink milk?",
+        "谁想喝牛奶"
+      ],
+      [
+        "Who is reading in the library?",
+        "谁在图书馆看书"
+      ],
+      [
+        "Who bought these apples?",
+        "谁买了这些苹果"
+      ],
+      [
+        "Who is your new colleague?",
+        "谁是你的新同事"
+      ]
+    ],
+    "variants": [
+      [
+        "Who can help me find my bag?",
+        "谁能帮我找书包"
+      ],
+      [
+        "Who will go to the meeting tomorrow?",
+        "谁明天去开会"
+      ],
+      [
+        "Who lives near the hospital?",
+        "谁住在医院附近"
+      ]
+    ],
+    "wrong": "大家想喝牛奶",
+    "feedback": "大家 means everyone, not an unknown person."
+  },
+  {
+    "id": "which",
+    "form": "哪 + classifier + N",
+    "gloss": "Select an item",
+    "explanation": "哪 followed by a classifier and noun asks for a particular member of a set.",
+    "deps": [],
+    "examples": [
+      [
+        "Which item of clothing do you want?",
+        "你要哪件衣服"
+      ],
+      [
+        "Which car are you taking?",
+        "你坐哪辆车"
+      ],
+      [
+        "Which book does she like most?",
+        "她最喜欢哪本书"
+      ],
+      [
+        "Which room are we staying in?",
+        "我们住在哪个房间"
+      ]
+    ],
+    "variants": [
+      [
+        "Which cup is yours?",
+        "哪个杯子是你的"
+      ],
+      [
+        "Which language are you learning?",
+        "你在学哪种语言"
+      ],
+      [
+        "Which movie shall we watch tonight?",
+        "我们今晚看哪部电影"
+      ]
+    ],
+    "wrong": "你要这件衣服",
+    "feedback": "这件 points to this item; 哪件 asks which item."
+  },
+  {
+    "id": "why",
+    "form": "为什么 + clause",
+    "gloss": "Ask for a reason",
+    "explanation": "为什么 asks for a reason, before the predicate or at the start of the clause.",
+    "deps": [],
+    "examples": [
+      [
+        "Why are you coming to Beijing?",
+        "你为什么来北京"
+      ],
+      [
+        "Why does he not eat meat?",
+        "他为什么不吃肉"
+      ],
+      [
+        "Why are you learning Japanese?",
+        "你为什么学习日语"
+      ],
+      [
+        "Why did she not come yesterday?",
+        "她昨天为什么没来"
+      ]
+    ],
+    "variants": [
+      [
+        "Why do you want to change jobs?",
+        "你为什么想换工作"
+      ],
+      [
+        "Why is the shop so busy today?",
+        "今天商店为什么这么忙"
+      ],
+      [
+        "Why do they live so far away?",
+        "他们为什么住得这么远"
+      ]
+    ],
+    "wrong": "你什么时候来北京",
+    "feedback": "什么时候 asks when rather than why."
+  },
+  {
+    "id": "how",
+    "form": "怎么 + V",
+    "gloss": "Ask about method",
+    "explanation": "怎么 before a verb asks about the method; context can also express surprise.",
+    "deps": [],
+    "examples": [
+      [
+        "How do you go to the hospital?",
+        "你怎么去医院"
+      ],
+      [
+        "How do you write this character?",
+        "这个字怎么写"
+      ],
+      [
+        "How do I get to the airport?",
+        "我怎么去机场"
+      ],
+      [
+        "How do you make this dish?",
+        "这道菜怎么做"
+      ]
+    ],
+    "variants": [
+      [
+        "How do we buy the tickets?",
+        "我们怎么买票"
+      ],
+      [
+        "How did you find this place?",
+        "你怎么找到这个地方的"
+      ],
+      [
+        "How do you say this word in English?",
+        "这个词用英语怎么说"
+      ]
+    ],
+    "wrong": "你什么时候去医院",
+    "feedback": "什么时候 asks about time, not the means of travel."
+  },
+  {
+    "id": "how-state",
+    "form": "怎么样",
+    "gloss": "Ask about quality or state",
+    "explanation": "怎么样 asks about a situation, quality or opinion; it can also solicit a reaction to a suggestion.",
+    "deps": [],
+    "examples": [
+      [
+        "How was your trip to Shanghai?",
+        "你去上海的旅行怎么样"
+      ],
+      [
+        "How is the new restaurant?",
+        "那家新饭店怎么样"
+      ],
+      [
+        "How is your new job going?",
+        "你的新工作怎么样"
+      ],
+      [
+        "How was yesterday's exam?",
+        "昨天的考试怎么样"
+      ]
+    ],
+    "variants": [
+      [
+        "How do you find this hotel?",
+        "你觉得这家酒店怎么样"
+      ],
+      [
+        "How is your Chinese lately?",
+        "你最近的汉语怎么样"
+      ],
+      [
+        "How is the weather over there?",
+        "那边的天气怎么样"
+      ]
+    ],
+    "wrong": "你什么时候到上海",
+    "feedback": "什么时候 asks about arrival time, not experience or quality."
+  },
+  {
+    "id": "echo-ne",
+    "form": "Topic 呢",
+    "gloss": "Return a question",
+    "explanation": "呢 after a topic returns or redirects an understood question without repeating it.",
+    "deps": [],
+    "examples": [
+      [
+        "I live in Shanghai. What about you?",
+        "我住在上海你呢"
+      ],
+      [
+        "I like tea. What about your younger brother?",
+        "我喜欢茶你弟弟呢"
+      ],
+      [
+        "I am going tomorrow. What about her?",
+        "我明天去她呢"
+      ],
+      [
+        "I have eaten. What about you all?",
+        "我吃过了你们呢"
+      ]
+    ],
+    "variants": [
+      [
+        "My work is fine. What about yours?",
+        "我的工作很好你的呢"
+      ],
+      [
+        "I want coffee. What about your friend?",
+        "我想喝咖啡你朋友呢"
+      ],
+      [
+        "My parents are in China. What about his?",
+        "我父母在中国他的呢"
+      ]
+    ],
+    "wrong": "我住在北京",
+    "feedback": "This gives your own answer but does not ask about the other person."
+  },
+  {
+    "id": "indefinite-some",
+    "form": "有的 N",
+    "gloss": "Refer to part of a group",
+    "explanation": "有的 introduces some members of a known group without claiming all members share the property.",
+    "deps": [],
+    "examples": [
+      [
+        "Some classmates like swimming.",
+        "有的同学喜欢游泳"
+      ],
+      [
+        "Some guests want to eat breakfast.",
+        "有的客人想吃早饭"
+      ],
+      [
+        "Some people go to work by bus.",
+        "有的人坐公共汽车上班"
+      ],
+      [
+        "Some students read newspapers every day.",
+        "有的学生每天看报纸"
+      ]
+    ],
+    "variants": [
+      [
+        "Some children do not like vegetables.",
+        "有的孩子不喜欢蔬菜"
+      ],
+      [
+        "Some colleagues work from home.",
+        "有的同事在家工作"
+      ],
+      [
+        "Some tourists want to buy gifts.",
+        "有的游客想买礼物"
+      ]
+    ],
+    "wrong": "所有同学都喜欢游泳",
+    "feedback": "所有…都 says every classmate, while 有的 refers to some."
+  },
+  {
+    "id": "change-le",
+    "form": "Clause 了",
+    "gloss": "New state of affairs",
+    "explanation": "Sentence-final 了 can signal a newly relevant state, not just a past action.",
+    "deps": [],
+    "examples": [
+      [
+        "It has become cold today.",
+        "今天冷了"
+      ],
+      [
+        "The child has grown up.",
+        "孩子长大了"
+      ],
+      [
+        "I am not hungry anymore.",
+        "我不饿了"
+      ],
+      [
+        "It has gotten dark.",
+        "天黑了"
+      ]
+    ],
+    "variants": [
+      [
+        "This phone no longer works.",
+        "这个手机不能用了"
+      ],
+      [
+        "The weather has become warm.",
+        "天气暖和了"
+      ],
+      [
+        "We no longer live there.",
+        "我们不住在那里了"
+      ]
+    ],
+    "wrong": "今天很冷",
+    "feedback": "很冷 describes a state; 冷了 presents a change to cold conditions."
+  },
+  {
+    "id": "durative-zhe",
+    "form": "V 着",
+    "gloss": "Continuing state",
+    "explanation": "着 after a verb presents a continuing state; it is not the same as marking a completed action.",
+    "deps": [],
+    "examples": [
+      [
+        "The door is closed.",
+        "门关着"
+      ],
+      [
+        "The light is on.",
+        "灯开着"
+      ],
+      [
+        "She is wearing a red coat.",
+        "她穿着红色的衣服"
+      ],
+      [
+        "He is holding a book.",
+        "他拿着一本书"
+      ]
+    ],
+    "variants": [
+      [
+        "The window is open.",
+        "窗户开着"
+      ],
+      [
+        "The child is sitting on a chair.",
+        "孩子坐在椅子上"
+      ],
+      [
+        "My brother is standing at the door.",
+        "我弟弟站在门口"
+      ]
+    ],
+    "wrong": "门关了",
+    "feedback": "关了 reports closing or a changed state; 关着 presents the state of being closed."
+  },
+  {
+    "id": "imminent-kuai",
+    "form": "快要 V 了",
+    "gloss": "Imminent event",
+    "explanation": "快要…了 indicates that an event is about to happen soon.",
+    "deps": [],
+    "examples": [
+      [
+        "The train is about to leave.",
+        "火车快要出发了"
+      ],
+      [
+        "It is about to rain.",
+        "快要下雨了"
+      ],
+      [
+        "School is about to finish.",
+        "快要下课了"
+      ],
+      [
+        "The movie is about to begin.",
+        "电影快要开始了"
+      ]
+    ],
+    "variants": [
+      [
+        "The bus is about to arrive.",
+        "公共汽车快要到了"
+      ],
+      [
+        "My birthday is coming up.",
+        "我的生日快要到了"
+      ],
+      [
+        "We are about to finish work.",
+        "我们快要下班了"
+      ]
+    ],
+    "wrong": "火车已经开了",
+    "feedback": "已经…了 says the train has departed; 快要…了 says departure is imminent."
+  },
+  {
+    "id": "imminent-jiu",
+    "form": "Time 就要 V 了",
+    "gloss": "Scheduled imminent event",
+    "explanation": "就要…了 with a time expression signals a scheduled or impending event.",
+    "deps": [],
+    "examples": [
+      [
+        "We are leaving tomorrow.",
+        "我们明天就要离开了"
+      ],
+      [
+        "The exam is starting in ten minutes.",
+        "考试十分钟后就要开始了"
+      ],
+      [
+        "My sister is graduating next year.",
+        "我妹妹明年就要毕业了"
+      ],
+      [
+        "The shop is closing at eight.",
+        "商店八点就要关门了"
+      ]
+    ],
+    "variants": [
+      [
+        "The train is leaving in five minutes.",
+        "火车五分钟后就要开了"
+      ],
+      [
+        "Our friend is returning next week.",
+        "我们的朋友下个星期就要回来了"
+      ],
+      [
+        "The children are going on holiday next month.",
+        "孩子们下个月就要放假了"
+      ]
+    ],
+    "wrong": "我们明天已经离开了",
+    "feedback": "已经 marks an event as already realized; 就要 refers to an impending departure."
+  },
+  {
+    "id": "repeated-you",
+    "form": "又 V 了",
+    "gloss": "Repeated completed event",
+    "explanation": "又 marks a recurrence, typically an event that has already happened or a present repeated state.",
+    "deps": [],
+    "examples": [
+      [
+        "He was late again this morning.",
+        "他今天早上又迟到了"
+      ],
+      [
+        "It rained again yesterday.",
+        "昨天又下雨了"
+      ],
+      [
+        "She forgot her keys again.",
+        "她又忘了钥匙"
+      ],
+      [
+        "My younger brother bought another book again.",
+        "我弟弟又买了一本书"
+      ]
+    ],
+    "variants": [
+      [
+        "The child cried again.",
+        "孩子又哭了"
+      ],
+      [
+        "The phone broke again.",
+        "手机又坏了"
+      ],
+      [
+        "We met again last week.",
+        "我们上个星期又见面了"
+      ]
+    ],
+    "wrong": "他明天再迟到",
+    "feedback": "再 commonly points to a future repetition; 又 reports recurrence."
+  },
+  {
+    "id": "ongoing-since",
+    "form": "V 了 duration 了",
+    "gloss": "Duration continuing until now",
+    "explanation": "V 了 + duration + sentence-final 了 can present an activity continuing up to now.",
+    "deps": [],
+    "examples": [
+      [
+        "I have been living in Beijing for two years now.",
+        "我在北京住了两年了"
+      ],
+      [
+        "She has been studying Chinese for six months now.",
+        "她学汉语学了半年了"
+      ],
+      [
+        "He has worked here for three years now.",
+        "他在这里工作了三年了"
+      ],
+      [
+        "We have waited for an hour now.",
+        "我们等了一个小时了"
+      ]
+    ],
+    "variants": [
+      [
+        "I have been reading for twenty minutes now.",
+        "我看书看了二十分钟了"
+      ],
+      [
+        "My brother has been learning English for four years now.",
+        "我弟弟学英语学了四年了"
+      ],
+      [
+        "They have lived in China for five years now.",
+        "他们在中国住了五年了"
+      ]
+    ],
+    "wrong": "我在北京住了两年",
+    "feedback": "Without final 了 the sentence can report a completed period; with final 了 the ongoing duration is explicit in context."
+  },
+  {
+    "id": "completed-duration",
+    "form": "V 了 duration",
+    "gloss": "Completed duration",
+    "explanation": "A duration after a completed verb reports how long an event lasted in the stated time frame.",
+    "deps": [],
+    "examples": [
+      [
+        "I ran for thirty minutes yesterday.",
+        "我昨天跑了三十分钟"
+      ],
+      [
+        "She slept for nine hours last night.",
+        "她昨天晚上睡了九个小时"
+      ],
+      [
+        "I waited for twenty minutes this morning.",
+        "我今天早上等了二十分钟"
+      ],
+      [
+        "He studied for two hours yesterday.",
+        "他昨天学习了两个小时"
+      ]
+    ],
+    "variants": [
+      [
+        "We worked for eight hours last Monday.",
+        "我们上个星期一工作了八个小时"
+      ],
+      [
+        "They talked for one hour last night.",
+        "他们昨天晚上谈了一个小时"
+      ],
+      [
+        "I rested for ten minutes yesterday afternoon.",
+        "我昨天下午休息了十分钟"
+      ]
+    ],
+    "wrong": "我昨天跑步了",
+    "feedback": "This reports running but does not specify the duration."
+  },
+  {
+    "id": "time-before",
+    "form": "V 以前",
+    "gloss": "Before an event",
+    "explanation": "V 以前 locates another action before the event; it is not a sequence after it.",
+    "deps": [],
+    "examples": [
+      [
+        "Brush your teeth before sleeping.",
+        "睡觉以前要刷牙"
+      ],
+      [
+        "Call me before you leave.",
+        "离开以前给我打电话"
+      ],
+      [
+        "Wash your hands before eating.",
+        "吃饭以前要洗手"
+      ],
+      [
+        "Read this message before going to work.",
+        "上班以前看一下这个消息"
+      ]
+    ],
+    "variants": [
+      [
+        "Buy the tickets before going to the station.",
+        "去车站以前买票"
+      ],
+      [
+        "Drink some water before exercising.",
+        "运动以前喝点水"
+      ],
+      [
+        "Check your bag before going out.",
+        "出门以前检查一下书包"
+      ]
+    ],
+    "wrong": "睡觉以后要刷牙",
+    "feedback": "以后 reverses the requested time relation."
+  },
+  {
+    "id": "time-after",
+    "form": "V 以后",
+    "gloss": "After an event",
+    "explanation": "V 以后 places the following action after the first event.",
+    "deps": [],
+    "examples": [
+      [
+        "We will take a walk after eating.",
+        "吃饭以后我们去散步"
+      ],
+      [
+        "I will call you after work.",
+        "下班以后我给你打电话"
+      ],
+      [
+        "Go home after class.",
+        "下课以后回家"
+      ],
+      [
+        "After arriving at the hotel, take a rest.",
+        "到酒店以后休息一下"
+      ]
+    ],
+    "variants": [
+      [
+        "We will drink tea after the meeting.",
+        "开会以后我们喝茶"
+      ],
+      [
+        "After finishing the homework, watch a movie.",
+        "写完作业以后看电影"
+      ],
+      [
+        "She goes shopping after school.",
+        "放学以后她去买东西"
+      ]
+    ],
+    "wrong": "吃饭以前我们去散步",
+    "feedback": "以前 places the walk before rather than after the meal."
+  },
+  {
+    "id": "time-when",
+    "form": "Clause 的时候",
+    "gloss": "When a situation holds",
+    "explanation": "Clause + 的时候 sets the time or situation in which another event happens.",
+    "deps": [],
+    "examples": [
+      [
+        "I met him when I was going to school.",
+        "我去学校的时候遇见他"
+      ],
+      [
+        "She listens to music when she cooks.",
+        "她做饭的时候听音乐"
+      ],
+      [
+        "When it rains, I take the bus.",
+        "下雨的时候我坐公共汽车"
+      ],
+      [
+        "When I am free, I read books.",
+        "我有空的时候看书"
+      ]
+    ],
+    "variants": [
+      [
+        "He calls me when he gets home.",
+        "他到家的时候给我打电话"
+      ],
+      [
+        "When you are tired, take a rest.",
+        "你累的时候休息一下"
+      ],
+      [
+        "When we were eating, the phone rang.",
+        "我们吃饭的时候电话响了"
+      ]
+    ],
+    "wrong": "我去学校以前遇见他",
+    "feedback": "以前 says before going; 的时候 situates the meeting during the event."
+  },
+  {
+    "id": "ability-neng",
+    "form": "能 V",
+    "gloss": "Circumstantial ability",
+    "explanation": "能 describes ability or circumstantial possibility; 会 often focuses on learned skill.",
+    "deps": [],
+    "examples": [
+      [
+        "I can come this afternoon.",
+        "我今天下午能来"
+      ],
+      [
+        "She can finish this work today.",
+        "她今天能做完这个工作"
+      ],
+      [
+        "Can you help me tomorrow morning?",
+        "你明天早上能帮我吗"
+      ],
+      [
+        "He cannot go to school today.",
+        "他今天不能去学校"
+      ]
+    ],
+    "variants": [
+      [
+        "We can leave at seven.",
+        "我们七点能出发"
+      ],
+      [
+        "I can see the mountains from here.",
+        "我从这里能看见山"
+      ],
+      [
+        "Can your friend drive us to the station?",
+        "你朋友能开车送我们去车站吗"
+      ]
+    ],
+    "wrong": "我今天应该来",
+    "feedback": "应该 describes what one ought to do; 能 describes possibility."
+  },
+  {
+    "id": "willingness-yuan",
+    "form": "愿意 V",
+    "gloss": "Willingness",
+    "explanation": "愿意 expresses willingness or consent rather than mere ability.",
+    "deps": [],
+    "examples": [
+      [
+        "Are you willing to go with me?",
+        "你愿意和我一起去吗"
+      ],
+      [
+        "I am willing to help my colleague.",
+        "我愿意帮助我的同事"
+      ],
+      [
+        "She is not willing to change her job.",
+        "她不愿意换工作"
+      ],
+      [
+        "Are you willing to learn a new language?",
+        "你愿意学习一种新的语言吗"
+      ]
+    ],
+    "variants": [
+      [
+        "He is willing to wait here.",
+        "他愿意在这里等"
+      ],
+      [
+        "We are willing to listen to your suggestions.",
+        "我们愿意听你的建议"
+      ],
+      [
+        "My friend is willing to cook dinner.",
+        "我朋友愿意做晚饭"
+      ]
+    ],
+    "wrong": "你能和我一起去吗",
+    "feedback": "能 asks about ability or possibility, not willingness specifically."
+  },
+  {
+    "id": "dare",
+    "form": "敢 V",
+    "gloss": "Dare to act",
+    "explanation": "敢 before a verb expresses courage to do something; 不敢 indicates reluctance or fear.",
+    "deps": [],
+    "examples": [
+      [
+        "I do not dare to go home alone.",
+        "我不敢一个人回家"
+      ],
+      [
+        "She dares to speak Chinese with strangers.",
+        "她敢和陌生人说汉语"
+      ],
+      [
+        "He does not dare to ask the teacher.",
+        "他不敢问老师"
+      ],
+      [
+        "Do you dare to try this food?",
+        "你敢尝尝这个菜吗"
+      ]
+    ],
+    "variants": [
+      [
+        "I do not dare to swim in the sea.",
+        "我不敢在海里游泳"
+      ],
+      [
+        "The child does not dare to go out at night.",
+        "孩子晚上不敢出门"
+      ],
+      [
+        "She dares to tell her parents the truth.",
+        "她敢告诉父母真相"
+      ]
+    ],
+    "wrong": "我不能一个人回家",
+    "feedback": "不能 reports inability or restriction; 不敢 focuses on fear or reluctance."
+  },
+  {
+    "id": "need-not",
+    "form": "不用 V",
+    "gloss": "No necessity",
+    "explanation": "不用 expresses absence of necessity, not prohibition.",
+    "deps": [],
+    "examples": [
+      [
+        "You need not wait for me",
+        "你不用等我"
+      ],
+      [
+        "You need not buy a ticket",
+        "你不用买票"
+      ],
+      [
+        "He need not come tomorrow",
+        "他明天不用来"
+      ],
+      [
+        "We need not take a taxi",
+        "我们不用坐出租车"
+      ]
+    ],
+    "variants": [
+      [
+        "You need not tell him",
+        "你不用告诉他"
+      ],
+      [
+        "She need not cook today",
+        "她今天不用做饭"
+      ],
+      [
+        "They need not pay now",
+        "他们现在不用付钱"
+      ]
+    ],
+    "wrong": "你不能等我",
+    "feedback": "不能 means cannot or may not, whereas 不用 means need not."
+  },
+  {
+    "id": "had-better",
+    "form": "最好 V",
+    "gloss": "Preferred course of action",
+    "explanation": "最好 before a verb recommends the best course of action.",
+    "deps": [],
+    "examples": [
+      [
+        "You had better go home now",
+        "你最好现在回家"
+      ],
+      [
+        "You had better take a bus",
+        "你最好坐公共汽车"
+      ],
+      [
+        "She had better see a doctor",
+        "她最好去看医生"
+      ],
+      [
+        "We had better buy tickets today",
+        "我们最好今天买票"
+      ]
+    ],
+    "variants": [
+      [
+        "You had better ask the teacher",
+        "你最好问老师"
+      ],
+      [
+        "He had better rest at home",
+        "他最好在家休息"
+      ],
+      [
+        "You had better come tomorrow morning",
+        "你最好明天早上来"
+      ]
+    ],
+    "wrong": "你必须现在回家",
+    "feedback": "必须 makes it obligatory rather than recommending it."
+  },
+  {
+    "id": "might",
+    "form": "可能 V",
+    "gloss": "Possibility",
+    "explanation": "可能 before a predicate marks a possibility.",
+    "deps": [],
+    "examples": [
+      [
+        "It might rain tomorrow",
+        "明天可能下雨"
+      ],
+      [
+        "He might be at the library",
+        "他可能在图书馆"
+      ],
+      [
+        "She might come this evening",
+        "她可能今天晚上来"
+      ],
+      [
+        "I might buy a computer tomorrow",
+        "我明天可能买电脑"
+      ]
+    ],
+    "variants": [
+      [
+        "They might not have time",
+        "他们可能没有时间"
+      ],
+      [
+        "The shop might be closed today",
+        "商店今天可能不开门"
+      ],
+      [
+        "We might go to Beijing next year",
+        "我们明年可能去北京"
+      ]
+    ],
+    "wrong": "明天一定下雨",
+    "feedback": "一定 indicates certainty, not possibility."
+  },
+  {
+    "id": "should-have",
+    "form": "本来应该 V",
+    "gloss": "Unfulfilled expectation in context",
+    "explanation": "本来应该 indicates a prior expectation or obligation, with context supplying whether it was fulfilled.",
+    "deps": [],
+    "examples": [
+      [
+        "I should have told you earlier",
+        "我本来应该早点告诉你"
+      ],
+      [
+        "He should have come yesterday",
+        "他本来应该昨天来"
+      ],
+      [
+        "We were supposed to meet today",
+        "我们本来应该今天见面"
+      ],
+      [
+        "She should have bought a ticket first",
+        "她本来应该先买票"
+      ]
+    ],
+    "variants": [
+      [
+        "You should have asked me first",
+        "你本来应该先问我"
+      ],
+      [
+        "They were supposed to arrive at eight",
+        "他们本来应该八点到"
+      ],
+      [
+        "I should have gone to the hospital yesterday",
+        "我本来应该昨天去医院"
+      ]
+    ],
+    "wrong": "我现在应该告诉你",
+    "feedback": "现在应该 expresses a present obligation instead of a prior one."
+  },
+  {
+    "id": "request-qing",
+    "form": "请 + VP",
+    "gloss": "Polite request",
+    "explanation": "请 before an action turns it into a polite request.",
+    "deps": [],
+    "examples": [
+      [
+        "Please wait for me here",
+        "请在这里等我"
+      ],
+      [
+        "Please open the door",
+        "请开门"
+      ],
+      [
+        "Please write your name",
+        "请写你的名字"
+      ],
+      [
+        "Please read this book",
+        "请看这本书"
+      ]
+    ],
+    "variants": [
+      [
+        "Please give me a cup of tea",
+        "请给我一杯茶"
+      ],
+      [
+        "Please come tomorrow afternoon",
+        "请明天下午来"
+      ],
+      [
+        "Please tell me your address",
+        "请告诉我你的地址"
+      ]
+    ],
+    "wrong": "你在这里等我",
+    "feedback": "Without 请 this is not explicitly phrased as a polite request."
+  },
+  {
+    "id": "suggestion-ba",
+    "form": "VP 吧",
+    "gloss": "Proposal",
+    "explanation": "吧 at the end of a proposed action softens the suggestion.",
+    "deps": [],
+    "examples": [
+      [
+        "Let's go and eat now",
+        "我们现在去吃饭吧"
+      ],
+      [
+        "Let's take a taxi",
+        "我们坐出租车吧"
+      ],
+      [
+        "Let's watch a movie together",
+        "我们一起看电影吧"
+      ],
+      [
+        "Let's buy a gift for her",
+        "我们给她买礼物吧"
+      ]
+    ],
+    "variants": [
+      [
+        "Let's rest at home",
+        "我们在家休息吧"
+      ],
+      [
+        "Let's meet tomorrow",
+        "我们明天见面吧"
+      ],
+      [
+        "Let's ask the teacher first",
+        "我们先问老师吧"
+      ]
+    ],
+    "wrong": "我们现在去吃饭了",
+    "feedback": "了 presents the action as a new situation rather than a proposal."
+  },
+  {
+    "id": "result-finish",
+    "form": "V 完",
+    "gloss": "Completion",
+    "explanation": "完 follows a verb to express finishing the action.",
+    "deps": [],
+    "examples": [
+      [
+        "I finished reading the book yesterday",
+        "我昨天看完书了"
+      ],
+      [
+        "She has finished eating",
+        "她吃完饭了"
+      ],
+      [
+        "He has finished writing the letter",
+        "他写完信了"
+      ],
+      [
+        "We finished watching the movie",
+        "我们看完电影了"
+      ]
+    ],
+    "variants": [
+      [
+        "I finished my homework today",
+        "我今天写完作业了"
+      ],
+      [
+        "Have you finished drinking the tea?",
+        "你喝完茶了吗"
+      ],
+      [
+        "They have finished their work",
+        "他们做完工作了"
+      ]
+    ],
+    "wrong": "我昨天看书了",
+    "feedback": "看书 describes reading but does not state completion."
+  },
+  {
+    "id": "result-understand",
+    "form": "V 懂",
+    "gloss": "Successful understanding",
+    "explanation": "懂 after 看 or 听 marks successful understanding, not just perception.",
+    "deps": [],
+    "examples": [
+      [
+        "I understood what the teacher said",
+        "我听懂了老师的话"
+      ],
+      [
+        "She understood the Chinese book",
+        "她看懂了这本汉语书"
+      ],
+      [
+        "He understood what I said",
+        "他听懂了我的话"
+      ],
+      [
+        "I understood the question",
+        "我听懂了这个问题"
+      ]
+    ],
+    "variants": [
+      [
+        "Have you understood this letter?",
+        "你看懂这封信了吗"
+      ],
+      [
+        "We understood the movie",
+        "我们看懂了这部电影"
+      ],
+      [
+        "They understood what you said",
+        "他们听懂了你的话"
+      ]
+    ],
+    "wrong": "我听了老师的话",
+    "feedback": "听了 says you listened, not that you understood."
+  },
+  {
+    "id": "result-see",
+    "form": "V 见",
+    "gloss": "Successful perception",
+    "explanation": "见 after 看 or 听 marks successful perception.",
+    "deps": [],
+    "examples": [
+      [
+        "I saw him yesterday",
+        "我昨天看见他了"
+      ],
+      [
+        "She heard the music",
+        "她听见音乐了"
+      ],
+      [
+        "I saw your friend at school",
+        "我在学校看见你的朋友了"
+      ],
+      [
+        "Did you hear me?",
+        "你听见我了吗"
+      ]
+    ],
+    "variants": [
+      [
+        "We saw the doctor this morning",
+        "我们今天早上看见医生了"
+      ],
+      [
+        "He saw a dog in the park",
+        "他在公园看见一只狗了"
+      ],
+      [
+        "They heard someone outside",
+        "他们听见外面有人了"
+      ]
+    ],
+    "wrong": "我昨天看他了",
+    "feedback": "看 does not itself specify that I caught sight of him."
+  },
+  {
+    "id": "result-correct",
+    "form": "V 对",
+    "gloss": "Correct result",
+    "explanation": "对 after a verb indicates that the result was correct.",
+    "deps": [],
+    "examples": [
+      [
+        "You wrote this character correctly",
+        "你写对了这个字"
+      ],
+      [
+        "He said the name correctly",
+        "他说对了名字"
+      ],
+      [
+        "She answered the question correctly",
+        "她答对了这个问题"
+      ],
+      [
+        "I found the right place",
+        "我找对地方了"
+      ]
+    ],
+    "variants": [
+      [
+        "Did you read this word correctly?",
+        "你读对这个词了吗"
+      ],
+      [
+        "We chose the right answer",
+        "我们选对答案了"
+      ],
+      [
+        "They did this question correctly",
+        "他们做对了这道题"
+      ]
+    ],
+    "wrong": "你写错了这个字",
+    "feedback": "错 means the result was incorrect."
+  },
+  {
+    "id": "result-wrong",
+    "form": "V 错",
+    "gloss": "Incorrect result",
+    "explanation": "错 after a verb indicates a mistaken result.",
+    "deps": [],
+    "examples": [
+      [
+        "I wrote his name incorrectly",
+        "我写错了他的名字"
+      ],
+      [
+        "She took the wrong bus",
+        "她坐错公共汽车了"
+      ],
+      [
+        "He said the wrong word",
+        "他说错了这个词"
+      ],
+      [
+        "I bought the wrong book",
+        "我买错书了"
+      ]
+    ],
+    "variants": [
+      [
+        "We went to the wrong place",
+        "我们走错地方了"
+      ],
+      [
+        "Did you choose the wrong answer?",
+        "你选错答案了吗"
+      ],
+      [
+        "They read this character incorrectly",
+        "他们读错了这个字"
+      ]
+    ],
+    "wrong": "我写对了他的名字",
+    "feedback": "对 means the result was correct."
+  },
+  {
+    "id": "result-good",
+    "form": "V 好",
+    "gloss": "Ready or satisfactory result",
+    "explanation": "好 after a verb indicates completion with a ready or satisfactory result.",
+    "deps": [],
+    "examples": [
+      [
+        "I have finished preparing the meal",
+        "我做好饭了"
+      ],
+      [
+        "She has written the letter",
+        "她写好信了"
+      ],
+      [
+        "He has packed his things",
+        "他收拾好东西了"
+      ],
+      [
+        "Have you prepared the room?",
+        "你准备好房间了吗"
+      ]
+    ],
+    "variants": [
+      [
+        "We have prepared the gifts",
+        "我们准备好礼物了"
+      ],
+      [
+        "They have repaired the computer",
+        "他们修好电脑了"
+      ],
+      [
+        "I have finished preparing breakfast",
+        "我做好早饭了"
+      ]
+    ],
+    "wrong": "我在做饭",
+    "feedback": "在做饭 expresses an ongoing action, not readiness."
+  },
+  {
+    "id": "potential-positive",
+    "form": "V 得 result",
+    "gloss": "Potential to achieve result",
+    "explanation": "得 between verb and result complement expresses ability to achieve that result.",
+    "deps": [],
+    "examples": [
+      [
+        "I can understand this book",
+        "我看得懂这本书"
+      ],
+      [
+        "She can hear clearly",
+        "她听得清楚"
+      ],
+      [
+        "He can finish eating this meal",
+        "他吃得完这顿饭"
+      ],
+      [
+        "I can finish reading this letter today",
+        "我今天看得完这封信"
+      ]
+    ],
+    "variants": [
+      [
+        "Can you understand the teacher?",
+        "你听得懂老师的话吗"
+      ],
+      [
+        "We can finish this work today",
+        "我们今天做得完这个工作"
+      ],
+      [
+        "They can find this place",
+        "他们找得到这个地方"
+      ]
+    ],
+    "wrong": "我已经看懂了这本书",
+    "feedback": "Already understood is an achieved result, not potential ability."
+  },
+  {
+    "id": "potential-negative",
+    "form": "V 不 result",
+    "gloss": "Inability to achieve result",
+    "explanation": "不 between a verb and a result complement expresses inability to achieve the result.",
+    "deps": [],
+    "examples": [
+      [
+        "I cannot understand what he says",
+        "我听不懂他的话"
+      ],
+      [
+        "She cannot finish reading this book today",
+        "她今天看不完这本书"
+      ],
+      [
+        "He cannot find his phone",
+        "他找不到他的手机"
+      ],
+      [
+        "I cannot see clearly",
+        "我看不清楚"
+      ]
+    ],
+    "variants": [
+      [
+        "We cannot finish this meal",
+        "我们吃不完这顿饭"
+      ],
+      [
+        "They cannot finish this work today",
+        "他们今天做不完这个工作"
+      ],
+      [
+        "I cannot understand this letter",
+        "我看不懂这封信"
+      ]
+    ],
+    "wrong": "我没听懂他的话",
+    "feedback": "没听懂 reports a particular unsuccessful event, not inability."
+  },
+  {
+    "id": "direction-basic",
+    "form": "V 来／去",
+    "gloss": "Motion relative to reference point",
+    "explanation": "来 and 去 after a motion verb indicate direction toward or away from the reference point.",
+    "deps": [],
+    "examples": [
+      [
+        "He brought a book here",
+        "他带来了一本书"
+      ],
+      [
+        "Please bring the water here",
+        "请拿水来"
+      ],
+      [
+        "She took the computer there",
+        "她带电脑去了"
+      ],
+      [
+        "I brought a gift here",
+        "我带礼物来了"
+      ]
+    ],
+    "variants": [
+      [
+        "Take this letter there",
+        "把这封信拿去"
+      ],
+      [
+        "He ran over here",
+        "他跑来了"
+      ],
+      [
+        "The children ran there",
+        "孩子们跑去了"
+      ]
+    ],
+    "wrong": "他带去了一本书",
+    "feedback": "去 is motion away from the reference point."
+  },
+  {
+    "id": "direction-up-down",
+    "form": "V 上／下",
+    "gloss": "Upward or downward direction",
+    "explanation": "上 and 下 following a motion verb encode upward and downward direction.",
+    "deps": [],
+    "examples": [
+      [
+        "He walked downstairs",
+        "他走下楼了"
+      ],
+      [
+        "She ran upstairs",
+        "她跑上楼了"
+      ],
+      [
+        "I went up the mountain",
+        "我走上山了"
+      ],
+      [
+        "We ran down the mountain",
+        "我们跑下山了"
+      ]
+    ],
+    "variants": [
+      [
+        "He climbed upstairs",
+        "他爬上楼了"
+      ],
+      [
+        "The children walked downstairs",
+        "孩子们走下楼了"
+      ],
+      [
+        "The cat jumped onto the table",
+        "猫跳上桌子了"
+      ]
+    ],
+    "wrong": "他走上楼了",
+    "feedback": "上 encodes upward motion, not downward motion."
+  },
+  {
+    "id": "direction-compound",
+    "form": "V 进／出 + 来／去",
+    "gloss": "Compound directional complement",
+    "explanation": "进 or 出 marks entering or exiting, followed by 来 or 去 relative to the reference point.",
+    "deps": [],
+    "examples": [
+      [
+        "He walked in toward me",
+        "他走进来了"
+      ],
+      [
+        "She ran out toward the speaker",
+        "她跑出来了"
+      ],
+      [
+        "Please walk out",
+        "请走出去"
+      ],
+      [
+        "The child ran inside away from us",
+        "孩子跑进去了"
+      ]
+    ],
+    "variants": [
+      [
+        "Bring the books inside",
+        "把书拿进来"
+      ],
+      [
+        "Take the chair outside",
+        "把椅子拿出去"
+      ],
+      [
+        "I walked out toward the others",
+        "我走出来了"
+      ]
+    ],
+    "wrong": "他走进去了",
+    "feedback": "进去 moves inward away from the reference point, not toward the speaker."
+  },
+  {
+    "id": "direction-inceptive",
+    "form": "V 起来",
+    "gloss": "Beginning of action",
+    "explanation": "起来 after suitable verbs can mark the start of an action or change.",
+    "deps": [],
+    "examples": [
+      [
+        "The child started crying",
+        "孩子哭起来了"
+      ],
+      [
+        "He started laughing",
+        "他笑起来了"
+      ],
+      [
+        "They started singing",
+        "他们唱起来了"
+      ],
+      [
+        "Everyone started talking",
+        "大家说起来了"
+      ]
+    ],
+    "variants": [
+      [
+        "She started dancing",
+        "她跳起舞来了"
+      ],
+      [
+        "The dog started running",
+        "狗跑起来了"
+      ],
+      [
+        "The wind began to blow",
+        "风刮起来了"
+      ]
+    ],
+    "wrong": "孩子在哭",
+    "feedback": "在哭 describes the ongoing action rather than its onset."
+  },
+  {
+    "id": "approx-adj",
+    "form": "Adj 一点儿",
+    "gloss": "Small degree difference",
+    "explanation": "一点儿 after an adjective expresses a small difference or degree adjustment.",
+    "deps": [],
+    "examples": [
+      [
+        "Please speak a little more slowly",
+        "请说慢一点儿"
+      ],
+      [
+        "Please walk a little faster",
+        "请走快一点儿"
+      ],
+      [
+        "Can it be a little cheaper?",
+        "能便宜一点儿吗"
+      ],
+      [
+        "Please arrive a little earlier",
+        "请来早一点儿"
+      ]
+    ],
+    "variants": [
+      [
+        "I want a slightly bigger room",
+        "我想要大一点儿的房间"
+      ],
+      [
+        "Please write a little smaller",
+        "请写小一点儿"
+      ],
+      [
+        "Please make it a little warmer",
+        "请做热一点儿"
+      ]
+    ],
+    "wrong": "请说有点儿慢",
+    "feedback": "有点儿 normally describes a state rather than requesting a degree adjustment."
+  },
+  {
+    "id": "slight-state",
+    "form": "有点儿 Adj",
+    "gloss": "Slight often unwanted state",
+    "explanation": "有点儿 before an adjective expresses a slight state, often undesirable.",
+    "deps": [],
+    "examples": [
+      [
+        "It is a little cold today",
+        "今天有点儿冷"
+      ],
+      [
+        "This bag is a little expensive",
+        "这个包有点儿贵"
+      ],
+      [
+        "I am a little tired now",
+        "我现在有点儿累"
+      ],
+      [
+        "The room is a little small",
+        "房间有点儿小"
+      ]
+    ],
+    "variants": [
+      [
+        "She is a little busy today",
+        "她今天有点儿忙"
+      ],
+      [
+        "This question is a little difficult",
+        "这个问题有点儿难"
+      ],
+      [
+        "He is a little hungry",
+        "他有点儿饿"
+      ]
+    ],
+    "wrong": "今天冷一点儿",
+    "feedback": "冷一点儿 usually compares degrees rather than reporting slight coldness."
+  },
+  {
+    "id": "too-degree",
+    "form": "太 Adj 了",
+    "gloss": "Excessive or emphatic degree",
+    "explanation": "太 with sentence-final 了 expresses an excessive or emphatic degree.",
+    "deps": [],
+    "examples": [
+      [
+        "This room is too small",
+        "这个房间太小了"
+      ],
+      [
+        "This book is too expensive",
+        "这本书太贵了"
+      ],
+      [
+        "The weather is too hot today",
+        "今天天气太热了"
+      ],
+      [
+        "The train is too slow",
+        "火车太慢了"
+      ]
+    ],
+    "variants": [
+      [
+        "This question is too difficult",
+        "这个问题太难了"
+      ],
+      [
+        "He is much too busy today",
+        "他今天太忙了"
+      ],
+      [
+        "The water is too cold",
+        "水太冷了"
+      ]
+    ],
+    "wrong": "这个房间很小",
+    "feedback": "很小 is a neutral degree statement rather than explicit excess."
+  },
+  {
+    "id": "equal-degree",
+    "form": "A 跟 B 一样 Adj",
+    "gloss": "Equality of degree",
+    "explanation": "跟 B 一样 Adj compares equal degrees.",
+    "deps": [],
+    "examples": [
+      [
+        "I am as tall as him",
+        "我跟他一样高"
+      ],
+      [
+        "This book is as expensive as that one",
+        "这本书跟那本书一样贵"
+      ],
+      [
+        "She is as busy as me",
+        "她跟我一样忙"
+      ],
+      [
+        "Today is as cold as yesterday",
+        "今天跟昨天一样冷"
+      ]
+    ],
+    "variants": [
+      [
+        "This room is as big as that one",
+        "这个房间跟那个房间一样大"
+      ],
+      [
+        "Your bag is as heavy as mine",
+        "你的包跟我的一样重"
+      ],
+      [
+        "My brother is as tall as your brother",
+        "我弟弟跟你弟弟一样高"
+      ]
+    ],
+    "wrong": "我比他高",
+    "feedback": "比…高 indicates a difference rather than equality."
+  },
+  {
+    "id": "less-degree",
+    "form": "A 没有 B 那么 Adj",
+    "gloss": "Unequal degree",
+    "explanation": "没有 B 那么 Adj indicates a lower degree than the comparison standard.",
+    "deps": [],
+    "examples": [
+      [
+        "Today is not as hot as yesterday",
+        "今天没有昨天那么热"
+      ],
+      [
+        "This book is not as expensive as that one",
+        "这本书没有那本书那么贵"
+      ],
+      [
+        "I am not as busy as him",
+        "我没有他那么忙"
+      ],
+      [
+        "This room is not as big as that one",
+        "这个房间没有那个房间那么大"
+      ]
+    ],
+    "variants": [
+      [
+        "She is not as tall as her sister",
+        "她没有她姐姐那么高"
+      ],
+      [
+        "This bag is not as heavy as yours",
+        "这个包没有你的那么重"
+      ],
+      [
+        "The train is not as fast as the plane",
+        "火车没有飞机那么快"
+      ]
+    ],
+    "wrong": "今天跟昨天一样热",
+    "feedback": "一样 expresses equality rather than lower degree."
+  },
+  {
+    "id": "difference-measure",
+    "form": "A 比 B Adj + quantity",
+    "gloss": "Quantified difference",
+    "explanation": "The quantity after the adjective in a 比 comparison measures the difference, not total size.",
+    "deps": [],
+    "examples": [
+      [
+        "I am three centimetres taller than him",
+        "我比他高三厘米"
+      ],
+      [
+        "He is two years older than me",
+        "他比我大两岁"
+      ],
+      [
+        "This book is ten yuan more expensive than that one",
+        "这本书比那本书贵十块钱"
+      ],
+      [
+        "She is one year younger than her sister",
+        "她比她姐姐小一岁"
+      ]
+    ],
+    "variants": [
+      [
+        "This room is five square metres bigger than that one",
+        "这个房间比那个房间大五平方米"
+      ],
+      [
+        "This bag is two kilos lighter than that one",
+        "这个包比那个包轻两公斤"
+      ],
+      [
+        "Today is three degrees colder than yesterday",
+        "今天比昨天冷三度"
+      ]
+    ],
+    "wrong": "我比他高三米",
+    "feedback": "Three metres is not three centimetres; the measure determines the difference."
+  },
+  {
+    "id": "approx-number",
+    "form": "Number 左右",
+    "gloss": "Approximate amount",
+    "explanation": "左右 after a quantity expresses approximation.",
+    "deps": [],
+    "examples": [
+      [
+        "I will arrive around eight",
+        "我八点左右到"
+      ],
+      [
+        "It costs around fifty yuan",
+        "五十块钱左右"
+      ],
+      [
+        "We need around ten minutes",
+        "我们需要十分钟左右"
+      ],
+      [
+        "There are around twenty people in the room",
+        "房间里有二十个人左右"
+      ]
+    ],
+    "variants": [
+      [
+        "The book costs around thirty yuan",
+        "这本书三十块钱左右"
+      ],
+      [
+        "He is around thirty years old",
+        "他三十岁左右"
+      ],
+      [
+        "The trip takes around two hours",
+        "旅行需要两个小时左右"
+      ]
+    ],
+    "wrong": "我八点到",
+    "feedback": "八点 alone gives a precise time rather than an explicitly approximate one."
+  },
+  {
+    "id": "adjacent-numbers",
+    "form": "Adjacent numbers + measure",
+    "gloss": "Approximation with consecutive numbers",
+    "explanation": "Two consecutive numbers before a measure word give an approximate range; use 两 for two in 两三.",
+    "deps": [],
+    "examples": [
+      [
+        "I bought two or three books",
+        "我买了两三本书"
+      ],
+      [
+        "I need four or five days",
+        "我需要四五天"
+      ],
+      [
+        "There are seven or eight people here",
+        "这里有七八个人"
+      ],
+      [
+        "She drank one or two cups of tea",
+        "她喝了一两杯茶"
+      ]
+    ],
+    "variants": [
+      [
+        "We waited five or six minutes",
+        "我们等了五六分钟"
+      ],
+      [
+        "He bought three or four apples",
+        "他买了三四个苹果"
+      ],
+      [
+        "They will stay two or three months",
+        "他们要住两三个月"
+      ]
+    ],
+    "wrong": "我买了两本书",
+    "feedback": "两本 specifies exactly two, not two or three."
+  },
+  {
+    "id": "multiple-each",
+    "form": "每 + classifier + 都",
+    "gloss": "Universal quantification",
+    "explanation": "每 marks every member and 都 distributes the predicate across them.",
+    "deps": [],
+    "examples": [
+      [
+        "Every student has to participate",
+        "每个学生都要参加"
+      ],
+      [
+        "Every room has a window",
+        "每个房间都有窗户"
+      ],
+      [
+        "I drink tea every day",
+        "我每天都喝茶"
+      ],
+      [
+        "Every child likes this game",
+        "每个孩子都喜欢这个游戏"
+      ]
+    ],
+    "variants": [
+      [
+        "Every shop has books",
+        "每家商店都有书"
+      ],
+      [
+        "She goes swimming every week",
+        "她每个星期都去游泳"
+      ],
+      [
+        "Every question is important",
+        "每个问题都很重要"
+      ]
+    ],
+    "wrong": "有的学生要参加",
+    "feedback": "有的 means some, not every student."
+  },
+  {
+    "id": "each-separate",
+    "form": "各 + quantity",
+    "gloss": "Distributive quantity",
+    "explanation": "各 distributes a quantity separately among members, rather than describing a shared total.",
+    "deps": [],
+    "examples": [
+      [
+        "The two people each bought a ticket",
+        "两个人各买了一张票"
+      ],
+      [
+        "The three students each read a book",
+        "三个学生各看了一本书"
+      ],
+      [
+        "We each drank a cup of coffee",
+        "我们各喝了一杯咖啡"
+      ],
+      [
+        "They each have a bicycle",
+        "他们各有一辆自行车"
+      ]
+    ],
+    "variants": [
+      [
+        "The two children each ate an apple",
+        "两个孩子各吃了一个苹果"
+      ],
+      [
+        "The two rooms each have a table",
+        "两个房间各有一张桌子"
+      ],
+      [
+        "The two friends each paid ten yuan",
+        "两个朋友各付了十块钱"
+      ]
+    ],
+    "wrong": "两个人买了一张票",
+    "feedback": "This states one ticket between the two without indicating one each."
+  },
+  {
+    "id": "topic-comment",
+    "form": "Topic, comment",
+    "gloss": "Topic-comment organization",
+    "explanation": "A topic can be placed first, followed by a comment about it. A comma can make the boundary clear.",
+    "deps": [],
+    "examples": [
+      [
+        "As for this book, I bought it yesterday",
+        "这本书，我昨天买的"
+      ],
+      [
+        "As for this question, I don't understand it",
+        "这个问题，我不懂"
+      ],
+      [
+        "As for that movie, I watched it last week",
+        "那部电影，我上个星期看了"
+      ],
+      [
+        "As for the hotel, I have already paid",
+        "酒店，我已经付钱了"
+      ]
+    ],
+    "variants": [
+      [
+        "As for this computer, I like it",
+        "这台电脑，我很喜欢"
+      ],
+      [
+        "As for Chinese, I study it every day",
+        "汉语，我每天都学"
+      ],
+      [
+        "As for these apples, I have eaten them",
+        "这些苹果，我已经吃了"
+      ]
+    ],
+    "wrong": "我昨天买了这本书",
+    "feedback": "This is ordinary subject-first order, not the requested topic-first organization."
+  },
+  {
+    "id": "existential-location",
+    "form": "Place + 有 + N",
+    "gloss": "Introduce an entity at a place",
+    "explanation": "Put the location before 有 to introduce something existing there.",
+    "deps": [],
+    "examples": [
+      [
+        "There is a book on the table",
+        "桌子上有一本书"
+      ],
+      [
+        "There is a cat in the room",
+        "房间里有一只猫"
+      ],
+      [
+        "There is a bank near the school",
+        "学校附近有一家银行"
+      ],
+      [
+        "There are three apples in the bag",
+        "包里有三个苹果"
+      ]
+    ],
+    "variants": [
+      [
+        "There are two students in the classroom",
+        "教室里有两个学生"
+      ],
+      [
+        "There is a hotel near the station",
+        "车站附近有一家酒店"
+      ],
+      [
+        "There are many people in the park",
+        "公园里有很多人"
+      ]
+    ],
+    "wrong": "书在桌子上",
+    "feedback": "This locates a known book; location-first 有 introduces a book."
+  },
+  {
+    "id": "existential-zhe",
+    "form": "Place + V 着 + N",
+    "gloss": "Entity in a continuing state",
+    "explanation": "Location + verb + 着 + noun introduces an entity in a continuing position or state.",
+    "deps": [],
+    "examples": [
+      [
+        "A book is lying on the table",
+        "桌子上放着一本书"
+      ],
+      [
+        "A picture is hanging on the wall",
+        "墙上挂着一张照片"
+      ],
+      [
+        "A person is sitting in the room",
+        "房间里坐着一个人"
+      ],
+      [
+        "A child is standing at the door",
+        "门口站着一个孩子"
+      ]
+    ],
+    "variants": [
+      [
+        "A car is parked outside",
+        "外面停着一辆车"
+      ],
+      [
+        "A cat is sitting on the bed",
+        "床上坐着一只猫"
+      ],
+      [
+        "Two cups are sitting on the table",
+        "桌子上放着两个杯子"
+      ]
+    ],
+    "wrong": "一本书在桌子上",
+    "feedback": "This starts with the entity instead of introducing it at a location."
+  },
+  {
+    "id": "arrival-existential",
+    "form": "Place + 来了 + N",
+    "gloss": "Introduce newly arrived entity",
+    "explanation": "Location + 来了 + noun introduces someone or something that has arrived.",
+    "deps": [],
+    "examples": [
+      [
+        "A person arrived at the school",
+        "学校来了一个人"
+      ],
+      [
+        "A doctor arrived at the hospital",
+        "医院来了一个医生"
+      ],
+      [
+        "Two students arrived at the classroom",
+        "教室来了两个学生"
+      ],
+      [
+        "A guest arrived at the hotel",
+        "酒店来了一个客人"
+      ]
+    ],
+    "variants": [
+      [
+        "A friend arrived at my home",
+        "我家来了一个朋友"
+      ],
+      [
+        "A dog came to the park",
+        "公园来了一只狗"
+      ],
+      [
+        "A new teacher arrived at the school",
+        "学校来了一个新老师"
+      ]
+    ],
+    "wrong": "一个人去了学校",
+    "feedback": "This reports someone leaving for school, not arrival at a place."
+  },
+  {
+    "id": "shi-de-time",
+    "form": "是 Time V 的",
+    "gloss": "Focus on time of known event",
+    "explanation": "是…的 can focus the time of a known completed event.",
+    "deps": [],
+    "examples": [
+      [
+        "It was yesterday that I came",
+        "我是昨天来的"
+      ],
+      [
+        "It was this morning that he arrived",
+        "他是今天早上到的"
+      ],
+      [
+        "It was last year that she went to China",
+        "她是去年去中国的"
+      ],
+      [
+        "It was at eight that we left",
+        "我们是八点走的"
+      ]
+    ],
+    "variants": [
+      [
+        "It was last week that I bought the book",
+        "我是上个星期买这本书的"
+      ],
+      [
+        "It was yesterday afternoon that they met",
+        "他们是昨天下午见面的"
+      ],
+      [
+        "It was last month that you came to Beijing",
+        "你是上个月来北京的"
+      ]
+    ],
+    "wrong": "我昨天来了",
+    "feedback": "This reports arrival without explicitly focusing the time of a presupposed event."
+  },
+  {
+    "id": "shi-de-means",
+    "form": "是 Means V 的",
+    "gloss": "Focus on means of known event",
+    "explanation": "是…的 can focus the means of a known completed event.",
+    "deps": [],
+    "examples": [
+      [
+        "It was by train that I came to Beijing",
+        "我是坐火车来北京的"
+      ],
+      [
+        "It was by bus that he went to school",
+        "他是坐公共汽车去学校的"
+      ],
+      [
+        "It was by plane that she came",
+        "她是坐飞机来的"
+      ],
+      [
+        "It was on foot that we came",
+        "我们是走路来的"
+      ]
+    ],
+    "variants": [
+      [
+        "It was by taxi that they went to the hotel",
+        "他们是坐出租车去酒店的"
+      ],
+      [
+        "It was by bicycle that you came here",
+        "你是骑自行车来这里的"
+      ],
+      [
+        "It was by phone that I contacted him",
+        "我是用电话联系他的"
+      ]
+    ],
+    "wrong": "我坐火车来北京了",
+    "feedback": "This reports the completed trip without the explicit means focus."
+  },
+  {
+    "id": "relative-de",
+    "form": "Clause 的 N",
+    "gloss": "Relative-clause modifier",
+    "explanation": "Place a clause before 的 and the noun it modifies.",
+    "deps": [],
+    "examples": [
+      [
+        "The book I bought yesterday is very interesting",
+        "我昨天买的书很有意思"
+      ],
+      [
+        "The person sitting here is my friend",
+        "坐在这里的人是我的朋友"
+      ],
+      [
+        "The movie we watched is good",
+        "我们看的电影很好看"
+      ],
+      [
+        "The tea she drinks is very expensive",
+        "她喝的茶很贵"
+      ]
+    ],
+    "variants": [
+      [
+        "The hotel you booked is near the station",
+        "你订的酒店离车站很近"
+      ],
+      [
+        "The apples he bought are very sweet",
+        "他买的苹果很甜"
+      ],
+      [
+        "The people learning Chinese are students",
+        "学汉语的人是学生"
+      ]
+    ],
+    "wrong": "书昨天买了",
+    "feedback": "This does not make the buying event a modifier of the book."
+  },
+  {
+    "id": "nominal-de",
+    "form": "Modifier 的",
+    "gloss": "Nominalized modifier",
+    "explanation": "A modifier followed by 的 can stand for an understood noun.",
+    "deps": [],
+    "examples": [
+      [
+        "I want the red one",
+        "我要红色的"
+      ],
+      [
+        "This is mine",
+        "这个是我的"
+      ],
+      [
+        "She wants the bigger one",
+        "她想要大的"
+      ],
+      [
+        "He bought the cheaper one",
+        "他买了便宜的"
+      ]
+    ],
+    "variants": [
+      [
+        "I like the new one",
+        "我喜欢新的"
+      ],
+      [
+        "We want the small one",
+        "我们要小的"
+      ],
+      [
+        "That is hers",
+        "那个是她的"
+      ]
+    ],
+    "wrong": "我要红色",
+    "feedback": "This can request the color itself, rather than the red one."
+  },
+  {
+    "id": "adverbial-di",
+    "form": "Adj 地 V",
+    "gloss": "Manner adverbial",
+    "explanation": "地 after a descriptive modifier links manner to a following verb.",
+    "deps": [],
+    "examples": [
+      [
+        "She listens attentively",
+        "她认真地听"
+      ],
+      [
+        "He happily smiled",
+        "他高兴地笑了"
+      ],
+      [
+        "Please read slowly",
+        "请慢慢地读"
+      ],
+      [
+        "They work seriously",
+        "他们认真地工作"
+      ]
+    ],
+    "variants": [
+      [
+        "The child speaks quietly",
+        "孩子小声地说话"
+      ],
+      [
+        "I answered the question carefully",
+        "我仔细地回答了问题"
+      ],
+      [
+        "She quickly left the room",
+        "她很快地离开了房间"
+      ]
+    ],
+    "wrong": "她认真听的",
+    "feedback": "的 is not the manner marker before the verb."
+  },
+  {
+    "id": "serial-purpose",
+    "form": "去 Place V",
+    "gloss": "Motion followed by purpose",
+    "explanation": "A motion verb with a destination can be followed by an action expressing the purpose of the trip.",
+    "deps": [],
+    "examples": [
+      [
+        "I go to the supermarket to buy fruit",
+        "我去超市买水果"
+      ],
+      [
+        "He goes to the library to read",
+        "他去图书馆看书"
+      ],
+      [
+        "She goes to the hospital to see a doctor",
+        "她去医院看医生"
+      ],
+      [
+        "We go to the park to exercise",
+        "我们去公园运动"
+      ]
+    ],
+    "variants": [
+      [
+        "They go to the restaurant to eat",
+        "他们去饭店吃饭"
+      ],
+      [
+        "I go to the bank to get money",
+        "我去银行取钱"
+      ],
+      [
+        "You go to school to study Chinese",
+        "你去学校学汉语"
+      ]
+    ],
+    "wrong": "我在超市买水果",
+    "feedback": "在 describes where the shopping takes place, not motion there for that purpose."
+  },
+  {
+    "id": "double-object",
+    "form": "给 Person N",
+    "gloss": "Transfer to recipient",
+    "explanation": "给 can take a recipient followed by a transferred object.",
+    "deps": [],
+    "examples": [
+      [
+        "I give him a book",
+        "我给他一本书"
+      ],
+      [
+        "She gave me an apple",
+        "她给了我一个苹果"
+      ],
+      [
+        "He gave you a cup of tea",
+        "他给了你一杯茶"
+      ],
+      [
+        "We gave her a gift",
+        "我们给了她一个礼物"
+      ]
+    ],
+    "variants": [
+      [
+        "Please give the child a pen",
+        "请给孩子一支笔"
+      ],
+      [
+        "They gave the teacher a letter",
+        "他们给了老师一封信"
+      ],
+      [
+        "My friend gave me a ticket",
+        "我朋友给了我一张票"
+      ]
+    ],
+    "wrong": "我给一本书他",
+    "feedback": "The recipient normally comes before the object after 给."
+  },
+  {
+    "id": "recipient-before",
+    "form": "给 Person V",
+    "gloss": "Action directed to recipient",
+    "explanation": "给 + recipient before another verb directs an action toward that recipient.",
+    "deps": [],
+    "examples": [
+      [
+        "I call my mother",
+        "我给妈妈打电话"
+      ],
+      [
+        "She writes a letter to her friend",
+        "她给朋友写信"
+      ],
+      [
+        "He sends me a message",
+        "他给我发消息"
+      ],
+      [
+        "We buy a book for the teacher",
+        "我们给老师买书"
+      ]
+    ],
+    "variants": [
+      [
+        "They make dinner for the children",
+        "他们给孩子做晚饭"
+      ],
+      [
+        "I tell you a story",
+        "我给你讲故事"
+      ],
+      [
+        "She sings a song for him",
+        "她给他唱歌"
+      ]
+    ],
+    "wrong": "我和妈妈打电话",
+    "feedback": "和 marks a companion rather than the person being called."
+  },
+  {
+    "id": "benefactive-ti",
+    "form": "替 Person V",
+    "gloss": "Act on someone's behalf",
+    "explanation": "替 + person marks acting in that person's place or on their behalf.",
+    "deps": [],
+    "examples": [
+      [
+        "I will buy a ticket on your behalf",
+        "我替你买票"
+      ],
+      [
+        "She will answer the question for me",
+        "她替我回答问题"
+      ],
+      [
+        "He will pay on her behalf",
+        "他替她付钱"
+      ],
+      [
+        "We will go to the meeting in your place",
+        "我们替你去开会"
+      ]
+    ],
+    "variants": [
+      [
+        "Please tell him on my behalf",
+        "请替我告诉他"
+      ],
+      [
+        "They will do this work in our place",
+        "他们替我们做这个工作"
+      ],
+      [
+        "I will write the letter on his behalf",
+        "我替他写一封信"
+      ]
+    ],
+    "wrong": "我跟你买票",
+    "feedback": "跟 means together with you rather than in your place."
+  },
+  {
+    "id": "target-dui",
+    "form": "对 N + predicate",
+    "gloss": "Directed attitude or effect",
+    "explanation": "对 introduces the object of an attitude, evaluation, or effect.",
+    "deps": [],
+    "examples": [
+      [
+        "He is very polite to me",
+        "他对我很有礼貌"
+      ],
+      [
+        "She is interested in Chinese",
+        "她对汉语感兴趣"
+      ],
+      [
+        "This is important to us",
+        "这对我们很重要"
+      ],
+      [
+        "Exercise is good for health",
+        "运动对健康有好处"
+      ]
+    ],
+    "variants": [
+      [
+        "I am satisfied with this hotel",
+        "我对这个酒店很满意"
+      ],
+      [
+        "He treats his friends very well",
+        "他对朋友很好"
+      ],
+      [
+        "This question is difficult for her",
+        "这个问题对她很难"
+      ]
+    ],
+    "wrong": "他跟我很有礼貌",
+    "feedback": "对 is the target marker for being polite toward someone."
+  },
+  {
+    "id": "regarding-guanyu",
+    "form": "关于 N",
+    "gloss": "Introduce a subject",
+    "explanation": "关于 introduces the subject being discussed or described.",
+    "deps": [],
+    "examples": [
+      [
+        "I have a question about studying",
+        "关于学习，我有一个问题"
+      ],
+      [
+        "He bought a book about China",
+        "他买了一本关于中国的书"
+      ],
+      [
+        "We talked about this job",
+        "我们谈了关于这个工作的问题"
+      ],
+      [
+        "I have an idea about the trip",
+        "关于旅行，我有一个想法"
+      ]
+    ],
+    "variants": [
+      [
+        "She wants to read a book about history",
+        "她想看一本关于历史的书"
+      ],
+      [
+        "There is news about the school",
+        "有关于学校的消息"
+      ],
+      [
+        "I have a suggestion about this meeting",
+        "关于这个会议，我有一个建议"
+      ]
+    ],
+    "wrong": "我有一个学习的问题",
+    "feedback": "This describes a learning problem without the explicit regarding marker."
+  },
+  {
+    "id": "disposal-result",
+    "form": "把 N V result",
+    "gloss": "Disposal with result complement",
+    "explanation": "把 places a definite affected object before a verb with a result or other appropriate complement.",
+    "deps": [],
+    "examples": [
+      [
+        "I opened the door",
+        "我把门打开了"
+      ],
+      [
+        "She finished writing the letter",
+        "她把信写完了"
+      ],
+      [
+        "He repaired the computer",
+        "他把电脑修好了"
+      ],
+      [
+        "I finished drinking the tea",
+        "我把茶喝完了"
+      ]
+    ],
+    "variants": [
+      [
+        "Please close the window",
+        "请把窗户关上"
+      ],
+      [
+        "We finished eating the apples",
+        "我们把苹果吃完了"
+      ],
+      [
+        "They cleaned the room",
+        "他们把房间打扫干净了"
+      ]
+    ],
+    "wrong": "我把门开",
+    "feedback": "A bare verb does not specify the affected result in this example."
+  },
+  {
+    "id": "disposal-transfer",
+    "form": "把 N V 给 Person",
+    "gloss": "Disposal with recipient",
+    "explanation": "把 marks the affected item; V 给 + recipient specifies its transfer.",
+    "deps": [],
+    "examples": [
+      [
+        "I gave the book to him",
+        "我把书给了他"
+      ],
+      [
+        "She returned the money to me",
+        "她把钱还给我了"
+      ],
+      [
+        "He sent the letter to you",
+        "他把信寄给你了"
+      ],
+      [
+        "We gave the ticket to the teacher",
+        "我们把票给了老师"
+      ]
+    ],
+    "variants": [
+      [
+        "Please give the cup to her",
+        "请把杯子给她"
+      ],
+      [
+        "They sold the computer to my friend",
+        "他们把电脑卖给了我的朋友"
+      ],
+      [
+        "I sent the picture to my mother",
+        "我把照片发给妈妈了"
+      ]
+    ],
+    "wrong": "我把书给",
+    "feedback": "The recipient is missing, so the transfer is incomplete."
+  },
+  {
+    "id": "passive-no-agent",
+    "form": "N 被 V result",
+    "gloss": "Passive without expressed agent",
+    "explanation": "被 before a verb phrase marks the subject as affected; the agent may be omitted.",
+    "deps": [],
+    "examples": [
+      [
+        "My phone was stolen",
+        "我的手机被偷了"
+      ],
+      [
+        "The door was opened",
+        "门被打开了"
+      ],
+      [
+        "The window was closed",
+        "窗户被关上了"
+      ],
+      [
+        "The letter was sent away",
+        "信被寄走了"
+      ]
+    ],
+    "variants": [
+      [
+        "The computer was repaired",
+        "电脑被修好了"
+      ],
+      [
+        "The room was cleaned",
+        "房间被打扫干净了"
+      ],
+      [
+        "The book was taken away",
+        "书被拿走了"
+      ]
+    ],
+    "wrong": "我的手机偷了",
+    "feedback": "This lacks the passive marker, leaving unclear who stole what."
+  },
+  {
+    "id": "causative-rang",
+    "form": "让 Person VP",
+    "gloss": "Cause or permit another action",
+    "explanation": "让 + person + predicate means to let or cause that person to do something.",
+    "deps": [],
+    "examples": [
+      [
+        "The teacher had me read a book",
+        "老师让我读书"
+      ],
+      [
+        "My mother let me go out",
+        "妈妈让我出门"
+      ],
+      [
+        "He asked her to wait here",
+        "他让她在这里等"
+      ],
+      [
+        "Please let the child rest",
+        "请让孩子休息"
+      ]
+    ],
+    "variants": [
+      [
+        "She made me very happy",
+        "她让我很高兴"
+      ],
+      [
+        "The doctor told him to drink more water",
+        "医生让他多喝水"
+      ],
+      [
+        "We let them go home first",
+        "我们让他们先回家"
+      ]
+    ],
+    "wrong": "老师跟我读书",
+    "feedback": "跟 describes doing something together, not causing the other person to act."
+  },
+  {
+    "id": "causative-shi",
+    "form": "使 N predicate",
+    "gloss": "Formal causation",
+    "explanation": "使 is a more formal causative verb followed by an affected entity and result.",
+    "deps": [],
+    "examples": [
+      [
+        "This news made me happy",
+        "这个消息使我高兴"
+      ],
+      [
+        "Exercise makes us healthier",
+        "运动使我们更健康"
+      ],
+      [
+        "This job makes him very tired",
+        "这个工作使他很累"
+      ],
+      [
+        "The movie made her sad",
+        "这部电影使她难过"
+      ]
+    ],
+    "variants": [
+      [
+        "The rain made the road wet",
+        "雨使路变湿了"
+      ],
+      [
+        "His words made everyone happy",
+        "他的话使大家很高兴"
+      ],
+      [
+        "This question made me think of my teacher",
+        "这个问题使我想起了老师"
+      ]
+    ],
+    "wrong": "这个消息是我高兴",
+    "feedback": "是 identifies or asserts; 使 expresses causation."
+  },
+  {
+    "id": "simultaneous",
+    "form": "一边 A，一边 B",
+    "gloss": "Simultaneous activities",
+    "explanation": "一边 A 一边 B links two actions happening at the same time.",
+    "deps": [],
+    "examples": [
+      [
+        "I watch TV while eating",
+        "我一边吃饭一边看电视"
+      ],
+      [
+        "She listens to music while running",
+        "她一边跑步一边听音乐"
+      ],
+      [
+        "He drinks tea while reading",
+        "他一边喝茶一边看书"
+      ],
+      [
+        "We talk while walking",
+        "我们一边走路一边说话"
+      ]
+    ],
+    "variants": [
+      [
+        "The child sings while drawing",
+        "孩子一边唱歌一边画画"
+      ],
+      [
+        "They chat while cooking",
+        "他们一边做饭一边聊天"
+      ],
+      [
+        "I write while listening to the teacher",
+        "我一边听老师说话一边写字"
+      ]
+    ],
+    "wrong": "我先吃饭再看电视",
+    "feedback": "先…再 marks sequence, not simultaneity."
+  },
+  {
+    "id": "sequence-after",
+    "form": "一 A，就 B",
+    "gloss": "Immediate sequence or trigger",
+    "explanation": "一 A 就 B indicates B immediately follows A or happens whenever A occurs.",
+    "deps": [],
+    "examples": [
+      [
+        "As soon as I get home I eat",
+        "我一到家就吃饭"
+      ],
+      [
+        "As soon as he sees me he smiles",
+        "他一看见我就笑"
+      ],
+      [
+        "She goes to sleep as soon as she gets home",
+        "她一回家就睡觉"
+      ],
+      [
+        "As soon as we arrive we call you",
+        "我们一到就给你打电话"
+      ]
+    ],
+    "variants": [
+      [
+        "The child cries as soon as it sees the doctor",
+        "孩子一看见医生就哭"
+      ],
+      [
+        "As soon as the teacher arrives we start class",
+        "老师一来我们就上课"
+      ],
+      [
+        "I drink water as soon as I get up",
+        "我一起床就喝水"
+      ]
+    ],
+    "wrong": "我到家以后很晚才吃饭",
+    "feedback": "才 after 很晚 signals a delay rather than immediate succession."
+  },
+  {
+    "id": "late-cai",
+    "form": "Time 才 V",
+    "gloss": "Later than expected",
+    "explanation": "才 following a time marks an event as later than expected.",
+    "deps": [],
+    "examples": [
+      [
+        "He did not get up until ten in the morning",
+        "他早上十点才起床"
+      ],
+      [
+        "She did not go home until nine in the evening",
+        "她晚上九点才回家"
+      ],
+      [
+        "We did not start until eight",
+        "我们八点才开始"
+      ],
+      [
+        "He did not arrive until noon",
+        "他中午才到"
+      ]
+    ],
+    "variants": [
+      [
+        "I did not eat dinner until eleven",
+        "我十一点才吃晚饭"
+      ],
+      [
+        "They did not go to sleep until midnight",
+        "他们半夜才睡觉"
+      ],
+      [
+        "The shop did not open until ten",
+        "商店十点才开门"
+      ]
+    ],
+    "wrong": "他早上十点就起床了",
+    "feedback": "就 signals the time was early or prompt relative to expectation."
+  },
+  {
+    "id": "early-jiu",
+    "form": "Time 就 V",
+    "gloss": "Earlier than expected",
+    "explanation": "就 following a time presents an event as early or prompt relative to expectation.",
+    "deps": [],
+    "examples": [
+      [
+        "I got up as early as six in the morning",
+        "我早上六点就起床了"
+      ],
+      [
+        "She arrived as early as seven",
+        "她七点就到了"
+      ],
+      [
+        "He went home as early as three",
+        "他三点就回家了"
+      ],
+      [
+        "We finished eating as early as five",
+        "我们五点就吃完饭了"
+      ]
+    ],
+    "variants": [
+      [
+        "The shop opened as early as eight",
+        "商店八点就开门了"
+      ],
+      [
+        "They went to sleep as early as nine",
+        "他们九点就睡觉了"
+      ],
+      [
+        "I finished my work as early as four",
+        "我四点就做完工作了"
+      ]
+    ],
+    "wrong": "我早上六点才起床",
+    "feedback": "才 presents the time as late, not early."
+  },
+  {
+    "id": "progressive-correlation",
+    "form": "越 A 越 B",
+    "gloss": "Correlated changes",
+    "explanation": "越 A 越 B expresses correlated changes in degree.",
+    "deps": [],
+    "examples": [
+      [
+        "The more I read, the more I like studying",
+        "我越看书越喜欢学习"
+      ],
+      [
+        "The more she reads, the more tired she gets",
+        "她越看书越累"
+      ],
+      [
+        "The more I listen, the more I understand",
+        "我越听越懂"
+      ],
+      [
+        "The more he runs, the more tired he gets",
+        "他越跑越累"
+      ]
+    ],
+    "variants": [
+      [
+        "The more I study, the more I like Chinese",
+        "我越学越喜欢汉语"
+      ],
+      [
+        "The longer we wait, the more anxious we become",
+        "我们越等越着急"
+      ],
+      [
+        "The harder she works, the better her grades become",
+        "她越努力成绩越好"
+      ]
+    ],
+    "wrong": "我喜欢看书也喜欢学习",
+    "feedback": "也 adds a parallel fact rather than a correlated change."
+  },
+  {
+    "id": "either-or",
+    "form": "要么 A，要么 B",
+    "gloss": "Exclusive alternatives",
+    "explanation": "要么 A 要么 B presents alternatives as a choice between them.",
+    "deps": [],
+    "examples": [
+      [
+        "We will go either today or tomorrow",
+        "我们要么今天去要么明天去"
+      ],
+      [
+        "Either drink tea or drink coffee",
+        "要么喝茶要么喝咖啡"
+      ],
+      [
+        "Either take the train or take the bus",
+        "要么坐火车要么坐公共汽车"
+      ],
+      [
+        "Either study at home or go to the library",
+        "要么在家学习要么去图书馆"
+      ]
+    ],
+    "variants": [
+      [
+        "Either buy this book or buy that book",
+        "要么买这本书要么买那本书"
+      ],
+      [
+        "Either call him or write to him",
+        "要么给他打电话要么给他写信"
+      ],
+      [
+        "Either eat at home or go to a restaurant",
+        "要么在家吃饭要么去饭店吃饭"
+      ]
+    ],
+    "wrong": "我们今天去也明天去",
+    "feedback": "也 suggests both rather than a choice between alternatives."
+  },
+  {
+    "id": "otherwise",
+    "form": "A，否则 B",
+    "gloss": "Consequence of not doing A",
+    "explanation": "否则 introduces the negative consequence if the preceding action is not taken.",
+    "deps": [],
+    "examples": [
+      [
+        "Hurry up, otherwise you will be late",
+        "你快一点儿否则会迟到"
+      ],
+      [
+        "Take an umbrella, otherwise you will get wet",
+        "带伞否则会淋湿"
+      ],
+      [
+        "Study hard, otherwise you will not pass the exam",
+        "努力学习否则考试不能通过"
+      ],
+      [
+        "Leave now, otherwise you will miss the train",
+        "现在出门否则会错过火车"
+      ]
+    ],
+    "variants": [
+      [
+        "Drink some water, otherwise you will be thirsty",
+        "喝点水否则会口渴"
+      ],
+      [
+        "Write down the address, otherwise you will forget it",
+        "写下地址否则会忘记"
+      ],
+      [
+        "Rest early, otherwise you will be tired tomorrow",
+        "早点休息否则明天会很累"
+      ]
+    ],
+    "wrong": "你快一点儿所以会迟到",
+    "feedback": "所以 links a result of speeding up, rather than a consequence of failing to speed up."
+  },
+  {
+    "id": "regardless",
+    "form": "不管 A，都 B",
+    "gloss": "Unconditional outcome",
+    "explanation": "不管 A 都 B marks the outcome as holding regardless of the condition.",
+    "deps": [],
+    "examples": [
+      [
+        "No matter whether it rains, I will go",
+        "不管下不下雨我都去"
+      ],
+      [
+        "No matter how busy he is, he studies",
+        "不管他多忙他都学习"
+      ],
+      [
+        "No matter how expensive it is, she will buy it",
+        "不管多贵她都买"
+      ],
+      [
+        "No matter where you go, I will help you",
+        "不管你去哪里我都帮助你"
+      ]
+    ],
+    "variants": [
+      [
+        "No matter how cold it is, we exercise",
+        "不管多冷我们都运动"
+      ],
+      [
+        "No matter what he says, I will not change my mind",
+        "不管他说什么我都不改变想法"
+      ],
+      [
+        "No matter when you come, I will be at home",
+        "不管你什么时候来我都在家"
+      ]
+    ],
+    "wrong": "如果下雨我就不去",
+    "feedback": "如果 introduces a conditional outcome that can change with the condition."
+  },
+  {
+    "id": "unless",
+    "form": "除非 A，否则 B",
+    "gloss": "Exception condition",
+    "explanation": "除非 A 否则 B means B holds unless the exception A occurs.",
+    "deps": [],
+    "examples": [
+      [
+        "Unless you come, I will not go",
+        "除非你来否则我不去"
+      ],
+      [
+        "Unless it rains, we will go out",
+        "除非下雨否则我们出门"
+      ],
+      [
+        "Unless he calls me, I will not wait",
+        "除非他给我打电话否则我不等"
+      ],
+      [
+        "Unless the price is reduced, I will not buy it",
+        "除非降价否则我不买"
+      ]
+    ],
+    "variants": [
+      [
+        "Unless she is free, we will not meet",
+        "除非她有空否则我们不见面"
+      ],
+      [
+        "Unless I am sick, I go to school",
+        "除非我生病否则我去学校"
+      ],
+      [
+        "Unless you help me, I cannot finish",
+        "除非你帮助我否则我做不完"
+      ]
+    ],
+    "wrong": "如果你来我就不去",
+    "feedback": "This condition reverses the requested outcome."
+  },
+  {
+    "id": "even",
+    "form": "连 N 都 VP",
+    "gloss": "Scalar emphasis",
+    "explanation": "连 A 都 highlights an unexpected or extreme member of a scale.",
+    "deps": [],
+    "examples": [
+      [
+        "Even the children know this question",
+        "连孩子都知道这个问题"
+      ],
+      [
+        "Even the teacher does not understand",
+        "连老师都不懂"
+      ],
+      [
+        "Even my mother likes this song",
+        "连我妈妈都喜欢这首歌"
+      ],
+      [
+        "Even the doctor is surprised",
+        "连医生都很惊讶"
+      ]
+    ],
+    "variants": [
+      [
+        "Even he cannot read this word",
+        "连他都不会读这个词"
+      ],
+      [
+        "Even the most expensive room is small",
+        "连最贵的房间都很小"
+      ],
+      [
+        "Even my friends do not know",
+        "连我的朋友都不知道"
+      ]
+    ],
+    "wrong": "大家都知道这个问题",
+    "feedback": "大家都 is universal but lacks the explicit even emphasis."
+  },
+  {
+    "id": "not-until",
+    "form": "直到 A 才 B",
+    "gloss": "Delayed event endpoint",
+    "explanation": "直到 A 才 B explicitly marks the endpoint before which B did not happen.",
+    "deps": [],
+    "examples": [
+      [
+        "I did not get home until eight",
+        "我直到八点才到家"
+      ],
+      [
+        "He did not go to sleep until midnight",
+        "他直到半夜才睡觉"
+      ],
+      [
+        "She did not eat until noon",
+        "她直到中午才吃饭"
+      ],
+      [
+        "We did not know until yesterday",
+        "我们直到昨天才知道"
+      ]
+    ],
+    "variants": [
+      [
+        "They did not start until today",
+        "他们直到今天才开始"
+      ],
+      [
+        "I did not see him until last night",
+        "我直到昨天晚上才看见他"
+      ],
+      [
+        "The shop did not open until nine",
+        "商店直到九点才开门"
+      ]
+    ],
+    "wrong": "我八点就到家了",
+    "feedback": "就 presents early arrival, not a delayed endpoint."
+  },
+  {
+    "id": "rather-than",
+    "form": "与其 A，不如 B",
+    "gloss": "Prefer alternative B",
+    "explanation": "与其 A 不如 B compares actions and recommends B over A.",
+    "deps": [],
+    "examples": [
+      [
+        "Rather than taking the bus, it is better to walk",
+        "与其坐公共汽车不如走路"
+      ],
+      [
+        "Rather than waiting here, it is better to go home",
+        "与其在这里等不如回家"
+      ],
+      [
+        "Rather than buying a book, it is better to borrow one",
+        "与其买书不如借书"
+      ],
+      [
+        "Rather than drinking coffee, it is better to drink water",
+        "与其喝咖啡不如喝水"
+      ]
+    ],
+    "variants": [
+      [
+        "Rather than watching TV, it is better to read",
+        "与其看电视不如看书"
+      ],
+      [
+        "Rather than taking a taxi, it is better to take the subway",
+        "与其坐出租车不如坐地铁"
+      ],
+      [
+        "Rather than asking him, it is better to ask the teacher",
+        "与其问他不如问老师"
+      ]
+    ],
+    "wrong": "我们坐车也走路",
+    "feedback": "也 adds an action rather than recommending one alternative over the other."
+  },
+  {
+    "id": "not-as-much-as",
+    "form": "A 不如 B",
+    "gloss": "Inferior comparison",
+    "explanation": "A 不如 B indicates A is inferior to B in the specified respect.",
+    "deps": [],
+    "examples": [
+      [
+        "This book is not as interesting as that one",
+        "这本书不如那本书有意思"
+      ],
+      [
+        "I am not as tall as him",
+        "我不如他高"
+      ],
+      [
+        "This room is not as clean as that one",
+        "这个房间不如那个房间干净"
+      ],
+      [
+        "Taking a bus is not as fast as taking a train",
+        "坐公共汽车不如坐火车快"
+      ]
+    ],
+    "variants": [
+      [
+        "She does not speak Chinese as well as you",
+        "她说汉语不如你好"
+      ],
+      [
+        "This tea is not as good as that tea",
+        "这个茶不如那个茶好喝"
+      ],
+      [
+        "Today's weather is not as good as yesterday's",
+        "今天的天气不如昨天的好"
+      ]
+    ],
+    "wrong": "这本书比那本书有意思",
+    "feedback": "比 here asserts that this book is more interesting, reversing the comparison."
+  },
+  {
+    "id": "contrary-expectation",
+    "form": "反而 VP",
+    "gloss": "Unexpected opposite outcome",
+    "explanation": "反而 marks an outcome contrary to what was expected.",
+    "deps": [],
+    "examples": [
+      [
+        "After resting I became even more tired instead",
+        "我休息以后反而更累了"
+      ],
+      [
+        "After explaining it he became even more confused",
+        "他解释以后反而更不明白了"
+      ],
+      [
+        "After eating she became even hungrier instead",
+        "她吃饭以后反而更饿了"
+      ],
+      [
+        "After taking medicine he felt worse instead",
+        "他吃药以后反而更难受了"
+      ]
+    ],
+    "variants": [
+      [
+        "The more expensive room was actually smaller",
+        "更贵的房间反而更小"
+      ],
+      [
+        "After drinking coffee I became sleepier instead",
+        "我喝咖啡以后反而更困了"
+      ],
+      [
+        "After the rain the weather became hotter instead",
+        "下雨以后天气反而更热了"
+      ]
+    ],
+    "wrong": "我休息以后不累了",
+    "feedback": "This is the expected effect of rest rather than the surprising opposite."
+  },
+  {
+    "id": "in-addition",
+    "form": "此外，Clause",
+    "gloss": "Add a related point",
+    "explanation": "此外 adds a related point to the preceding discourse.",
+    "deps": [],
+    "examples": [
+      [
+        "In addition, we need to buy tickets",
+        "此外，我们需要买票"
+      ],
+      [
+        "In addition, the hotel is near the station",
+        "此外，酒店离车站很近"
+      ],
+      [
+        "In addition, she speaks English",
+        "此外，她会说英语"
+      ],
+      [
+        "In addition, we have to pay today",
+        "此外，我们今天要付钱"
+      ]
+    ],
+    "variants": [
+      [
+        "In addition, the room is very clean",
+        "此外，房间很干净"
+      ],
+      [
+        "In addition, he has a lot of experience",
+        "此外，他有很多经验"
+      ],
+      [
+        "In addition, we need more time",
+        "此外，我们需要更多时间"
+      ]
+    ],
+    "wrong": "但是我们需要买票",
+    "feedback": "但是 signals contrast rather than an additional point."
+  },
+  {
+    "id": "summary",
+    "form": "总之，Clause",
+    "gloss": "Summarize preceding points",
+    "explanation": "总之 introduces a conclusion or summary of prior points.",
+    "deps": [],
+    "examples": [
+      [
+        "In short, we need more time",
+        "总之，我们需要更多时间"
+      ],
+      [
+        "In short, this job is very important",
+        "总之，这个工作很重要"
+      ],
+      [
+        "In short, we must study hard",
+        "总之，我们必须努力学习"
+      ],
+      [
+        "In short, this hotel is very good",
+        "总之，这家酒店很好"
+      ]
+    ],
+    "variants": [
+      [
+        "In short, we have to go home today",
+        "总之，我们今天必须回家"
+      ],
+      [
+        "In short, he needs to rest",
+        "总之，他需要休息"
+      ],
+      [
+        "In short, I am very happy",
+        "总之，我很高兴"
+      ]
+    ],
+    "wrong": "首先我们需要更多时间",
+    "feedback": "首先 introduces the first point, not the overall conclusion."
+  }
+]

@@ -1,0 +1,617 @@
+[
+  [
+    "回",
+    "我明天回家",
+    "I am going home tomorrow."
+  ],
+  [
+    "没有",
+    "我没有时间",
+    "I have no time."
+  ],
+  [
+    "先生",
+    "这位先生是我的老师",
+    "This gentleman is my teacher."
+  ],
+  [
+    "小姐",
+    "那位小姐在等车",
+    "That young woman is waiting for a vehicle."
+  ],
+  [
+    "些",
+    "我想买些水果",
+    "I want to buy some fruit."
+  ],
+  [
+    "报纸",
+    "爸爸每天看报纸",
+    "Dad reads the newspaper every day."
+  ],
+  [
+    "宾馆",
+    "我们住在这家宾馆",
+    "We are staying at this guesthouse."
+  ],
+  [
+    "第一",
+    "他是第一个来的",
+    "He was the first to arrive."
+  ],
+  [
+    "旅游",
+    "我想去中国旅游",
+    "I want to travel to China."
+  ],
+  [
+    "男",
+    "这个男学生是我的朋友",
+    "This male student is my friend."
+  ],
+  [
+    "铅笔",
+    "请给我一支铅笔",
+    "Please give me a pencil."
+  ],
+  [
+    "晴",
+    "今天是晴天",
+    "Today is sunny."
+  ],
+  [
+    "上班",
+    "妈妈八点上班",
+    "Mom starts work at eight."
+  ],
+  [
+    "事情",
+    "这件事情很重要",
+    "This matter is very important."
+  ],
+  [
+    "它",
+    "它喜欢吃鱼",
+    "It likes eating fish."
+  ],
+  [
+    "题",
+    "这道题很难",
+    "This question is difficult."
+  ],
+  [
+    "往",
+    "请往前走",
+    "Please walk forward."
+  ],
+  [
+    "意思",
+    "这个词是什么意思",
+    "What does this word mean?"
+  ],
+  [
+    "阴",
+    "今天是阴天",
+    "Today is cloudy."
+  ],
+  [
+    "真",
+    "这里真漂亮",
+    "It is really beautiful here."
+  ],
+  [
+    "爱好",
+    "我的爱好是看书",
+    "My hobby is reading."
+  ],
+  [
+    "帮忙",
+    "你能来帮忙吗",
+    "Can you come and help?"
+  ],
+  [
+    "北方",
+    "他住在中国北方",
+    "He lives in northern China."
+  ],
+  [
+    "变化",
+    "这里的变化很大",
+    "There have been big changes here."
+  ],
+  [
+    "别人",
+    "不要打扰别人",
+    "Do not disturb other people."
+  ],
+  [
+    "草",
+    "小狗在草上跑",
+    "The puppy is running on the grass."
+  ],
+  [
+    "层",
+    "我住在三层",
+    "I live on the third floor."
+  ],
+  [
+    "尝",
+    "你想尝一下吗",
+    "Would you like to try a taste?"
+  ],
+  [
+    "船",
+    "我们坐船去那里",
+    "We are going there by boat."
+  ],
+  [
+    "动物",
+    "我很喜欢动物",
+    "I really like animals."
+  ],
+  [
+    "锻炼",
+    "她每天早上锻炼",
+    "She exercises every morning."
+  ],
+  [
+    "放心",
+    "你放心吧",
+    "Don't worry."
+  ],
+  [
+    "个子",
+    "他个子很高",
+    "He is very tall."
+  ],
+  [
+    "刮风",
+    "今天外面刮风",
+    "It is windy outside today."
+  ],
+  [
+    "关系",
+    "我们之间的关系很好",
+    "We have a good relationship."
+  ],
+  [
+    "国家",
+    "你去过哪些国家",
+    "Which countries have you visited?"
+  ],
+  [
+    "黑板",
+    "老师在黑板上写字",
+    "The teacher writes on the blackboard."
+  ],
+  [
+    "画",
+    "她喜欢画画",
+    "She likes drawing."
+  ],
+  [
+    "教",
+    "他教我中文",
+    "He teaches me Chinese."
+  ],
+  [
+    "结婚",
+    "他们明年结婚",
+    "They are getting married next year."
+  ],
+  [
+    "节日",
+    "春节是中国的节日",
+    "Spring Festival is a Chinese festival."
+  ],
+  [
+    "经常",
+    "我经常去图书馆",
+    "I often go to the library."
+  ],
+  [
+    "经过",
+    "我每天经过这里",
+    "I pass through here every day."
+  ],
+  [
+    "久",
+    "我等了很久",
+    "I waited for a long time."
+  ],
+  [
+    "句子",
+    "这个句子很简单",
+    "This sentence is simple."
+  ],
+  [
+    "可爱",
+    "这只猫很可爱",
+    "This cat is cute."
+  ],
+  [
+    "蓝",
+    "我喜欢蓝色",
+    "I like blue."
+  ],
+  [
+    "老",
+    "我的爷爷很老了",
+    "My grandfather is very old."
+  ],
+  [
+    "脸",
+    "我早上洗脸",
+    "I wash my face in the morning."
+  ],
+  [
+    "留学",
+    "她明年去中国留学",
+    "She will study abroad in China next year."
+  ],
+  [
+    "年级",
+    "你上几年级",
+    "What grade are you in?"
+  ],
+  [
+    "年轻",
+    "她很年轻",
+    "She is very young."
+  ],
+  [
+    "鸟",
+    "树上有一只鸟",
+    "There is a bird in the tree."
+  ],
+  [
+    "爬山",
+    "周末我们去爬山",
+    "We go hiking in the mountains this weekend."
+  ],
+  [
+    "盘子",
+    "桌子上有一个盘子",
+    "There is a plate on the table."
+  ],
+  [
+    "皮鞋",
+    "他买了一双皮鞋",
+    "He bought a pair of leather shoes."
+  ],
+  [
+    "瓶子",
+    "这个瓶子里有水",
+    "There is water in this bottle."
+  ],
+  [
+    "其他",
+    "我还想看看其他的",
+    "I would also like to see the others."
+  ],
+  [
+    "起来",
+    "他站起来了",
+    "He stood up."
+  ],
+  [
+    "上网",
+    "我每天晚上上网",
+    "I go online every evening."
+  ],
+  [
+    "世界",
+    "这个世界很大",
+    "The world is big."
+  ],
+  [
+    "树",
+    "门口有一棵树",
+    "There is a tree by the entrance."
+  ],
+  [
+    "数学",
+    "我喜欢学数学",
+    "I like studying mathematics."
+  ],
+  [
+    "双",
+    "我买了一双鞋",
+    "I bought a pair of shoes."
+  ],
+  [
+    "太阳",
+    "太阳出来了",
+    "The sun has come out."
+  ],
+  [
+    "体育",
+    "他喜欢体育课",
+    "He likes physical education class."
+  ],
+  [
+    "头发",
+    "她的头发很长",
+    "Her hair is long."
+  ],
+  [
+    "突然",
+    "他突然笑了",
+    "He suddenly laughed."
+  ],
+  [
+    "位",
+    "这位老师很好",
+    "This teacher is very good."
+  ],
+  [
+    "洗手间",
+    "请问洗手间在哪里",
+    "Excuse me, where is the restroom?"
+  ],
+  [
+    "像",
+    "他很像他爸爸",
+    "He looks a lot like his father."
+  ],
+  [
+    "校长",
+    "校长正在开会",
+    "The principal is in a meeting."
+  ],
+  [
+    "熊猫",
+    "我想去看熊猫",
+    "I want to go see pandas."
+  ],
+  [
+    "要求",
+    "这个要求不难",
+    "This requirement is not difficult."
+  ],
+  [
+    "一般",
+    "我一般七点起床",
+    "I usually get up at seven."
+  ],
+  [
+    "一共",
+    "这些东西一共多少钱",
+    "How much do these things cost altogether?"
+  ],
+  [
+    "影响",
+    "天气会影响我们的计划",
+    "The weather will affect our plans."
+  ],
+  [
+    "游戏",
+    "他在玩游戏",
+    "He is playing a game."
+  ],
+  [
+    "有名",
+    "这家饭店很有名",
+    "This restaurant is famous."
+  ],
+  [
+    "遇到",
+    "我昨天遇到一个朋友",
+    "I met a friend yesterday."
+  ],
+  [
+    "月亮",
+    "今晚的月亮很亮",
+    "The moon is bright tonight."
+  ],
+  [
+    "照相机",
+    "我带了照相机",
+    "I brought a camera."
+  ],
+  [
+    "种",
+    "我喜欢这种茶",
+    "I like this kind of tea."
+  ],
+  [
+    "主要",
+    "我主要学习中文",
+    "I mainly study Chinese."
+  ],
+  [
+    "注意",
+    "请注意安全",
+    "Please pay attention to safety."
+  ],
+  [
+    "自己",
+    "我想自己做饭",
+    "I want to cook for myself."
+  ],
+  [
+    "毕业",
+    "她明年大学毕业",
+    "She graduates from university next year."
+  ],
+  [
+    "表演",
+    "我们去看表演",
+    "We are going to watch a performance."
+  ],
+  [
+    "不过",
+    "我很想去不过今天没时间",
+    "I'd like to go, but I have no time today."
+  ],
+  [
+    "部分",
+    "这是第一部分",
+    "This is the first part."
+  ],
+  [
+    "擦",
+    "请擦一下桌子",
+    "Please wipe the table."
+  ],
+  [
+    "猜",
+    "你猜他是谁",
+    "Guess who he is."
+  ],
+  [
+    "成功",
+    "他的计划成功了",
+    "His plan succeeded."
+  ],
+  [
+    "成为",
+    "我想成为老师",
+    "I want to become a teacher."
+  ],
+  [
+    "乘坐",
+    "我们乘坐火车去北京",
+    "We take a train to Beijing."
+  ],
+  [
+    "重新",
+    "请重新写一遍",
+    "Please write it again."
+  ],
+  [
+    "抽烟",
+    "这里不能抽烟",
+    "Smoking is not allowed here."
+  ],
+  [
+    "出生",
+    "我在北京出生",
+    "I was born in Beijing."
+  ],
+  [
+    "出现",
+    "问题又出现了",
+    "The problem appeared again."
+  ],
+  [
+    "打折",
+    "这件衣服在打折",
+    "This piece of clothing is on sale."
+  ],
+  [
+    "大使馆",
+    "我要去大使馆",
+    "I need to go to the embassy."
+  ],
+  [
+    "大约",
+    "大约有十个人",
+    "There are about ten people."
+  ],
+  [
+    "戴",
+    "他戴着眼镜",
+    "He is wearing glasses."
+  ],
+  [
+    "当时",
+    "我当时不在家",
+    "I was not at home at that time."
+  ],
+  [
+    "刀",
+    "厨房里有一把刀",
+    "There is a knife in the kitchen."
+  ],
+  [
+    "到处",
+    "这里到处都是人",
+    "There are people everywhere here."
+  ],
+  [
+    "道歉",
+    "他向我道歉了",
+    "He apologized to me."
+  ],
+  [
+    "登机牌",
+    "请出示登机牌",
+    "Please show your boarding pass."
+  ],
+  [
+    "地点",
+    "见面的地点在哪里",
+    "Where is the meeting location?"
+  ],
+  [
+    "地球",
+    "地球是圆的",
+    "The Earth is round."
+  ],
+  [
+    "堵车",
+    "今天路上堵车",
+    "There is a traffic jam today."
+  ],
+  [
+    "短信",
+    "我给你发了短信",
+    "I sent you a text message."
+  ],
+  [
+    "对话",
+    "我们练习这个对话",
+    "We practise this dialogue."
+  ],
+  [
+    "发生",
+    "发生了什么事",
+    "What happened?"
+  ],
+  [
+    "发展",
+    "这个城市发展得很快",
+    "This city is developing quickly."
+  ],
+  [
+    "法律",
+    "他在学习法律",
+    "He is studying law."
+  ],
+  [
+    "反对",
+    "我反对这个计划",
+    "I oppose this plan."
+  ],
+  [
+    "方法",
+    "这个方法很好",
+    "This method is good."
+  ],
+  [
+    "方式",
+    "你喜欢哪种学习方式",
+    "Which way of learning do you like?"
+  ],
+  [
+    "房东",
+    "我给房东打电话",
+    "I call the landlord."
+  ],
+  [
+    "放弃",
+    "不要放弃",
+    "Do not give up."
+  ],
+  [
+    "放松",
+    "听音乐让我放松",
+    "Listening to music helps me relax."
+  ],
+  [
+    "份",
+    "请给我一份菜单",
+    "Please give me a menu."
+  ]
+]

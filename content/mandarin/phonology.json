@@ -1,0 +1,21 @@
+{
+  "notation": "Hanyu Pinyin, syllables separated for learners; citation tones except neutral lexical syllables. Not a phonetic transcription of connected speech.",
+  "initials": ["b","p","m","f","d","t","n","l","g","k","h","j","q","x","zh","ch","sh","r","z","c","s"],
+  "orthographicOnsets": ["y","w"],
+  "finals": ["a","o","e","ai","ei","ao","ou","an","en","ang","eng","ong","i","ia","ie","iao","iu","ian","in","iang","ing","iong","u","ua","uo","uai","ui","uan","un","uang","ueng","ü","üe","üan","ün","er"],
+  "tones": [{"id":1,"name":"High level","example":"mā"},{"id":2,"name":"Rising","example":"má"},{"id":3,"name":"Low / dipping","example":"mǎ"},{"id":4,"name":"Falling","example":"mà"},{"id":5,"name":"Neutral","example":"ma"}],
+  "sandhi": [
+    {"id":"third-third","citation":"nǐ hǎo","surface":"ní hǎo","explanation":"In a two-syllable third-tone sequence, the first is typically realized like a rising tone. Longer sequences depend on phrasing."},
+    {"id":"bu-fourth","citation":"bù shì","surface":"bú shì","explanation":"不 typically becomes rising before a fourth tone."},
+    {"id":"yi-fourth","citation":"yī gè","surface":"yí gè","explanation":"一 typically becomes rising before a fourth tone when used as a numeral in this context."},
+    {"id":"yi-non-fourth","citation":"yī běn","surface":"yì běn","explanation":"一 typically becomes falling before first, second or third tones in this numeral use; counting and ordinal contexts can differ."}
+  ],
+  "transferProfile": [
+    {"id":"en.tones","source":"en","target":"cmn","risk":"Lexical tones can be treated as optional intonation","intervention":"Train contrast perception with multiple speakers; written tone marking is not evidence of perception.","status":"hypothesis"},
+    {"id":"en.aspiration","source":"en","target":"cmn","risk":"English voicing categories may obscure Mandarin aspirated/unaspirated contrasts","intervention":"Contrast b/p, d/t, g/k and affricates; measure acoustic performance later.","status":"hypothesis"},
+    {"id":"en.question","source":"en","target":"cmn","risk":"Fronting question words as in English","intervention":"Contrast in-situ question-word tasks and detect known fronting errors.","status":"hypothesis"},
+    {"id":"en.classifier","source":"en","target":"cmn","risk":"Omitting a classifier between numeral and noun","intervention":"Train count phrases with noun-specific classifiers.","status":"hypothesis"},
+    {"id":"en.aspect","source":"en","target":"cmn","risk":"Mapping English past tense directly onto 了","intervention":"Contrast completed events, prior experience and negative events.","status":"hypothesis"},
+    {"id":"en.adjective","source":"en","target":"cmn","risk":"Inserting 是 before adjectives","intervention":"Use contrasting nominal and adjectival predicates.","status":"hypothesis"}
+  ]
+}
