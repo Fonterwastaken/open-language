@@ -36,7 +36,8 @@
   "ossOnlyPackages": [
     "language-intelligence",
     "learner-experience",
-    "learning-science"
+    "learning-science",
+    "telemetry"
   ],
   "ossOnlyFiles": [
     "packages/content-factory/audio.mjs",
@@ -126,7 +127,13 @@
     "packages/sdk/pack.mjs",
     "packages/sdk/package.json",
     "packages/speech-core/package.json",
-    "packages/storage/package.json"
+    "packages/storage/package.json",
+    "packages/telemetry/package.json",
+    "packages/telemetry/src/aggregate.ts",
+    "packages/telemetry/src/d1.ts",
+    "packages/telemetry/src/index.ts",
+    "packages/telemetry/src/schema.ts",
+    "packages/telemetry/src/tracker.ts"
   ],
   "canonicalByPackage": {
     "language-ir": "open-language-core",
