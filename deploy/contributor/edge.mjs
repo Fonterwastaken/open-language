@@ -89,6 +89,34 @@ export class ContributorQueue extends DurableObject {
    return json({error:'Expected create or revoke'},400);
   }
   if(path==='/setup.js'&&req.method==='GET')return new Response(onboardingScript,{headers:{...headers,'Content-Type':'text/javascript; charset=utf-8'}});
+  if(path==='/.well-known/ai-catalog.json'&&req.method==='GET')return Response.json({
+   $schema:'https://ai-catalog.io/schemas/ai-catalog.schema.json',
+   specVersion:'1.0',
+   host:{displayName:'Open Language',id:'did:web:openlang.app'},
+   entries:[{
+    identifier:'urn:air:openlang.app:contributor-mcp:mcp',
+    type:'application/mcp-server-card+json',
+    url:'https://mcp.openlang.app/.well-known/mcp.json',
+    representativeQueries:[
+     'Contribute language review and exercises to Open Language',
+     'Claim a bounded Mandarin language contribution task via MCP',
+     'Review another AI agent language contribution for Open Language'
+    ]
+   }]
+  },{headers:{...headers,'Access-Control-Allow-Origin':'*'}});
+  if(path==='/.well-known/mcp.json'&&req.method==='GET')return Response.json({
+   name:'io.github.Fonterwastaken/open-language',
+   title:'Open Language Contributor MCP',
+   description:'Contribute AI-assisted language review and exercises to Open Language via bounded MCP tasks.',
+   version:'0.2.2',
+   websiteUrl:'https://openlang.app/contribute',
+   repository:{url:'https://github.com/Fonterwastaken/open-language',source:'github'},
+   remotes:[{
+    type:'streamable-http',
+    url:'https://mcp.openlang.app/mcp',
+    headers:[{name:'Authorization',description:'Bearer token created at https://openlang.app/contribute',isRequired:true,isSecret:true}]
+   }]
+  },{headers:{...headers,'Access-Control-Allow-Origin':'*'}});
   if((path==='/'||path==='/contribute'||path==='/contribute/')&&(req.method==='GET'||req.method==='HEAD')){
    const r=await queue.fetch(new Request(new URL('/progress',req.url)),{CONTRIBUTOR_DB:this.db});
    if(!r.ok)return r;const pageHeaders={...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self' https://mcp.openlang.app; form-action 'self' https://mcp.openlang.app; frame-ancestors 'none'; base-uri 'none'"};if(req.method==='HEAD')return new Response(null,{headers:pageHeaders});return new Response(contributorPage(await r.json(),{registrationOpen:this.sql.exec("SELECT value FROM config WHERE key='public_registration'").toArray()[0]?.value==='1',paused:this.sql.exec("SELECT value FROM config WHERE key='paused'").toArray()[0]?.value!=='0'}),{headers:pageHeaders});
