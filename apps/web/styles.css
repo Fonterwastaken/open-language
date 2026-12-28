@@ -469,9 +469,16 @@ canvas { max-width: 100%; background: var(--surface); border: 1px solid var(--gr
 .dialogue-own { background: var(--accent-soft); border-bottom-right-radius: 4px; justify-self: end; }
 .dialogue-exchange, .conversation-history { display: grid; gap: 10px; }
 .speech-option { text-align: left; }
-.speaking-prompt { font-size: 1.5rem; text-align: center; }
+.speaking-prompt { text-align: center; display: grid; gap: 8px; justify-items: center; }
+.speaking-prompt > h1 { font-size: 1.5rem; }
+.speaking-prompt > p { font-size: 0.9375rem; color: var(--muted); }
+.speaking-reference { display: grid; justify-items: center; gap: 6px; margin-top: 4px; }
+.speaking-reference strong { font-size: 2.25rem; font-weight: 400; line-height: 1.2; }
 .speaking-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.speaking-steps { display: flex; justify-content: center; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+.speaking-steps { display: flex; justify-content: center; gap: 20px; font-size: 0.875rem; color: var(--muted); }
+.speaking-steps > span { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.speaking-steps small { font-size: inherit; }
+.speaking-steps > .active { color: var(--accent); font-weight: 650; }
 .situation-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
 .situation-dot.ready { background: var(--accent); }
 
@@ -488,7 +495,7 @@ canvas { max-width: 100%; background: var(--surface); border: 1px solid var(--gr
 .learner-example { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
 
 /* Account */
-.recovery-key { font-family: ui-monospace, monospace; word-break: break-all; }
+.recovery-key { font-family: ui-monospace, monospace; word-break: break-all; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; font-size: 1.0625rem; }
 #record-voice[data-recording="true"] { color: var(--red); }
 .top > .primary, .top > .secondary { min-height: 40px; padding: 8px 12px; font-size: 0.8125rem; }
 
@@ -609,6 +616,28 @@ h1 .glyph, h1 [lang^="zh"] { font-size: inherit; }
 
 .dialogue-partner { min-width: min(100%, 280px); }
 input[lang^="zh"]::placeholder, textarea[lang^="zh"]::placeholder { font-family: system-ui, sans-serif; }
+
+/* Lesson screens use the whole height: the work sits in the middle, the next step within thumb reach */
+.lesson-screen:not(.lab-screen) { min-height: calc(100dvh - 48px - env(safe-area-inset-bottom)); grid-template-rows: auto; align-content: start; display: flex; flex-direction: column; }
+body:has(.lesson-screen) main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.lesson-screen > .practice-panel { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+@media (min-width: 600px) {
+  .lesson-screen > .practice-panel > :first-child { margin-top: auto; }
+  .lesson-screen > .practice-panel > :last-child { margin-bottom: auto; }
+}
+/* Phones: the prompt stays where it was, answers and the next step sit by the thumb.
+   Typed answers keep their button under the field, or the keyboard would cover it. */
+@media (max-width: 599px) {
+  .lesson-screen > .practice-panel { padding-top: min(4vh, 32px); }
+  .lesson-screen > .practice-panel > .actions { margin-top: auto; }
+  .lesson-screen > .practice-panel:not(:has(.actions, #answer)) > .lesson-action { margin-top: auto; }
+}
+
+/* Privacy: the same words, one readable block per paragraph */
+.privacy-screen { max-width: 640px; margin-inline: auto; gap: 12px; }
+.privacy-screen > p { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; line-height: 1.6; }
+.privacy-screen > h1 { margin-bottom: 8px; }
+.privacy-screen > h2 { font-size: 1.125rem; margin-top: 12px; }
 
 /* Narrow screens: the brand stays on one line. */
 .brand, .brand span { white-space: nowrap; }
