@@ -6,7 +6,7 @@ local tests alone where production proof is required.
 
 | # | Requirement | Production evidence | Merged commit(s) | CI / test evidence | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Merge PR #27; deploy frontend + contributor backend; verify all production routes | Live `deployment.json` revision is `0fbc734` (PR #23 merge, 2026-12-28T15:31Z) — Pages production has **not** deployed #26/#27/#28. Live old surfaces: `/`, `/contribute`, `mcp.openlang.app/health` (0.2.2), `/progress`, well-known cards | PR #27 `74b2f94`, PR #28 `84b2ef3` (merged) | Post-merge Monorepo CI + preview success on `84b2ef3`; new **Static build check** workflow runs the exact Pages build on GitHub runners | **BLOCKED at Cloudflare Pages (operator): builds for recent main commits are not becoming production. Code-side build proven separately via Static build check; dashboard build logs must be inspected (see Blockers).** |
+| 1 | Merge PR #27; deploy frontend + contributor backend; verify all production routes | Live `deployment.json` revision is `0fbc734` (PR #23 merge, 2026-12-28T15:31Z) — Pages production has **not** deployed #26/#27/#28. Live old surfaces: `/`, `/contribute`, `mcp.openlang.app/health` (0.2.2), `/progress`, well-known cards | PR #27 `74b2f94`, PR #28 `84b2ef3` (merged) | Post-merge Monorepo CI + preview success on `84b2ef3`; **Static build check** (exact Pages pipeline) success on PR head `956c5fa` (run 52372345225) and on main `a5a259a` (run 52372893816) | **BLOCKED at Cloudflare Pages (operator): the identical build passes on GitHub runners, yet production still serves `0fbc734` after re-checking post-#29. Dashboard build logs/trigger config must be inspected (see Blockers).** |
 | 2 | Activate production telemetry within D1 limits; verify ingestion + reporting | `POST /api/telemetry/events` (runs on Pages) | `418d489` (merged in PR #28) | Telemetry tests (21) pass; **Telemetry production check** runs `52371821709`, `52372039360` both concluded failure — consistent with old Pages deployment still serving the pre-activation function (honest 503). Sandbox cannot read run stdout (log host unreachable); conclusion recorded | **Blocked by Blocker 4 (Pages not deploying).** Code verified locally; live ingest verification re-runs automatically once Pages serves `84b2ef3`+. No new D1 consumed. |
 | 3 | Standalone contributor runner: connect → budget → work → inspect ≤ ~2 min; tested vs production MCP with synthetic accounts | Runner `config`/`doctor`/`session`; production flow via **Contributor synthetic E2E** workflow | Runner + E2E commits on this branch | Local: transport test (modern+legacy official clients), lineage test, runner smoke (config/doctor paths). Production: synthetic E2E workflow (admin-secret gated) | **Runner complete locally. Production run blocked on `OL_CONTRIBUTOR_ADMIN_TOKEN` secret (operator).** |
 | 4 | Continuously replenished, pedagogically prioritized tasks beyond the initial 27 | Queue grows from seeded 27 → 81 supply tasks (45 plan incl. 18 dependency-gated + 36 Mandarin curriculum batches); auto follow-ups on staged proposals | Supply builder + worker replenishment commits | `tests/contributor-lineage.test.mjs` replenishment + gating tests pass | **Implemented; live queue effect pending contributor Worker deploy (v0.3.0).** |
@@ -42,6 +42,11 @@ local tests alone where production proof is required.
    directory (`public-beta`), fix/retry the failing build, then re-run the
    Telemetry production check and re-verify all routes. Until then items
    1, 2 and 6 cannot be marked production-verified.
+   Update 2026-12-28 evening: the exact Pages pipeline
+   (`build:static` + `verify:release` + artifact assertions) passes on
+   GitHub runners (runs 52372345225, 52372893816), and `deployment.json`
+   was re-checked after the PR #29 merge — still `0fbc734`. The failure is
+   therefore in the Cloudflare-side trigger/configuration, not the code.
 
 ## Critical acceptance test (operator journey)
 
