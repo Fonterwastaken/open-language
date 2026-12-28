@@ -375,6 +375,42 @@
       ],
       "quarantine": false,
       "notes": "Aggregate statistics only; no raw sentences or token sequences. Raw .conllu files are not committed and are fetched/cloned outside Git. Share-alike applies to this derivation."
+    },
+    {
+      "id": "prov-mandarin-content-ccby4",
+      "sourceId": "src-mandarin-content-ccby4",
+      "sourceUrl": "content/mandarin/",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors and link to https://creativecommons.org/licenses/by/4.0/. Excluded files r93-contexts.tsv and r99-contexts.tsv are omitted per docs/MANDARIN-MIGRATION-EXCLUSIONS.md.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Owner authorization (2026-12-28); CONTENT-LICENSE.md; docs/MANDARIN-MIGRATION-EXCLUSIONS.md; aishell3-license.txt/aishell3-notice.txt; open-audio-sources.json",
+      "verificationStatus": "verified-project-authored",
+      "appliesTo": [
+        "content/mandarin/**/*.json",
+        "content/mandarin/**/*.tsv",
+        "content/mandarin/**/*.txt"
+      ],
+      "quarantine": false,
+      "notes": "Project-original rights-cleared Mandarin curriculum files and third-party audio metadata/notices. r93-contexts.tsv and r99-contexts.tsv are permanently excluded."
+    },
+    {
+      "id": "prov-mandarin-practice-audio-espeak",
+      "sourceId": "src-mandarin-practice-audio-espeak",
+      "sourceUrl": "content/mandarin/practice-media/manifest.json",
+      "authorOrRightsHolder": "Open Language contributors (synthetic preview generated with eSpeak NG 1.52.0)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Synthesized preview audio generated via eSpeak NG 1.52.0 from rights-cleared Mandarin text; label as synthetic preview (not human pronunciation review).",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "content/mandarin/practice-media/manifest.json (1410 entries with SHA-256 checksums; 77 WAVs corresponding to excluded r93/r99 entries pruned)",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "content/mandarin/practice-media/**"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic preview WAV files for learner listening practice; not human recordings or pronunciation assessment."
     }
   ]
 }

@@ -9,6 +9,8 @@ private-study/
 *.sqlite*
 .env*
 work/
+public-beta/
+language-packs/
 
 # Benchmark-generated run outputs (reference artifacts committed explicitly)
 research/reports/*.json

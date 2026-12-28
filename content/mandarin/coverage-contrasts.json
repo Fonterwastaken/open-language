@@ -1,0 +1,152 @@
+[
+  [
+    "context.desire.practice",
+    "我不想喝咖啡",
+    "The reply denies the wish. 想 expresses wanting; 不想 means not wanting."
+  ],
+  [
+    "grammar.identity-negative.1",
+    "我是学生",
+    "The reply says you are a student. 不是 denies that identity."
+  ],
+  [
+    "grammar.name.1",
+    "我叫小红",
+    "This gives a different name. After 叫, use the requested name."
+  ],
+  [
+    "grammar.possession.1",
+    "我没有书",
+    "没有 means not having; 有 expresses possession."
+  ],
+  [
+    "grammar.location.1",
+    "我不在家",
+    "不在家 means not at home. 在 introduces the location."
+  ],
+  [
+    "grammar.motion.1",
+    "我不去学校",
+    "不去学校 means not going to school. 去 introduces the destination."
+  ],
+  [
+    "grammar.verb-object.1",
+    "我不吃米饭",
+    "不吃 means not eating. The requested statement is affirmative."
+  ],
+  [
+    "grammar.like.1",
+    "我不喜欢茶",
+    "不喜欢 expresses disliking, not liking."
+  ],
+  [
+    "grammar.demonstrative.1",
+    "那本书",
+    "那 points to that book, while 这 points to this book."
+  ],
+  [
+    "grammar.price.1",
+    "书多少钱吗",
+    "多少钱 already asks for a price; do not add 吗 to this information question."
+  ],
+  [
+    "grammar.skill-hui.1",
+    "我不会说中文",
+    "不会 expresses lack of ability. 会 expresses a learned ability."
+  ],
+  [
+    "grammar.permission.1",
+    "我不可以坐吗",
+    "This asks whether sitting is not allowed, rather than asking permission neutrally."
+  ],
+  [
+    "grammar.progressive.1",
+    "我不吃米饭",
+    "This is a negative statement, not an action in progress. 正在 indicates the ongoing action."
+  ],
+  [
+    "grammar.completed-le.1",
+    "我没买书",
+    "没买 denies the purchase; 买了 describes the completed purchase."
+  ],
+  [
+    "grammar.experience-guo.1",
+    "我没去过北京",
+    "没去过 denies prior experience; 去过 affirms it."
+  ],
+  [
+    "grammar.superlative.1",
+    "我不忙",
+    "不忙 means not busy. 最忙 indicates the highest degree in the comparison group."
+  ],
+  [
+    "grammar.reason-result.1",
+    "因为我吃饭所以我饿",
+    "This reverses the requested reason and result. 因为 introduces the reason, 所以 the result."
+  ],
+  [
+    "grammar.condition.1",
+    "如果我吃饭我就饿",
+    "This reverses the requested condition and consequence. 如果 introduces the condition."
+  ],
+  [
+    "grammar.frequency.1",
+    "我不常常看电影",
+    "This denies frequent movie-watching. 常常 indicates frequent repetition."
+  ],
+  [
+    "grammar.sequence.1",
+    "我先看书再吃饭",
+    "This reverses the order. 先 marks the first activity, 再 the later activity."
+  ],
+  [
+    "grammar.intention.1",
+    "我不打算去北京",
+    "This denies the intention. 打算 introduces a planned action."
+  ],
+  [
+    "grammar.advice.1",
+    "你必须休息",
+    "必须 expresses a requirement, stronger than the requested advice with 应该."
+  ],
+  [
+    "grammar.necessity.1",
+    "我应该工作",
+    "应该 expresses what one should do, rather than the stronger necessity of 必须."
+  ],
+  [
+    "grammar.opinion.1",
+    "我觉得中文不难",
+    "This expresses the opposite judgment: Chinese is not difficult."
+  ],
+  [
+    "grammar.concession.1",
+    "虽然我工作但是我累",
+    "This reverses the concession and main point. 虽然 introduces the concession."
+  ],
+  [
+    "grammar.alternative.1",
+    "你想喝茶还是水",
+    "This offers different alternatives. 还是 links the two requested choices."
+  ],
+  [
+    "grammar.accompaniment.1",
+    "我不跟朋友一起吃饭",
+    "This denies the shared activity. 跟 introduces the companion, 一起 the shared action."
+  ],
+  [
+    "grammar.distance.1",
+    "学校离家很远",
+    "远 means far, not near. 离 introduces the reference point."
+  ],
+  [
+    "grammar.result-find.1",
+    "我没找到书",
+    "没找到 means the search was unsuccessful. 找到 indicates achieving the result."
+  ],
+  [
+    "grammar.progressive-change.1",
+    "我不忙",
+    "This says you are not busy; 越来越忙 describes an increasing degree of busyness."
+  ]
+]

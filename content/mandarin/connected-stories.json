@@ -1,0 +1,351 @@
+[
+  {
+    "id": "connected-office",
+    "title": "新的工作",
+    "translation": "A new job",
+    "skills": [
+      "not-only",
+      "duration-since"
+    ],
+    "lines": [
+      [
+        "他下周开始新的工作。",
+        "tā xià zhōu kāi shǐ xīn de gōng zuò",
+        "He starts a new job next week."
+      ],
+      [
+        "公司离他家不远。",
+        "gōng sī lí tā jiā bù yuǎn",
+        "The company is not far from his home."
+      ],
+      [
+        "他的经理不仅很聪明，而且很热情。",
+        "tā de jīng lǐ bù jǐn hěn cōng ming ér qiě hěn rè qíng",
+        "His manager is not only smart but also welcoming."
+      ],
+      [
+        "他准备每天坐公交车去公司。",
+        "tā zhǔn bèi měi tiān zuò gōng jiāo chē qù gōng sī",
+        "He plans to take the bus to the company every day."
+      ],
+      [
+        "为了认识同事，他打算提前到公司。",
+        "wèi le rèn shi tóng shì tā dǎ suàn tí qián dào gōng sī",
+        "To meet his colleagues, he plans to arrive at the company early."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "他什么时候开始工作？",
+        "choices": [
+          "下周",
+          "上周",
+          "昨天"
+        ],
+        "answer": "下周",
+        "why": "下周 · next week"
+      },
+      {
+        "prompt": "他准备坐什么车去公司？",
+        "choices": [
+          "地铁",
+          "公交车",
+          "火车"
+        ],
+        "answer": "公交车",
+        "why": "公交车 · public bus"
+      }
+    ]
+  },
+  {
+    "id": "connected-ticket",
+    "title": "买火车票",
+    "translation": "Buying a train ticket",
+    "skills": [
+      "necessary-condition",
+      "minimum"
+    ],
+    "lines": [
+      [
+        "她明天要坐火车去北京。",
+        "tā míng tiān yào zuò huǒ chē qù běi jīng",
+        "She will take the train to Beijing tomorrow."
+      ],
+      [
+        "她在手机上看车票的价格。",
+        "tā zài shǒu jī shàng kàn chē piào de jià gé",
+        "She looks at ticket prices on her phone."
+      ],
+      [
+        "她想和朋友一起去，所以需要两张票。",
+        "tā xiǎng hé péng you yī qǐ qù suǒ yǐ xū yào liǎng zhāng piào",
+        "She wants to go with a friend, so she needs two tickets."
+      ],
+      [
+        "她已经买好了票。",
+        "tā yǐ jīng mǎi hǎo le piào",
+        "She has already bought the tickets."
+      ],
+      [
+        "明天她准备提前到车站。",
+        "míng tiān tā zhǔn bèi tí qián dào chē zhàn",
+        "Tomorrow she plans to arrive at the station early."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "她明天去哪里？",
+        "choices": [
+          "上海",
+          "北京",
+          "学校"
+        ],
+        "answer": "北京",
+        "why": "北京 · Beijing"
+      },
+      {
+        "prompt": "她需要几张票？",
+        "choices": [
+          "一张",
+          "两张",
+          "三张"
+        ],
+        "answer": "两张",
+        "why": "两张 · two tickets"
+      }
+    ]
+  },
+  {
+    "id": "connected-market",
+    "title": "市场买菜",
+    "translation": "At the market",
+    "skills": [
+      "alternative-statement",
+      "already-event"
+    ],
+    "lines": [
+      [
+        "她今天去市场买菜。",
+        "tā jīn tiān qù shì chǎng mǎi cài",
+        "She goes to the market for vegetables today."
+      ],
+      [
+        "她想买土豆和西红柿。",
+        "tā xiǎng mǎi tǔ dòu hé xī hóng shì",
+        "She wants potatoes and tomatoes."
+      ],
+      [
+        "她觉得西红柿很新鲜。",
+        "tā jué de xī hóng shì hěn xīn xiān",
+        "She thinks the tomatoes look fresh."
+      ],
+      [
+        "她还买了豆腐。",
+        "tā hái mǎi le dòu fu",
+        "She also buys tofu."
+      ],
+      [
+        "晚上她打算在家做饭。",
+        "wǎn shang tā dǎ suàn zài jiā zuò fàn",
+        "She plans to cook at home in the evening."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "她在哪里？",
+        "choices": [
+          "市场",
+          "银行",
+          "机场"
+        ],
+        "answer": "市场",
+        "why": "市场 · market"
+      },
+      {
+        "prompt": "她晚上打算做什么？",
+        "choices": [
+          "运动",
+          "做饭",
+          "开会"
+        ],
+        "answer": "做饭",
+        "why": "做饭 · cook"
+      }
+    ]
+  },
+  {
+    "id": "connected-room",
+    "title": "整理房间",
+    "translation": "Tidying a room",
+    "skills": [
+      "disposal-put",
+      "not-yet"
+    ],
+    "lines": [
+      [
+        "他今天要打扫房间。",
+        "tā jīn tiān yào dǎ sǎo fáng jiān",
+        "He needs to clean his room today."
+      ],
+      [
+        "他的房间有点儿乱。",
+        "tā de fáng jiān yǒu diǎn er luàn",
+        "His room is a little messy."
+      ],
+      [
+        "他先把衣服放在床上。",
+        "tā xiān bǎ yī fu fàng zài chuáng shàng",
+        "He first puts the clothes on the bed."
+      ],
+      [
+        "然后他把书放在桌子上。",
+        "rán hòu tā bǎ shū fàng zài zhuō zi shàng",
+        "Then he puts the books on the table."
+      ],
+      [
+        "他还没洗衣服。",
+        "tā hái méi xǐ yī fu",
+        "He has not yet washed the clothes."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "他今天要做什么？",
+        "choices": [
+          "打扫房间",
+          "买车票",
+          "去医院"
+        ],
+        "answer": "打扫房间",
+        "why": "打扫房间 · clean the room"
+      },
+      {
+        "prompt": "他还没做什么？",
+        "choices": [
+          "洗衣服",
+          "打电话",
+          "学习"
+        ],
+        "answer": "洗衣服",
+        "why": "洗衣服 · wash clothes"
+      }
+    ]
+  },
+  {
+    "id": "connected-exam",
+    "title": "准备考试",
+    "translation": "Preparing for an exam",
+    "skills": [
+      "purpose",
+      "even-if",
+      "degree-complement"
+    ],
+    "lines": [
+      [
+        "她下周有中文考试。",
+        "tā xià zhōu yǒu zhōng wén kǎo shì",
+        "She has a Chinese exam next week."
+      ],
+      [
+        "她每天先复习，再做作业。",
+        "tā měi tiān xiān fù xí zài zuò zuò yè",
+        "She reviews first every day and then does her homework."
+      ],
+      [
+        "她觉得听中文很难。",
+        "tā jué de tīng zhōng wén hěn nán",
+        "She thinks listening to Chinese is difficult."
+      ],
+      [
+        "她的朋友说中文说得很清楚。",
+        "tā de péng you shuō zhōng wén shuō de hěn qīng chu",
+        "Her friend speaks Chinese very clearly."
+      ],
+      [
+        "他们准备周末一起练习。",
+        "tā men zhǔn bèi zhōu mò yī qǐ liàn xí",
+        "They plan to practise together at the weekend."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "她下周有什么？",
+        "choices": [
+          "考试",
+          "旅行",
+          "生日"
+        ],
+        "answer": "考试",
+        "why": "考试 · exam"
+      },
+      {
+        "prompt": "他们什么时候一起练习？",
+        "choices": [
+          "周末",
+          "去年",
+          "昨天"
+        ],
+        "answer": "周末",
+        "why": "周末 · weekend"
+      }
+    ]
+  },
+  {
+    "id": "connected-restaurant",
+    "title": "一次晚饭",
+    "translation": "Dinner out",
+    "skills": [
+      "not-only",
+      "instead"
+    ],
+    "lines": [
+      [
+        "他们今天去一家餐厅。",
+        "tā men jīn tiān qù yī jiā cān tīng",
+        "They go to a restaurant today."
+      ],
+      [
+        "餐厅很安静，服务员很热情。",
+        "cān tīng hěn ān jìng fú wù yuán hěn rè qíng",
+        "The restaurant is quiet and the waiter is welcoming."
+      ],
+      [
+        "他想吃牛肉，她想吃豆腐。",
+        "tā xiǎng chī niú ròu tā xiǎng chī dòu fu",
+        "He wants beef; she wants tofu."
+      ],
+      [
+        "他们还点了两杯果汁。",
+        "tā men hái diǎn le liǎng bēi guǒ zhī",
+        "They also order two glasses of fruit juice."
+      ],
+      [
+        "吃饭以后，他们一起付钱。",
+        "chī fàn yǐ hòu tā men yī qǐ fù qián",
+        "After eating they pay together."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "她想吃什么？",
+        "choices": [
+          "牛肉",
+          "豆腐",
+          "面包"
+        ],
+        "answer": "豆腐",
+        "why": "豆腐 · tofu"
+      },
+      {
+        "prompt": "他们喝什么？",
+        "choices": [
+          "咖啡",
+          "茶",
+          "果汁"
+        ],
+        "answer": "果汁",
+        "why": "果汁 · fruit juice"
+      }
+    ]
+  }
+]

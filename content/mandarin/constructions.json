@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "identity",
+    "form": "A 是 B",
+    "gloss": "Identify someone or something",
+    "explanation": "Use 是 before a noun phrase identifying the subject, not before most adjectives.",
+    "deps": [
+      "我",
+      "你",
+      "是",
+      "老师",
+      "学生",
+      "医生"
+    ],
+    "examples": [
+      [
+        "I am a student.",
+        "我是学生"
+      ],
+      [
+        "You are a teacher.",
+        "你是老师"
+      ],
+      [
+        "I am a doctor.",
+        "我是医生"
+      ],
+      [
+        "You are a student.",
+        "你是学生"
+      ]
+    ],
+    "error": [
+      "我学生",
+      "你老师",
+      "我医生",
+      "你学生"
+    ]
+  },
+  {
+    "id": "identity-negative",
+    "form": "A 不是 B",
+    "gloss": "Negate identity",
+    "explanation": "Put 不 before 是 to deny an identity.",
+    "deps": [
+      "我",
+      "你",
+      "不",
+      "是",
+      "老师",
+      "学生",
+      "医生"
+    ],
+    "prior": [
+      "identity"
+    ],
+    "examples": [
+      [
+        "I am not a student.",
+        "我不是学生"
+      ],
+      [
+        "You are not a teacher.",
+        "你不是老师"
+      ],
+      [
+        "I am not a doctor.",
+        "我不是医生"
+      ],
+      [
+        "You are not a student.",
+        "你不是学生"
+      ]
+    ]
+  },
+  {
+    "id": "name",
+    "form": "A 叫 B",
+    "gloss": "Say a name",
+    "explanation": "叫 introduces a name. Use the Chinese name provided in the task.",
+    "deps": [
+      "我",
+      "你",
+      "叫"
+    ],
+    "examples": [
+      [
+        "My name is 小明.",
+        "我叫小明"
+      ],
+      [
+        "Your name is 小红.",
+        "你叫小红"
+      ],
+      [
+        "My name is 小兰.",
+        "我叫小兰"
+      ],
+      [
+        "Your name is 小兰.",
+        "你叫小兰"
+      ]
+    ]
+  },
+  {
+    "id": "possession",
+    "form": "A 有 B",
+    "gloss": "Express possession",
+    "explanation": "有 links a possessor to what they have.",
+    "deps": [
+      "我",
+      "你",
+      "有",
+      "书",
+      "手机",
+      "电脑"
+    ],
+    "examples": [
+      [
+        "I have a book.",
+        "我有书"
+      ],
+      [
+        "You have a phone.",
+        "你有手机"
+      ],
+      [
+        "I have a computer.",
+        "我有电脑"
+      ],
+      [
+        "You have a book.",
+        "你有书"
+      ]
+    ]
+  },
+  {
+    "id": "negative-possession",
+    "form": "A 没有 B",
+    "gloss": "Negate possession",
+    "explanation": "Use 没有, not 不有, to say someone does not have something.",
+    "deps": [
+      "我",
+      "你",
+      "没",
+      "有",
+      "书",
+      "手机",
+      "电脑"
+    ],
+    "prior": [
+      "possession"
+    ],
+    "examples": [
+      [
+        "I don't have a book.",
+        "我没有书"
+      ],
+      [
+        "You don't have a phone.",
+        "你没有手机"
+      ],
+      [
+        "I don't have a computer.",
+        "我没有电脑"
+      ],
+      [
+        "You don't have a book.",
+        "你没有书"
+      ]
+    ],
+    "error": [
+      "我不有书",
+      "你不有手机",
+      "我不有电脑",
+      "你不有书"
+    ]
+  },
+  {
+    "id": "location",
+    "form": "A 在 B",
+    "gloss": "State a location",
+    "explanation": "在 links a person or thing to a location.",
+    "deps": [
+      "我",
+      "你",
+      "在",
+      "家",
+      "学校",
+      "医院"
+    ],
+    "examples": [
+      [
+        "I am at home.",
+        "我在家"
+      ],
+      [
+        "You are at school.",
+        "你在学校"
+      ],
+      [
+        "I am at the hospital.",
+        "我在医院"
+      ],
+      [
+        "You are at home.",
+        "你在家"
+      ]
+    ]
+  },
+  {
+    "id": "location-question",
+    "form": "A 在哪里？",
+    "gloss": "Ask where someone or something is",
+    "explanation": "哪里 stays in the place slot. Do not add 吗 to this question-word pattern.",
+    "deps": [
+      "你",
+      "老师",
+      "书",
+      "手机",
+      "在",
+      "哪里"
+    ],
+    "prior": [
+      "location"
+    ],
+    "examples": [
+      [
+        "Where are you?",
+        "你在哪里"
+      ],
+      [
+        "Where is the teacher?",
+        "老师在哪里"
+      ],
+      [
+        "Where is the book?",
+        "书在哪里"
+      ],
+      [
+        "Where is the phone?",
+        "手机在哪里"
+      ]
+    ],
+    "error": [
+      "你在哪里吗",
+      "老师在哪里吗",
+      "书在哪里吗",
+      "手机在哪里吗"
+    ]
+  },
+  {
+    "id": "motion",
+    "form": "A 去 B",
+    "gloss": "Go to a place",
+    "explanation": "去 takes a destination directly in this pattern.",
+    "deps": [
+      "我",
+      "你",
+      "去",
+      "学校",
+      "医院",
+      "商店"
+    ],
+    "examples": [
+      [
+        "I go to school.",
+        "我去学校"
+      ],
+      [
+        "You go to the hospital.",
+        "你去医院"
+      ],
+      [
+        "I go to the shop.",
+        "我去商店"
+      ],
+      [
+        "You go to school.",
+        "你去学校"
+      ]
+    ]
+  },
+  {
+    "id": "verb-object",
+    "form": "A V B",
+    "gloss": "Form a basic subject–verb–object statement",
+    "explanation": "In these simple clauses, put the subject first, then the verb and its object.",
+    "deps": [
+      "我",
+      "你",
+      "吃",
+      "喝",
+      "看",
+      "米饭",
+      "水",
+      "书",
+      "面条"
+    ],
+    "examples": [
+      [
+        "I eat rice.",
+        "我吃米饭"
+      ],
+      [
+        "You drink water.",
+        "你喝水"
+      ],
+      [
+        "I read a book (use 看).",
+        "我看书"
+      ],
+      [
+        "You eat noodles.",
+        "你吃面条"
+      ]
+    ]
+  },
+  {
+    "id": "like",
+    "form": "A 喜欢 B",
+    "gloss": "Express likes",
+    "explanation": "喜欢 can take a noun or an activity as its object.",
+    "deps": [
+      "我",
+      "你",
+      "喜欢",
+      "茶",
+      "咖啡",
+      "音乐",
+      "电影"
+    ],
+    "examples": [
+      [
+        "I like tea.",
+        "我喜欢茶"
+      ],
+      [
+        "You like coffee.",
+        "你喜欢咖啡"
+      ],
+      [
+        "I like music.",
+        "我喜欢音乐"
+      ],
+      [
+        "You like movies.",
+        "你喜欢电影"
+      ]
+    ]
+  },
+  {
+    "id": "adjective",
+    "form": "A 很 Adj",
+    "gloss": "Describe a state or quality",
+    "explanation": "For a neutral affirmative description, 很 often links the subject and adjective without a strong 'very' meaning. Do not insert 是.",
+    "deps": [
+      "我",
+      "你",
+      "很",
+      "忙",
+      "累",
+      "高兴",
+      "饿"
+    ],
+    "examples": [
+      [
+        "I am busy (use 很).",
+        "我很忙"
+      ],
+      [
+        "You are tired (use 很).",
+        "你很累"
+      ],
+      [
+        "I am happy (use 很).",
+        "我很高兴"
+      ],
+      [
+        "You are hungry (use 很).",
+        "你很饿"
+      ]
+    ],
+    "error": [
+      "我是忙",
+      "你是累",
+      "我是高兴",
+      "你是饿"
+    ]
+  },
+  {
+    "id": "what-object",
+    "form": "A V 什么？",
+    "gloss": "Ask what someone does or wants",
+    "explanation": "Place 什么 in the object position rather than moving it to the front.",
+    "deps": [
+      "你",
+      "吃",
+      "喝",
+      "看",
+      "买",
+      "什么"
+    ],
+    "examples": [
+      [
+        "What do you eat?",
+        "你吃什么"
+      ],
+      [
+        "What do you drink?",
+        "你喝什么"
+      ],
+      [
+        "What do you watch?",
+        "你看什么"
+      ],
+      [
+        "What do you buy?",
+        "你买什么"
+      ]
+    ],
+    "error": [
+      "什么你吃",
+      "什么你喝",
+      "什么你看",
+      "什么你买"
+    ]
+  },
+  {
+    "id": "time-before-verb",
+    "form": "A Time V B",
+    "gloss": "Place time before an action",
+    "explanation": "Time expressions commonly appear before the verb, often after the subject. Sentence-initial time is also accepted.",
+    "deps": [
+      "我",
+      "你",
+      "今天",
+      "明天",
+      "去",
+      "学校",
+      "医院",
+      "商店"
+    ],
+    "prior": [
+      "motion"
+    ],
+    "examples": [
+      [
+        "I go to school today.",
+        "我今天去学校",
+        "今天我去学校"
+      ],
+      [
+        "You go to the hospital tomorrow.",
+        "你明天去医院",
+        "明天你去医院"
+      ],
+      [
+        "I go to the shop tomorrow.",
+        "我明天去商店",
+        "明天我去商店"
+      ],
+      [
+        "You go to school today.",
+        "你今天去学校",
+        "今天你去学校"
+      ]
+    ]
+  },
+  {
+    "id": "classifier-general",
+    "form": "Number 个 N",
+    "gloss": "Count people with 个",
+    "explanation": "A numeral generally needs a classifier before a countable noun. 个 is common for people. Use 两, rather than 二, for two before a classifier in these examples.",
+    "deps": [
+      "一",
+      "两",
+      "三",
+      "四",
+      "个",
+      "人",
+      "学生",
+      "老师",
+      "朋友"
+    ],
+    "examples": [
+      [
+        "One person.",
+        "一个人"
+      ],
+      [
+        "Two students.",
+        "两个学生"
+      ],
+      [
+        "Three teachers.",
+        "三个老师"
+      ],
+      [
+        "Four friends.",
+        "四个朋友"
+      ]
+    ]
+  },
+  {
+    "id": "classifier-specific",
+    "form": "Number Classifier N",
+    "gloss": "Choose a specific classifier",
+    "explanation": "本 counts bound books, 杯 counts cups of liquid, and 张 counts flat things such as tickets.",
+    "deps": [
+      "一",
+      "两",
+      "三",
+      "四",
+      "本",
+      "杯",
+      "张",
+      "书",
+      "茶",
+      "水",
+      "票"
+    ],
+    "examples": [
+      [
+        "Two books.",
+        "两本书"
+      ],
+      [
+        "One cup of tea.",
+        "一杯茶"
+      ],
+      [
+        "Three tickets.",
+        "三张票"
+      ],
+      [
+        "Four cups of water.",
+        "四杯水"
+      ]
+    ]
+  },
+  {
+    "id": "possessive-de",
+    "form": "A 的 B",
+    "gloss": "Express a possessive relationship",
+    "explanation": "Put 的 between a possessor and the thing possessed. Use it explicitly in these examples.",
+    "deps": [
+      "我",
+      "你",
+      "的",
+      "书",
+      "手机",
+      "电脑",
+      "票"
+    ],
+    "examples": [
+      [
+        "My book.",
+        "我的书"
+      ],
+      [
+        "Your phone.",
+        "你的手机"
+      ],
+      [
+        "My computer.",
+        "我的电脑"
+      ],
+      [
+        "Your ticket.",
+        "你的票"
+      ]
+    ]
+  },
+  {
+    "id": "demonstrative",
+    "form": "这/那 Classifier N",
+    "gloss": "Point to a particular thing",
+    "explanation": "Use 这 or 那 followed by an appropriate classifier and a noun.",
+    "deps": [
+      "这",
+      "那",
+      "本",
+      "杯",
+      "张",
+      "书",
+      "茶",
+      "水",
+      "票"
+    ],
+    "prior": [
+      "classifier-specific"
+    ],
+    "examples": [
+      [
+        "This book.",
+        "这本书"
+      ],
+      [
+        "That cup of tea.",
+        "那杯茶"
+      ],
+      [
+        "This ticket.",
+        "这张票"
+      ],
+      [
+        "That cup of water.",
+        "那杯水"
+      ]
+    ]
+  },
+  {
+    "id": "price",
+    "form": "N 多少钱？",
+    "gloss": "Ask a price",
+    "explanation": "多少钱 asks how much money something costs.",
+    "deps": [
+      "多少",
+      "钱",
+      "书",
+      "茶",
+      "票",
+      "咖啡"
+    ],
+    "examples": [
+      [
+        "How much is the book?",
+        "书多少钱"
+      ],
+      [
+        "How much is the tea?",
+        "茶多少钱"
+      ],
+      [
+        "How much is the ticket?",
+        "票多少钱"
+      ],
+      [
+        "How much is the coffee?",
+        "咖啡多少钱"
+      ]
+    ]
+  },
+  {
+    "id": "skill-hui",
+    "form": "A 会 V",
+    "gloss": "Express a learned skill",
+    "explanation": "会 before a verb commonly means knowing how to do it.",
+    "deps": [
+      "我",
+      "你",
+      "会",
+      "说",
+      "中文",
+      "英语",
+      "写",
+      "汉字",
+      "做",
+      "菜"
+    ],
+    "examples": [
+      [
+        "I can speak Chinese.",
+        "我会说中文"
+      ],
+      [
+        "You can write Chinese characters.",
+        "你会写汉字"
+      ],
+      [
+        "I can cook (use 做菜).",
+        "我会做菜"
+      ],
+      [
+        "You can speak English.",
+        "你会说英语"
+      ]
+    ]
+  },
+  {
+    "id": "permission",
+    "form": "可以 V 吗？",
+    "gloss": "Ask permission",
+    "explanation": "可以 before a verb expresses permission or possibility. 吗 turns the clause into a yes/no question.",
+    "deps": [
+      "我",
+      "可以",
+      "吗",
+      "坐",
+      "进",
+      "看",
+      "书",
+      "用",
+      "手机"
+    ],
+    "examples": [
+      [
+        "May I sit?",
+        "我可以坐吗",
+        "可以坐吗"
+      ],
+      [
+        "May I come in (use 进)?",
+        "我可以进吗",
+        "可以进吗"
+      ],
+      [
+        "May I read the book?",
+        "我可以看书吗",
+        "可以看书吗"
+      ],
+      [
+        "May I use the phone?",
+        "我可以用手机吗",
+        "可以用手机吗"
+      ]
+    ]
+  },
+  {
+    "id": "also",
+    "form": "A 也 V B",
+    "gloss": "Add a parallel statement",
+    "explanation": "也 appears before the verb or adjectival predicate, not at the end of these clauses.",
+    "deps": [
+      "我",
+      "你",
+      "也",
+      "喜欢",
+      "茶",
+      "咖啡",
+      "喝",
+      "水",
+      "吃",
+      "米饭"
+    ],
+    "examples": [
+      [
+        "I also like tea.",
+        "我也喜欢茶"
+      ],
+      [
+        "You also like coffee.",
+        "你也喜欢咖啡"
+      ],
+      [
+        "I also drink water.",
+        "我也喝水"
+      ],
+      [
+        "You also eat rice.",
+        "你也吃米饭"
+      ]
+    ]
+  },
+  {
+    "id": "all",
+    "form": "A 都 V B",
+    "gloss": "Apply an action to all members",
+    "explanation": "都 follows a plural subject and precedes its predicate.",
+    "deps": [
+      "我们",
+      "你们",
+      "他们",
+      "都",
+      "喜欢",
+      "茶",
+      "喝",
+      "水",
+      "吃",
+      "米饭",
+      "学习"
+    ],
+    "examples": [
+      [
+        "We all like tea.",
+        "我们都喜欢茶"
+      ],
+      [
+        "You all drink water.",
+        "你们都喝水"
+      ],
+      [
+        "They all eat rice.",
+        "他们都吃米饭"
+      ],
+      [
+        "We all study.",
+        "我们都学习"
+      ]
+    ]
+  },
+  {
+    "id": "progressive",
+    "form": "A 正在 V B",
+    "gloss": "Describe an ongoing action",
+    "explanation": "正在 before a verb marks an action in progress.",
+    "deps": [
+      "我",
+      "你",
+      "正在",
+      "吃",
+      "米饭",
+      "喝",
+      "水",
+      "看",
+      "书",
+      "写",
+      "汉字"
+    ],
+    "examples": [
+      [
+        "I am eating rice right now.",
+        "我正在吃米饭"
+      ],
+      [
+        "You are drinking water right now.",
+        "你正在喝水"
+      ],
+      [
+        "I am reading a book right now.",
+        "我正在看书"
+      ],
+      [
+        "You are writing Chinese characters right now.",
+        "你正在写汉字"
+      ]
+    ]
+  },
+  {
+    "id": "completed-le",
+    "form": "A V 了 B",
+    "gloss": "Mark a completed event",
+    "explanation": "Post-verbal 了 marks perfective aspect in suitable contexts, not past tense itself. Use the stated quantity where supplied.",
+    "deps": [
+      "我",
+      "你",
+      "买",
+      "了",
+      "一",
+      "本",
+      "书",
+      "喝",
+      "杯",
+      "茶",
+      "吃",
+      "个",
+      "苹果",
+      "张",
+      "票"
+    ],
+    "examples": [
+      [
+        "I bought one book.",
+        "我买了一本书"
+      ],
+      [
+        "You drank one cup of tea.",
+        "你喝了一杯茶"
+      ],
+      [
+        "I ate one apple.",
+        "我吃了一个苹果"
+      ],
+      [
+        "You bought one ticket.",
+        "你买了一张票"
+      ]
+    ]
+  },
+  {
+    "id": "negative-past",
+    "form": "A 没 V B",
+    "gloss": "Negate an event that did not occur",
+    "explanation": "没 or 没有 negates a completed event; in this pattern omit perfective 了.",
+    "deps": [
+      "我",
+      "你",
+      "没",
+      "有",
+      "买",
+      "书",
+      "喝",
+      "茶",
+      "吃",
+      "米饭",
+      "看",
+      "电影"
+    ],
+    "examples": [
+      [
+        "I didn't buy a book.",
+        "我没买书",
+        "我没有买书"
+      ],
+      [
+        "You didn't drink tea.",
+        "你没喝茶",
+        "你没有喝茶"
+      ],
+      [
+        "I didn't eat rice.",
+        "我没吃米饭",
+        "我没有吃米饭"
+      ],
+      [
+        "You didn't watch a movie.",
+        "你没看电影",
+        "你没有看电影"
+      ]
+    ]
+  },
+  {
+    "id": "experience-guo",
+    "form": "A V 过 B",
+    "gloss": "Express past experience",
+    "explanation": "过 after a verb indicates prior experience, without specifying a particular event time.",
+    "deps": [
+      "我",
+      "你",
+      "去",
+      "过",
+      "北京",
+      "上海",
+      "吃",
+      "饺子",
+      "喝",
+      "咖啡"
+    ],
+    "examples": [
+      [
+        "I have been to Beijing.",
+        "我去过北京"
+      ],
+      [
+        "You have eaten dumplings before.",
+        "你吃过饺子"
+      ],
+      [
+        "I have drunk coffee before.",
+        "我喝过咖啡"
+      ],
+      [
+        "You have been to Shanghai.",
+        "你去过上海"
+      ]
+    ]
+  },
+  {
+    "id": "comparison",
+    "form": "A 比 B Adj",
+    "gloss": "Compare two things",
+    "explanation": "比 introduces the standard of comparison; place the adjective after it. Avoid inserting 很 in this simple comparative pattern.",
+    "deps": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "比",
+      "高",
+      "忙",
+      "大",
+      "小"
+    ],
+    "examples": [
+      [
+        "I am taller than you.",
+        "我比你高"
+      ],
+      [
+        "You are busier than me.",
+        "你比我忙"
+      ],
+      [
+        "He is older than her (use 大).",
+        "他比她大"
+      ],
+      [
+        "She is younger than him (use 小).",
+        "她比他小"
+      ]
+    ]
+  },
+  {
+    "id": "superlative",
+    "form": "A 最 Adj",
+    "gloss": "Express a superlative",
+    "explanation": "最 comes before an adjective to mean the most within a relevant comparison group.",
+    "deps": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "最",
+      "忙",
+      "高",
+      "累",
+      "大"
+    ],
+    "examples": [
+      [
+        "I am the busiest.",
+        "我最忙"
+      ],
+      [
+        "You are the tallest.",
+        "你最高"
+      ],
+      [
+        "He is the oldest (use 大).",
+        "他最大"
+      ],
+      [
+        "She is the most tired.",
+        "她最累"
+      ]
+    ]
+  },
+  {
+    "id": "negative-command",
+    "form": "别 V B",
+    "gloss": "Give a negative instruction",
+    "explanation": "别 precedes the verb in a negative command.",
+    "deps": [
+      "别",
+      "喝",
+      "咖啡",
+      "吃",
+      "糖",
+      "看",
+      "手机",
+      "走"
+    ],
+    "examples": [
+      [
+        "Don't drink coffee.",
+        "别喝咖啡"
+      ],
+      [
+        "Don't eat sugar.",
+        "别吃糖"
+      ],
+      [
+        "Don't look at your phone.",
+        "别看手机"
+      ],
+      [
+        "Don't leave.",
+        "别走"
+      ]
+    ]
+  },
+  {
+    "id": "together",
+    "form": "A 一起 V B",
+    "gloss": "Do something together",
+    "explanation": "一起 occurs before the shared activity.",
+    "deps": [
+      "我们",
+      "一起",
+      "吃",
+      "饭",
+      "去",
+      "学校",
+      "看",
+      "电影",
+      "喝",
+      "茶"
+    ],
+    "examples": [
+      [
+        "We eat together.",
+        "我们一起吃饭"
+      ],
+      [
+        "We go to school together.",
+        "我们一起去学校"
+      ],
+      [
+        "We watch a movie together.",
+        "我们一起看电影"
+      ],
+      [
+        "We drink tea together.",
+        "我们一起喝茶"
+      ]
+    ]
+  },
+  {
+    "id": "reason-result",
+    "form": "因为 A，所以 B",
+    "gloss": "Connect a reason to a result",
+    "explanation": "因为 introduces the reason, 所以 the result. Both are used explicitly here.",
+    "deps": [
+      "因为",
+      "所以",
+      "我",
+      "你",
+      "饿",
+      "渴",
+      "累",
+      "忙",
+      "吃",
+      "饭",
+      "喝",
+      "水",
+      "休息",
+      "不",
+      "去",
+      "学校"
+    ],
+    "examples": [
+      [
+        "Because I'm hungry, I eat.",
+        "因为我饿所以我吃饭"
+      ],
+      [
+        "Because you're thirsty, you drink water.",
+        "因为你渴所以你喝水"
+      ],
+      [
+        "Because I'm tired, I rest.",
+        "因为我累所以我休息"
+      ],
+      [
+        "Because you're busy, you don't go to school.",
+        "因为你忙所以你不去学校"
+      ]
+    ]
+  },
+  {
+    "id": "condition",
+    "form": "如果 A，就 B",
+    "gloss": "Express a condition and consequence",
+    "explanation": "如果 introduces the condition, 就 introduces the result in this pattern.",
+    "deps": [
+      "如果",
+      "就",
+      "我",
+      "你",
+      "饿",
+      "渴",
+      "累",
+      "忙",
+      "吃",
+      "饭",
+      "喝",
+      "水",
+      "休息",
+      "不",
+      "去",
+      "学校"
+    ],
+    "examples": [
+      [
+        "If I'm hungry, I'll eat.",
+        "如果我饿我就吃饭",
+        "如果我饿就吃饭"
+      ],
+      [
+        "If you're thirsty, drink water.",
+        "如果你渴你就喝水",
+        "如果你渴就喝水"
+      ],
+      [
+        "If I'm tired, I'll rest.",
+        "如果我累我就休息",
+        "如果我累就休息"
+      ],
+      [
+        "If you're busy, don't go to school (use 不).",
+        "如果你忙你就不去学校",
+        "如果你忙就不去学校"
+      ]
+    ]
+  }
+]

@@ -74,7 +74,7 @@ function walk(dir) {
   for (const e of readdirSync(dir, {withFileTypes: true})) {
     // Quarantine, local acceptance output and the read-only Core comparison are
     // not part of the public release artifact. Never inventory or count them.
-    if (['node_modules', 'dist', '.git', 'work', '.core-sibling'].includes(e.name)) continue;
+    if (['node_modules', 'dist', 'public-beta', 'language-packs', '.git', 'work', '.core-sibling'].includes(e.name)) continue;
     const full = join(dir, e.name);
     if (e.isDirectory()) out.push(...walk(full)); else if (e.isFile()) out.push(full);
   }

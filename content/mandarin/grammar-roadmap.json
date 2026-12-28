@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-not-course",
+  "baseline": 64,
+  "target": 150,
+  "entries": [
+    {
+      "id": "a-not-a",
+      "form": "V 不 V",
+      "gloss": "Polar A-not-A question",
+      "example": "你去不去？",
+      "status": "candidate"
+    },
+    {
+      "id": "have-not-have",
+      "form": "有没有 N",
+      "gloss": "Possession question",
+      "example": "你有没有时间？",
+      "status": "candidate"
+    },
+    {
+      "id": "who",
+      "form": "谁 + predicate",
+      "gloss": "Ask about a person",
+      "example": "谁想喝茶？",
+      "status": "candidate"
+    },
+    {
+      "id": "which",
+      "form": "哪 + classifier + N",
+      "gloss": "Select an item",
+      "example": "你要哪本书？",
+      "status": "candidate"
+    },
+    {
+      "id": "why",
+      "form": "为什么 + clause",
+      "gloss": "Ask for a reason",
+      "example": "你为什么学习汉语？",
+      "status": "candidate"
+    },
+    {
+      "id": "how",
+      "form": "怎么 + V",
+      "gloss": "Ask about method",
+      "example": "你怎么去学校？",
+      "status": "candidate"
+    },
+    {
+      "id": "how-state",
+      "form": "怎么样",
+      "gloss": "Ask about quality or state",
+      "example": "你觉得这部电影怎么样？",
+      "status": "candidate"
+    },
+    {
+      "id": "echo-ne",
+      "form": "Topic 呢",
+      "gloss": "Return a question",
+      "example": "我很好，你呢？",
+      "status": "candidate"
+    },
+    {
+      "id": "indefinite-some",
+      "form": "有的 N",
+      "gloss": "Refer to part of a group",
+      "example": "有的学生喜欢运动。",
+      "status": "candidate"
+    },
+    {
+      "id": "change-le",
+      "form": "Clause 了",
+      "gloss": "New state of affairs",
+      "example": "天气冷了。",
+      "status": "candidate"
+    },
+    {
+      "id": "durative-zhe",
+      "form": "V 着",
+      "gloss": "Continuing state",
+      "example": "门开着。",
+      "status": "candidate"
+    },
+    {
+      "id": "imminent-kuai",
+      "form": "快要 V 了",
+      "gloss": "Imminent event",
+      "example": "火车快要开了。",
+      "status": "candidate"
+    },
+    {
+      "id": "imminent-jiu",
+      "form": "Time 就要 V 了",
+      "gloss": "Scheduled imminent event",
+      "example": "我们明天就要出发了。",
+      "status": "candidate"
+    },
+    {
+      "id": "repeated-you",
+      "form": "又 V 了",
+      "gloss": "Repeated completed event",
+      "example": "他又迟到了。",
+      "status": "candidate"
+    },
+    {
+      "id": "ongoing-since",
+      "form": "V 了 duration 了",
+      "gloss": "Duration continuing until now",
+      "example": "我在这里住了三年了。",
+      "status": "candidate"
+    },
+    {
+      "id": "completed-duration",
+      "form": "V 了 duration",
+      "gloss": "Completed duration",
+      "example": "我昨天睡了八个小时。",
+      "status": "candidate"
+    },
+    {
+      "id": "time-before",
+      "form": "V 以前",
+      "gloss": "Before an event",
+      "example": "吃饭以前要洗手。",
+      "status": "candidate"
+    },
+    {
+      "id": "time-after",
+      "form": "V 以后",
+      "gloss": "After an event",
+      "example": "下课以后我们去吃饭。",
+      "status": "candidate"
+    },
+    {
+      "id": "time-when",
+      "form": "Clause 的时候",
+      "gloss": "When a situation holds",
+      "example": "下雨的时候我在家看书。",
+      "status": "candidate"
+    },
+    {
+      "id": "ability-neng",
+      "form": "能 V",
+      "gloss": "Circumstantial ability",
+      "example": "我今天能来。",
+      "status": "candidate"
+    },
+    {
+      "id": "willingness-yuan",
+      "form": "愿意 V",
+      "gloss": "Willingness",
+      "example": "你愿意帮我吗？",
+      "status": "candidate"
+    },
+    {
+      "id": "dare",
+      "form": "敢 V",
+      "gloss": "Dare to act",
+      "example": "我不敢一个人去。",
+      "status": "candidate"
+    },
+    {
+      "id": "need-not",
+      "form": "不用 V",
+      "gloss": "No necessity",
+      "example": "你不用等我。",
+      "status": "candidate"
+    },
+    {
+      "id": "had-better",
+      "form": "最好 V",
+      "gloss": "Preferred course of action",
+      "example": "你最好早点出门。",
+      "status": "candidate"
+    },
+    {
+      "id": "might",
+      "form": "可能 V",
+      "gloss": "Possibility",
+      "example": "明天可能下雨。",
+      "status": "candidate"
+    },
+    {
+      "id": "should-have",
+      "form": "本来应该 V",
+      "gloss": "Unfulfilled expectation in context",
+      "example": "我本来应该早点告诉你。",
+      "status": "candidate"
+    },
+    {
+      "id": "request-qing",
+      "form": "请 + VP",
+      "gloss": "Polite request",
+      "example": "请把窗户打开。",
+      "status": "candidate"
+    },
+    {
+      "id": "suggestion-ba",
+      "form": "VP 吧",
+      "gloss": "Proposal",
+      "example": "我们休息一下吧。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-finish",
+      "form": "V 完",
+      "gloss": "Completion",
+      "example": "我写完作业了。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-understand",
+      "form": "V 懂",
+      "gloss": "Successful understanding",
+      "example": "我听懂了。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-see",
+      "form": "V 见",
+      "gloss": "Successful perception",
+      "example": "我看见他了。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-correct",
+      "form": "V 对",
+      "gloss": "Correct result",
+      "example": "你写对了。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-wrong",
+      "form": "V 错",
+      "gloss": "Incorrect result",
+      "example": "我说错了。",
+      "status": "candidate"
+    },
+    {
+      "id": "result-good",
+      "form": "V 好",
+      "gloss": "Ready or satisfactory result",
+      "example": "饭做好了。",
+      "status": "candidate"
+    },
+    {
+      "id": "potential-positive",
+      "form": "V 得 result",
+      "gloss": "Potential to achieve result",
+      "example": "这本书我看得懂。",
+      "status": "candidate"
+    },
+    {
+      "id": "potential-negative",
+      "form": "V 不 result",
+      "gloss": "Inability to achieve result",
+      "example": "我听不懂这句话。",
+      "status": "candidate"
+    },
+    {
+      "id": "direction-basic",
+      "form": "V 来／去",
+      "gloss": "Motion relative to reference point",
+      "example": "他拿来了一本书。",
+      "status": "candidate"
+    },
+    {
+      "id": "direction-up-down",
+      "form": "V 上／下",
+      "gloss": "Upward or downward direction",
+      "example": "她跑下楼了。",
+      "status": "candidate"
+    },
+    {
+      "id": "direction-compound",
+      "form": "V 进／出 + 来／去",
+      "gloss": "Compound directional complement",
+      "example": "请把椅子搬出去。",
+      "status": "candidate"
+    },
+    {
+      "id": "direction-inceptive",
+      "form": "V 起来",
+      "gloss": "Beginning of action",
+      "example": "孩子哭起来了。",
+      "status": "candidate"
+    },
+    {
+      "id": "approx-adj",
+      "form": "Adj 一点儿",
+      "gloss": "Small degree difference",
+      "example": "请说慢一点儿。",
+      "status": "candidate"
+    },
+    {
+      "id": "slight-state",
+      "form": "有点儿 Adj",
+      "gloss": "Slight often unwanted state",
+      "example": "今天有点儿冷。",
+      "status": "candidate"
+    },
+    {
+      "id": "too-degree",
+      "form": "太 Adj 了",
+      "gloss": "Excessive or emphatic degree",
+      "example": "这件衣服太贵了。",
+      "status": "candidate"
+    },
+    {
+      "id": "equal-degree",
+      "form": "A 跟 B 一样 Adj",
+      "gloss": "Equality of degree",
+      "example": "这两本书一样厚。",
+      "status": "candidate"
+    },
+    {
+      "id": "less-degree",
+      "form": "A 没有 B 那么 Adj",
+      "gloss": "Unequal degree",
+      "example": "今天没有昨天那么冷。",
+      "status": "candidate"
+    },
+    {
+      "id": "difference-measure",
+      "form": "A 比 B Adj + quantity",
+      "gloss": "Quantified difference",
+      "example": "他比我大三岁。",
+      "status": "candidate"
+    },
+    {
+      "id": "approx-number",
+      "form": "Number 左右",
+      "gloss": "Approximate amount",
+      "example": "十分钟左右就到了。",
+      "status": "candidate"
+    },
+    {
+      "id": "adjacent-numbers",
+      "form": "Adjacent numbers + measure",
+      "gloss": "Approximation with consecutive numbers",
+      "example": "我买了两三本书。",
+      "status": "candidate"
+    },
+    {
+      "id": "multiple-each",
+      "form": "每 + classifier + 都",
+      "gloss": "Universal quantification",
+      "example": "每个学生都要参加。",
+      "status": "candidate"
+    },
+    {
+      "id": "each-separate",
+      "form": "各 + quantity",
+      "gloss": "Distributive quantity",
+      "example": "两个人各买了一张票。",
+      "status": "candidate"
+    },
+    {
+      "id": "topic-comment",
+      "form": "Topic, comment",
+      "gloss": "Topic-comment organization",
+      "example": "这本书，我已经看过了。",
+      "status": "candidate"
+    },
+    {
+      "id": "existential-location",
+      "form": "Place + 有 + N",
+      "gloss": "Introduce an entity at a place",
+      "example": "桌子上有一本书。",
+      "status": "candidate"
+    },
+    {
+      "id": "existential-zhe",
+      "form": "Place + V 着 + N",
+      "gloss": "Entity in a continuing state",
+      "example": "墙上挂着一张照片。",
+      "status": "candidate"
+    },
+    {
+      "id": "arrival-existential",
+      "form": "Place + 来了 + N",
+      "gloss": "Introduce newly arrived entity",
+      "example": "门口来了一个人。",
+      "status": "candidate"
+    },
+    {
+      "id": "shi-de-time",
+      "form": "是 Time V 的",
+      "gloss": "Focus on time of known event",
+      "example": "我是昨天来的。",
+      "status": "candidate"
+    },
+    {
+      "id": "shi-de-means",
+      "form": "是 Means V 的",
+      "gloss": "Focus on means of known event",
+      "example": "我是坐火车来的。",
+      "status": "candidate"
+    },
+    {
+      "id": "relative-de",
+      "form": "Clause 的 N",
+      "gloss": "Relative-clause modifier",
+      "example": "昨天买的书很有意思。",
+      "status": "candidate"
+    },
+    {
+      "id": "nominal-de",
+      "form": "Modifier 的",
+      "gloss": "Nominalized modifier",
+      "example": "我要红色的。",
+      "status": "candidate"
+    },
+    {
+      "id": "adverbial-di",
+      "form": "Adj 地 V",
+      "gloss": "Manner adverbial",
+      "example": "她认真地听。",
+      "status": "candidate"
+    },
+    {
+      "id": "serial-purpose",
+      "form": "去 Place V",
+      "gloss": "Motion followed by purpose",
+      "example": "我去超市买水果。",
+      "status": "candidate"
+    },
+    {
+      "id": "double-object",
+      "form": "给 Person N",
+      "gloss": "Transfer to recipient",
+      "example": "他给我一本书。",
+      "status": "candidate"
+    },
+    {
+      "id": "recipient-before",
+      "form": "给 Person V",
+      "gloss": "Action directed to recipient",
+      "example": "我给妈妈打电话。",
+      "status": "candidate"
+    },
+    {
+      "id": "benefactive-ti",
+      "form": "替 Person V",
+      "gloss": "Act on someone's behalf",
+      "example": "我替你买票。",
+      "status": "candidate"
+    },
+    {
+      "id": "target-dui",
+      "form": "对 N + predicate",
+      "gloss": "Directed attitude or effect",
+      "example": "他对音乐很感兴趣。",
+      "status": "candidate"
+    },
+    {
+      "id": "regarding-guanyu",
+      "form": "关于 N",
+      "gloss": "Introduce a subject",
+      "example": "关于这个问题，我有一个建议。",
+      "status": "candidate"
+    },
+    {
+      "id": "disposal-result",
+      "form": "把 N V result",
+      "gloss": "Disposal with result complement",
+      "example": "请把作业写完。",
+      "status": "candidate"
+    },
+    {
+      "id": "disposal-transfer",
+      "form": "把 N V 给 Person",
+      "gloss": "Disposal with recipient",
+      "example": "她把钥匙交给我了。",
+      "status": "candidate"
+    },
+    {
+      "id": "passive-no-agent",
+      "form": "N 被 V result",
+      "gloss": "Passive without expressed agent",
+      "example": "我的手机被偷了。",
+      "status": "candidate"
+    },
+    {
+      "id": "causative-rang",
+      "form": "让 Person VP",
+      "gloss": "Cause or permit another action",
+      "example": "老师让我们做练习。",
+      "status": "candidate"
+    },
+    {
+      "id": "causative-shi",
+      "form": "使 N predicate",
+      "gloss": "Formal causation",
+      "example": "这个消息使大家很高兴。",
+      "status": "candidate"
+    },
+    {
+      "id": "simultaneous",
+      "form": "一边 A，一边 B",
+      "gloss": "Simultaneous activities",
+      "example": "她一边走路，一边听音乐。",
+      "status": "candidate"
+    },
+    {
+      "id": "sequence-after",
+      "form": "一 A，就 B",
+      "gloss": "Immediate sequence or trigger",
+      "example": "我一到家就给你打电话。",
+      "status": "candidate"
+    },
+    {
+      "id": "late-cai",
+      "form": "Time 才 V",
+      "gloss": "Later than expected",
+      "example": "他晚上十点才回来。",
+      "status": "candidate"
+    },
+    {
+      "id": "early-jiu",
+      "form": "Time 就 V",
+      "gloss": "Earlier than expected",
+      "example": "他早上六点就起床了。",
+      "status": "candidate"
+    },
+    {
+      "id": "progressive-correlation",
+      "form": "越 A 越 B",
+      "gloss": "Correlated changes",
+      "example": "雨越下越大。",
+      "status": "candidate"
+    },
+    {
+      "id": "either-or",
+      "form": "要么 A，要么 B",
+      "gloss": "Exclusive alternatives",
+      "example": "要么现在走，要么明天走。",
+      "status": "candidate"
+    },
+    {
+      "id": "otherwise",
+      "form": "A，否则 B",
+      "gloss": "Consequence of not doing A",
+      "example": "快一点儿，否则会迟到。",
+      "status": "candidate"
+    },
+    {
+      "id": "regardless",
+      "form": "不管 A，都 B",
+      "gloss": "Unconditional outcome",
+      "example": "不管天气怎么样，我都去。",
+      "status": "candidate"
+    },
+    {
+      "id": "unless",
+      "form": "除非 A，否则 B",
+      "gloss": "Exception condition",
+      "example": "除非下雨，否则我们去公园。",
+      "status": "candidate"
+    },
+    {
+      "id": "even",
+      "form": "连 N 都 VP",
+      "gloss": "Scalar emphasis",
+      "example": "连小孩子都知道。",
+      "status": "candidate"
+    },
+    {
+      "id": "not-until",
+      "form": "直到 A 才 B",
+      "gloss": "Delayed event endpoint",
+      "example": "直到晚上我才知道。",
+      "status": "candidate"
+    },
+    {
+      "id": "rather-than",
+      "form": "与其 A，不如 B",
+      "gloss": "Prefer alternative B",
+      "example": "与其等车，不如走路。",
+      "status": "candidate"
+    },
+    {
+      "id": "not-as-much-as",
+      "form": "A 不如 B",
+      "gloss": "Inferior comparison",
+      "example": "坐车不如走路方便。",
+      "status": "candidate"
+    },
+    {
+      "id": "contrary-expectation",
+      "form": "反而 VP",
+      "gloss": "Unexpected opposite outcome",
+      "example": "他休息以后反而更累了。",
+      "status": "candidate"
+    },
+    {
+      "id": "in-addition",
+      "form": "此外，Clause",
+      "gloss": "Add a related point",
+      "example": "此外，我们还需要准备材料。",
+      "status": "candidate"
+    },
+    {
+      "id": "summary",
+      "form": "总之，Clause",
+      "gloss": "Summarize preceding points",
+      "example": "总之，我们需要更多时间。",
+      "status": "candidate"
+    }
+  ]
+}

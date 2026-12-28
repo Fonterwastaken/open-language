@@ -1,0 +1,401 @@
+# Target | two original English situations. Draft, independent linguistic review pending.
+我|You refer to yourself in a statement.|You answer a question about who will do the task: yourself.
+你|You address one friend directly.|You ask a single person about their own plans.
+你好|You greet a friend you just met.|You start an ordinary conversation with a greeting.
+水|You ask for a glass of plain water.|You need water to drink after a walk.
+茶|You order a drink made by steeping tea leaves.|You offer a guest tea instead of coffee.
+喝|You describe the action of consuming a drink.|You ask someone to drink some water.
+想|You express a wish to go somewhere.|You say you would like to eat something.
+不|You deny liking a particular food.|You negate an ordinary present-tense action.
+吗|You turn a statement into a yes-or-no question using a final particle.|You ask whether someone likes tea by adding the question particle.
+叫|You introduce yourself using the verb for being called.|You ask what someone is called rather than their surname.
+零|A counter has no objects on it.|You read the first digit in the number 07.
+一|You count a single apple.|You ask for one ticket, not two.
+二|You read the second digit in a telephone number.|You count from one to three and name the middle number.
+三|You have two books and receive one more.|You count the third number in a sequence beginning at one.
+四|You count the corners of a square.|You count the legs of an ordinary chair.
+五|You count the fingers on one hand.|You name the number between four and six.
+六|You count the faces of a cube.|You name the number after five.
+七|You count the days in a week.|You name the number before eight.
+八|You count four pairs of socks.|You name the number after seven.
+九|You count three groups of three.|You name the number before ten.
+十|You count the fingers on both hands.|You count one more than nine.
+百|You state the number unit for 100.|You express 300 as three hundreds.
+千|You state the number unit for 1000.|You express 5000 as five thousands.
+万|You state the Chinese number unit for 10000.|You express 20000 as two units of ten thousand.
+两|You order two cups using the form before a classifier.|You count a pair of books using the usual number before the book classifier.
+个|You need a general classifier when counting people.|You count a small number of ordinary objects without a specialized classifier.
+本|You count a set of books using their usual classifier.|You ask for three dictionaries using the book classifier.
+杯|You order one cup of tea.|You count two glasses of water with the cup classifier.
+张|You count flat sheets of paper.|You count tickets using the flat-object classifier.
+块|You ask for a piece of cake.|You state a price in colloquial yuan units.
+元|You read the formal currency unit on a Chinese price tag.|You express a sum of ten Chinese yuan.
+岁|You state the age of a child in years.|You ask how old a person is using the age unit.
+次|You count how many times you have visited a place.|You describe doing an action on three occasions.
+饭|You say it is time for a meal.|You ask whether someone has eaten their meal.
+时候|You ask at what moment an event took place.|You refer to the time when you were a child.
+早上|You describe an activity soon after waking up.|You say you exercise in the early morning.
+上午|You schedule a class before noon.|You describe working between breakfast and midday.
+星期|You talk about a period of seven days.|You ask which day of the week it is.
+星期二|You schedule an appointment the day after Monday.|You say a class meets on Tuesday.
+星期三|You plan a meeting the day before Thursday.|You say you are free on Wednesday.
+星期天|You plan a family meal on the day after Saturday.|You say the shop closes on Sunday.
+月|You count the months in a year.|You refer to the moon using its basic word.
+年|You talk about a period of twelve months.|You state how many years you have studied.
+天|You count the days of a trip.|You describe a period of twenty-four hours.
+号|You state the numbered date of a meeting.|You read a room's identifying number.
+点|You say that class begins at eight o'clock.|You tell someone the time at an exact hour.
+半|You describe thirty minutes as half an hour.|You say that you have eaten half of a portion.
+以前|You describe something that happened before now.|You compare your current routine with how you lived formerly.
+以后|You say you will do something after class.|You refer to a time later than now.
+每天|You describe a routine repeated each day.|You say you read a little on a daily basis.
+是|You identify a person as a teacher.|You state that an object is a book.
+有|You describe owning a phone.|You say there is a book on a table.
+在|You say where someone is located.|You identify the place where an object is.
+去|You describe moving away toward a destination.|You say you are going to school.
+来|You ask a friend to come toward you.|You describe a guest coming to your house.
+吃|You describe consuming solid food.|You invite someone to eat a meal.
+看|You describe watching a movie.|You ask someone to look at a picture.
+听|You pay attention to a sound.|You describe listening to music.
+说|You express a message aloud.|You describe speaking a language.
+读|You read a passage of text.|You describe reading a book aloud.
+写|You put words on paper with a pen.|You describe writing a message.
+学|You describe learning a skill.|You say you are learning a new language.
+学习|You describe studying for a lesson.|You spend time learning at school.
+工作|You describe what you do for your job.|You say you are working today.
+做|You describe making an object.|You ask what someone is doing.
+住|You describe living in a city.|You say you stay at a particular address.
+坐|You ask someone to sit down.|You describe taking a bus as transport.
+走|You describe walking to a nearby shop.|You say it is time to leave.
+跑|You move quickly on foot.|You describe running in a race.
+开|You open a door using the basic verb.|You describe driving a car.
+关|You close a door using the basic verb.|You switch a device off.
+等|You stay until someone arrives.|You wait for the next bus.
+找|You search for your missing keys.|You try to locate a particular shop.
+问|You ask someone a question.|You request information from a teacher.
+回答|You give an answer to a question.|You respond to something someone has asked.
+知道|You say you know a particular fact.|You confirm that you know the address.
+懂|You understand what someone is saying.|You say that a lesson makes sense to you.
+喜欢|You say you like a type of food.|You express enjoyment of an activity.
+爱|You express love for a person.|You describe strong affection for your family.
+需要|You say something is necessary for your task.|You explain that you need more time.
+要|You tell a waiter what you want to order.|You express that you need to leave.
+会|You describe an ability learned through practice.|You say someone knows how to swim.
+能|You describe whether circumstances allow an action.|You say you are physically able to lift an object.
+可以|You ask whether an action is permitted.|You tell someone that they may sit here.
+给|You hand an item to another person.|You describe giving a present to a friend.
+拿|You take an object in your hand.|You hold an item that someone hands you.
+用|You describe using a tool.|You ask to use someone else's computer.
+带|You carry an item with you on a trip.|You bring a book to class.
+睡觉|You go to sleep at night.|You describe sleeping as a daily activity.
+起床|You get out of bed in the morning.|You describe the time you rise each day.
+休息|You take a break after working.|You spend an afternoon resting.
+玩|You describe children playing.|You spend free time having fun with friends.
+帮助|You assist someone who needs support.|You offer help to a person with a difficult task.
+开始|You mark the beginning of a lesson.|You say an event is about to start.
+结束|You mark the end of a meeting.|You say an activity has finished.
+回来|You return toward the place where the speaker is.|You ask a friend to come back here.
+回去|You return to a place away from the speaker.|You say you will go back to your own home.
+进|You move into a room.|You ask permission to enter.
+出|You move out of a building.|You describe exiting through a door.
+送|You deliver a parcel to someone.|You give someone a present.
+好|You describe something as good.|You accept a suggestion using the basic positive adjective.
+大|You describe an object with a large size.|You compare a big room with a smaller room.
+小|You describe an object with a small size.|You ask for the smaller bag.
+多|You describe a large quantity of people.|You say there is a lot of food.
+少|You describe a small quantity of people.|You ask for less salt.
+长|You describe a road of considerable length.|You compare a long rope with a short one.
+短|You describe a brief length of rope.|You say a film is short in duration.
+高|You describe a tall building.|You refer to a high position.
+低|You describe a low level of noise.|You point to an object at a low height.
+热|You describe something with a high temperature.|You say the weather feels hot.
+冷|You describe something with a low temperature.|You say you feel cold in winter.
+新|You describe an item you just bought.|You compare a new phone with an old one.
+旧|You describe an item that has been used for years.|You distinguish an old book from a new copy.
+忙|You have many tasks and little free time.|You say a colleague is busy at work.
+累|You feel tired after a long walk.|You describe needing rest after working.
+难|You describe a problem that is hard to solve.|You say an exercise is difficult.
+容易|You describe a task that needs little effort.|You say a question is easy to answer.
+漂亮|You compliment the appearance of a dress.|You describe a place as pretty.
+重要|You describe something that matters greatly.|You say a meeting is important.
+一样|You describe two items as the same.|You say two answers have identical meanings.
+不一样|You describe two items as different.|You say two answers are not the same.
+有意思|You describe a story that holds your attention.|You say an activity is interesting.
+舒服|You describe a chair that feels comfortable.|You say you feel physically at ease.
+干净|You describe a room free of dirt.|You say freshly washed clothes are clean.
+安静|You describe a place with little noise.|You ask for a quiet room.
+这|You point to an object near yourself.|You refer to the item you are holding.
+那|You point to an object farther away.|You refer to an item across the room.
+哪|You ask which of several objects someone wants.|You ask which book belongs to a person.
+什么|You ask what an unknown object is.|You ask what someone wants to eat.
+谁|You ask the identity of a person.|You ask who called you.
+怎么|You ask how to get somewhere.|You ask how a task is done.
+为什么|You ask the reason for an action.|You ask why someone is late.
+多少|You ask the price without knowing the amount.|You ask how many people are in a large group.
+几|You ask for a small unknown number of items.|You ask what hour it is using the small-number question word.
+很|You use the basic degree adverb before an adjective.|You say something is very good.
+太|You say a price is excessively high.|You describe something as too hot.
+也|You say you like something just as someone else does.|You add that another person also does an action.
+都|You say every member of a group likes a food.|You say both of two people have arrived.
+只|You limit an amount to a single item.|You say you only need one thing.
+还|You say someone is still waiting.|You say you would like one more item.
+已经|You say an action has already happened.|You explain that someone has already arrived.
+正在|You emphasize an action currently in progress.|You describe someone in the middle of reading.
+和|You join two nouns meaning and.|You describe going somewhere with a friend.
+但是|You connect two contrasting statements using but.|You say an object is useful but expensive.
+因为|You introduce the reason for a decision.|You explain why you stayed home.
+所以|You introduce the consequence of a reason.|You say it rained and therefore you stayed inside.
+如果|You introduce a hypothetical condition.|You describe what will happen if it rains.
+就|You introduce the result of a stated condition.|You say what you will do immediately after an event.
+的|You link a possessor to an object.|You attach an attributive description to a noun.
+了|You mark a completed purchase with the aspect particle.|You mark a new situation that has just come about.
+过|You mark that you have had an experience before.|You describe having visited a place at some unspecified past time.
+着|You mark the continuing state of an open door.|You describe someone wearing an item in an ongoing state.
+没|You deny having an object.|You deny that a past action happened.
+别|You tell someone not to run.|You make a negative command.
+比|You introduce the other item in a comparison.|You say one person is taller than another.
+最|You describe the highest degree among several items.|You say something is the cheapest of all.
+更|You compare a new degree with an earlier one.|You say one option is even better.
+一起|You invite a friend to do an activity together.|You describe two people studying jointly.
+可能|You say something may happen but is uncertain.|You describe an outcome as possible.
+书|You borrow a book to read.|You put a book on a shelf.
+字|You refer to a single written symbol.|You ask how to write a particular character.
+汉字|You refer to the written characters used in Chinese.|You practise recognizing Chinese characters.
+汉语|You refer to Chinese as a spoken and studied language using the term beginning with the character for Han.|You describe a Chinese language class using the term ending in the character for language.
+中文|You refer to Chinese using the term that begins with the character for middle.|You describe writing Chinese using the term ending in the character for writing.
+英语|You refer to the language spoken in England.|You say you are studying English.
+电脑|You use a computer for work.|You turn on your personal computer.
+电视|You watch a program on a television.|You turn off the television set.
+电影|You watch a film at home.|You discuss going to see a movie.
+音乐|You listen to a song or instrumental piece.|You talk about enjoying music.
+衣服|You buy garments to wear.|You wash your clothes.
+鞋|You put footwear on before leaving.|You buy a pair of shoes.
+包|You carry items inside a bag.|You put your wallet in a bag.
+雨|You describe water falling from clouds.|You take an umbrella because of rain.
+雪|You describe frozen white flakes falling from the sky.|You see snow covering the ground.
+天气|You discuss whether it is sunny or rainy.|You ask what the weather is like.
+颜色|You ask whether an item is red or blue.|You talk about the hue of a garment.
+红色|You describe the color of a ripe tomato.|You choose a red shirt.
+白色|You describe the color of fresh snow.|You choose a white plate.
+黑色|You describe the color of dark ink.|You choose a black bag.
+狗|You describe an animal that barks.|You take a pet dog for a walk.
+猫|You describe a pet that meows.|You see a cat sleeping on a sofa.
+药|You take medicine when prescribed.|You ask for a medicinal product at a pharmacy.
+身体|You talk about a person's physical body.|You ask about someone's bodily health.
+眼睛|You refer to the organs used for seeing.|You close your eyes before sleeping.
+手|You refer to the body part used to hold things.|You raise your hand to ask a question.
+照片|You look at a picture taken with a camera.|You send a photograph to a friend.
+丈夫|You refer to a married woman's male spouse.|You introduce someone's husband.
+妻子|You refer to a married man's female spouse.|You introduce someone's wife.
+邻居|You talk about someone living next door.|You ask a neighbor for help.
+同事|You refer to someone who works with you.|You meet a colleague from your office.
+经理|You ask to speak to the manager.|You describe a person responsible for managing a team.
+护士|You describe a healthcare worker providing nursing care.|You ask a nurse for help at a hospital.
+司机|You refer to the person driving a vehicle.|You ask the driver to stop here.
+服务员|You call an attendant who serves customers.|You ask a waiter for the menu.
+请问|You politely preface a question to a stranger.|You begin asking for directions with excuse me.
+不用|You say there is no need to do something.|You tell a friend they need not bring anything.
+当然|You express that something is certainly the case.|You answer a request with of course.
+祝|You express a wish for another person's happiness.|You wish someone good luck.
+生日快乐|You greet someone on the anniversary of their birth.|You write happy birthday on a card.
+蔬菜|You buy vegetables for dinner.|You describe a category of edible plants.
+土豆|You buy potatoes for soup.|You peel a potato before cooking.
+西红柿|You slice a tomato for a salad.|You buy ripe tomatoes.
+豆腐|You cook a food made from soy curds.|You order tofu rather than meat.
+米|You measure uncooked rice before boiling it.|You buy dry rice grains in a bag.
+啤酒|You identify beer as a beverage on a menu.|You distinguish beer from fruit juice in a drink list.
+瓶|You count water bottles.|You refer to a narrow-necked container for liquids.
+碗|You serve soup in a bowl.|You count bowls of rice.
+筷子|You eat noodles using two sticks.|You ask for chopsticks instead of a fork.
+勺子|You eat soup with a spoon.|You ask for a spoon to stir a drink.
+味道|You describe how a dish tastes.|You ask about the flavor of soup.
+酸|You describe the sharp taste of lemon.|You say a food tastes sour.
+咸|You describe food with a strong salt taste.|You say a soup is too salty.
+点菜|You choose dishes to order at a restaurant.|You tell the waiter you are ready to order food.
+买单|You ask to settle the restaurant bill.|You finish eating and request to pay.
+入口|You look for the way into a building.|You meet someone by the entrance.
+出口|You look for the way out of a station.|You follow a sign toward the exit.
+楼|You refer to a multistory building.|You describe an apartment building.
+厨房|You prepare food in a kitchen.|You go into the room used for cooking.
+卧室|You go to the room where you sleep.|You describe your bedroom.
+客厅|You welcome friends into the living room.|You sit on the sofa in the main sitting room.
+门口|You wait just beside the doorway.|You leave a package at the door.
+街道|You walk along a city street.|You describe the street outside a building.
+附近|You ask about shops in the vicinity.|You say a pharmacy is nearby.
+中间|You point to the position between two objects.|You describe the middle of a row.
+对面|You describe a shop across from another building.|You sit opposite someone.
+公司|You refer to the company where you work.|You describe a commercial organization.
+工厂|You refer to a place where goods are manufactured.|You visit a factory.
+市场|You buy food at a market.|You describe a place where traders sell goods.
+地址|You ask for a building's address.|You write a delivery address on a form.
+号码|You ask for a telephone number.|You read an identifying number on a ticket.
+航班|You check the scheduled flight for your trip.|You ask whether a flight service has been delayed.
+出发|You set off at the beginning of a journey.|You tell a group it is time to depart.
+到达|You reach your travel destination.|You report that you have arrived at the station.
+预订|You reserve a hotel room in advance.|You book a table before visiting a restaurant.
+钥匙|You use a key to unlock a door.|You search for your lost keys.
+方便|You describe a convenient location.|You say a time works conveniently for you.
+安全|You describe a place as safe.|You discuss safety while traveling.
+刚才|You refer to something that happened just now.|You say you saw someone a moment ago.
+马上|You say you will do something right away.|You ask someone to come immediately.
+最近|You refer to events in the recent past.|You describe what has been happening lately.
+终于|You express that a long-awaited event finally happened.|You say you eventually found the missing object.
+常常|You describe an activity occurring often.|You say you frequently visit a place.
+有时|You describe something that happens occasionally.|You say you sometimes walk to work.
+总是|You say an action happens every time.|You describe someone who is always early.
+从来|You describe never having done an action using the adverb with negation.|You ask about experience using the adverb that covers all past occasions.
+周末|You plan an activity for Saturday and Sunday.|You ask what someone will do at the weekend.
+假期|You talk about time off from school.|You plan a trip during a holiday period.
+去年|You describe an event in the preceding year.|You say you visited a city last year.
+明年|You describe plans for the following year.|You say you will graduate next year.
+洗|You clean an object with water.|You describe washing your hands.
+洗澡|You take a shower or bath.|You say you bathe before going to bed.
+穿|You put on clothing.|You describe wearing a jacket.
+脱|You take an item of clothing off.|You remove your shoes before entering.
+打扫|You clean a room by sweeping or tidying.|You describe cleaning your home.
+运动|You describe physical exercise as an activity.|You discuss sport and movement.
+游泳|You move through water using your body.|You go swimming in a pool.
+散步|You take a leisurely walk.|You go for a stroll after dinner.
+唱歌|You perform a song with your voice.|You describe singing with friends.
+跳舞|You move rhythmically to music.|You describe dancing at a party.
+聊天|You talk casually with a friend.|You spend time chatting.
+见面|You arrange to meet someone in person.|You finally see a friend face to face.
+发|You send a message using the basic verb.|You issue a notice to a group.
+忘记|You fail to remember an appointment.|You say you forgot someone's name.
+记得|You remember a person's name.|You say you recall a previous event.
+准备|You get ready for an exam.|You prepare materials for a meeting.
+决定|You make a decision about a trip.|You decide which option to take.
+选择|You select one item from several.|You choose between two options.
+觉得|You express a personal impression.|You say how something feels to you.
+认为|You state a considered opinion.|You express what you believe about a plan.
+希望|You express a hope for the future.|You say you hope someone succeeds.
+打算|You describe what you intend to do.|You discuss your plans for tomorrow.
+试|You attempt something to see if it works.|You try an unfamiliar method.
+练习|You practise a skill repeatedly.|You do practice exercises before a test.
+复习|You review material you have already studied.|You revise previous lessons before an exam.
+完成|You finish a task successfully.|You complete an assignment.
+发现|You discover something previously unnoticed.|You find out a new fact.
+明白|You say an explanation is clear to you.|You confirm that you understand what someone means.
+解释|You explain a concept to another person.|You clarify the reason for a situation.
+介绍|You introduce one person to another.|You give an introduction to a topic.
+参加|You take part in an event.|You participate in a meeting.
+同意|You agree with a proposal.|You give your consent to a plan.
+拒绝|You decline an invitation.|You refuse an offer.
+改变|You alter an existing plan.|You describe changing your habits.
+借|You borrow an object temporarily.|You ask someone to lend you a book.
+丢|You lose an item.|You throw away something unwanted.
+修理|You fix a broken device.|You have a damaged bicycle repaired.
+健康|You describe someone as healthy.|You talk about physical health.
+生病|You become ill.|You say someone has fallen sick.
+疼|You describe pain in your leg.|You say a part of your body hurts.
+紧张|You feel nervous before an examination.|You describe being tense in a meeting.
+开心|You feel cheerful after good news.|You describe having a happy time.
+难过|You feel upset after a disappointment.|You describe sadness after hearing bad news.
+生气|You become angry about a situation.|You describe someone feeling angry.
+害怕|You feel afraid of an unfamiliar situation.|You say you are scared.
+认真|You approach a task with care and seriousness.|You describe someone who studies diligently.
+努力|You make a sustained effort toward a goal.|You work hard to improve a skill.
+简单|You describe a task as simple.|You say an explanation is uncomplicated.
+复杂|You describe a problem with many interacting parts.|You say a process is complicated.
+特别|You describe an occasion as special.|You say something is especially useful.
+正常|You describe a result within the usual range.|You say something is normal.
+奇怪|You describe something unusual and puzzling.|You say a sound seems strange.
+清楚|You describe an explanation as clear.|You say you understand something clearly.
+合适|You describe an option as suitable.|You say a size fits your needs.
+满意|You feel satisfied with the result.|You say you are pleased with a service.
+正确|You describe an answer as correct.|You confirm that information is accurate.
+错误|You identify a mistake in an answer.|You describe information that is incorrect.
+从|You introduce the starting point of a route.|You say when a period begins.
+到|You mark the destination of a journey.|You mark the end of a time range.
+离|You express how far one place is from another.|You introduce the reference point in a distance expression.
+跟|You describe going somewhere with another person.|You describe following someone.
+对|You introduce the person toward whom an attitude is directed.|You specify what a statement concerns.
+为|You say an action is done for someone.|You introduce the beneficiary of an action.
+为了|You introduce the purpose of an action.|You explain that you study in order to achieve a goal.
+除了|You introduce something excluded from a group.|You mention something in addition to another thing.
+或者|You offer two alternatives in a statement.|You say either of two options is acceptable.
+还是|You present two alternatives in a question.|You ask someone to choose between tea and coffee.
+虽然|You introduce a concessive clause.|You say that despite one circumstance, another is true.
+而且|You add a further supporting point.|You say something is useful and moreover convenient.
+然后|You describe what happens after an earlier step.|You give instructions in chronological order.
+先|You identify the action that should happen first.|You tell someone to do one thing before another.
+再|You say you will repeat an action later.|You describe doing a second action after the first.
+又|You describe a repeated event that has already happened.|You say someone was late again today.
+才|You describe an action happening only after a condition.|You emphasize that something happened later than expected.
+必须|You express a strict requirement.|You say an action is mandatory.
+应该|You express what someone ought to do.|You give advice about an appropriate action.
+一定|You emphasize certainty about a plan.|You say something will definitely happen.
+比较|You describe a degree as relatively high.|You say one option is comparatively convenient.
+有点儿|You describe feeling a little tired.|You soften a mildly negative adjective.
+非常|You describe something as extremely good.|You emphasize a strong degree.
+每|You refer to every individual day.|You say each person receives an item.
+各|You refer to the separate members of a group.|You describe various kinds of things.
+把|You introduce a definite object before describing what is done to it.|You practise the disposal construction for moving an object.
+被|You introduce the agent in a passive construction.|You describe an object being acted upon.
+得|You introduce a degree complement after a verb.|You describe how well someone performs an action using the complement particle.
+笔|You use a writing instrument on paper.|You ask someone to lend you a pen.
+亲戚|You refer to an extended family member.|You visit relatives during a holiday.
+爷爷|You refer to your father's father.|You visit your paternal grandfather.
+奶奶|You refer to your father's mother.|You visit your paternal grandmother.
+外婆|You refer to your mother's mother.|You visit your maternal grandmother.
+儿子|You refer to a parent's male child.|You say someone has a son.
+女儿|You refer to a parent's female child.|You introduce someone's daughter.
+顾客|You refer to someone buying goods or services.|You describe a customer waiting at a counter.
+老板|You refer to the owner or boss of a business.|You ask to speak to the boss.
+工程师|You describe someone working in engineering.|You introduce a professional who designs technical systems.
+警察|You refer to a police officer.|You ask a police officer for directions.
+记者|You refer to someone reporting news.|You describe a journalist conducting an interview.
+作家|You describe someone who writes books professionally.|You refer to the author of a novel as a writer.
+演员|You describe someone performing a role on screen.|You refer to an actor in a play.
+观众|You refer to the people watching a performance.|You describe the audience at a concert.
+乘客|You describe a person traveling in a vehicle.|You refer to a passenger waiting to board.
+导游|You refer to someone guiding visitors around a place.|You ask a tour guide about a museum.
+伙伴|You refer to a companion in an activity.|You introduce someone working alongside you.
+抱歉|You express regret for a mistake.|You apologize for causing inconvenience.
+打扰|You interrupt someone who is working.|You apologize for disturbing someone.
+麻烦|You describe an inconvenient or troublesome situation.|You ask someone to do you a favor politely.
+小心|You warn someone to be careful.|You tell a person to watch their step.
+保重|You wish someone well when parting.|You tell a friend to take care of their health.
+加油|You encourage someone during a competition.|You cheer on a friend before an exam.
+好久不见|You greet someone you have not seen for a long time.|You express that it has been ages since your last meeting.
+虾|You order shrimp as seafood.|You cook small shellfish with tails.
+蛋糕|You buy a cake for a celebration.|You slice a cake for dessert.
+饼干|You eat a small baked biscuit.|You offer cookies with tea.
+豆浆|You drink a beverage made from soybeans.|You order soy milk at breakfast.
+冰淇淋|You order a frozen sweet dessert.|You buy ice cream on a hot day.
+葡萄|You eat fruit growing in bunches on vines.|You buy a bunch of grapes.
+草莓|You buy small red berries with seeds on the outside.|You serve strawberries with dessert.
+西瓜|You slice a large green fruit with red flesh.|You eat watermelon in summer.
+白菜|You buy Chinese cabbage at a market.|You cook pale leafy cabbage.
+黄瓜|You cut a long green cucumber into slices.|You add cucumber to a salad.
+洋葱|You chop an onion for dinner.|You buy onions to cook with.
+油|You pour cooking oil into a pan.|You ask for less oil in a dish.
+醋|You dip dumplings in vinegar.|You add vinegar to a sauce.
+辣椒|You add chili peppers to make a dish hot.|You buy chili peppers at the market.
+苦|You describe the taste of unsweetened bitter medicine.|You say a drink tastes bitter.
+新鲜|You describe fruit that has just been picked.|You ask whether a food is fresh.
+饱|You feel full after a meal.|You tell someone you cannot eat more.
+餐厅|You refer to a room or establishment for dining.|You meet someone in a hotel's restaurant.
+阳台|You stand on a balcony outside your apartment.|You open a door leading to the balcony.
+楼梯|You walk up a flight of steps.|You choose the stairs instead of the elevator.
+停车场|You look for a place to park a car.|You meet someone in a parking lot.
+商场|You shop in a large shopping complex.|You visit a shopping mall with friends.
+书店|You go to a shop selling books.|You buy a novel in a bookstore.
+邮局|You send a parcel from a post office.|You ask where the postal service building is.
+博物馆|You visit an institution displaying historical objects.|You spend an afternoon in a museum.
+电影院|You go to a place showing films on a large screen.|You meet friends at the cinema.
+体育馆|You attend a sporting event in an indoor arena.|You visit a sports hall.
+游泳池|You swim in a pool filled with water.|You ask where the swimming pool is.
+海边|You walk beside the sea.|You spend a holiday at the seaside.
+山上|You describe a place on a mountain.|You say someone is up on the mountain.
+农村|You describe a rural area rather than a city.|You visit a village in the countryside.
+首都|You refer to the main seat of a country's government.|You name a nation's capital city.
+广场|You meet in a public open square.|You describe a plaza in a city center.
+桥|You cross a structure over a river.|You ask where the nearest bridge is.
+路口|You wait at a place where roads meet.|You turn at an intersection.
+十字路口|You describe an intersection with four arms.|You ask for directions at a crossroads.
+东边|You indicate the side toward sunrise.|You describe the east side of a city.
+西边|You indicate the side toward sunset.|You describe the west side of a city.
+南边|You describe a place to the south.|You indicate the southern side of an area.
+北边|You describe a place to the north.|You indicate the northern side of an area.
+视频|You watch a moving-image clip on a phone.|You send someone a video recording.

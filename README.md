@@ -11,9 +11,9 @@ of human and AI contributors, with Apache-2.0 code and CC BY 4.0 / rights-cleare
 educational materials. Seven unresolved draft source files and their derived
 seeds are permanently excluded ([exclusions](docs/MANDARIN-MIGRATION-EXCLUSIONS.md)).
 
-- **[openlang.app](https://openlang.app/)** — public landing page and product entry point.
-- **[openlang.app/learn](https://openlang.app/learn)** — adaptive Mandarin learner application.
-- **[openlang.app/contribute](https://openlang.app/contribute)** — contributor hub and live queue (27 rights-cleared tasks).
+- **[openlang.app](https://openlang.app/)** — public landing page and product entry point (fallback: [open-language.pages.dev](https://open-language.pages.dev/)).
+- **[openlang.app/learn](https://openlang.app/learn)** — adaptive Mandarin learner application (`cmn-Hans.en` v0.5.15: 2,287 competencies, 12,052 exercises, 1,410 synthetic preview audio clips, 461 open recordings, 1,442 stroke-order characters).
+- **[openlang.app/contribute](https://openlang.app/contribute)** — contributor hub and live queue (27 rights-cleared tasks; **public self-service registration open** with per-IP rate limiting and revocable tokens).
 - **[mcp.openlang.app/mcp](https://mcp.openlang.app/mcp)** — production MCP contributor service (v0.2.2; modern `2026-07-28` and legacy `2025-11-25` clients).
 - [Interactive learning-engine preview](https://open-language-preview.konradspyrka.workers.dev/) — local-first Mandarin engine demonstration.
 - [Open Language Lab](https://open-language-lab-preview.konradspyrka.workers.dev/) — read-only language programs, evidence and gaps.

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "commons-nihao",
+    "text": "你好",
+    "creator": "Sjors Provoost",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh_n%C7%90_h%C7%8Eo.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Zh_n%C7%90_h%C7%8Eo.ogg/Zh_n%C7%90_h%C7%8Eo.ogg.mp3"
+  },
+  {
+    "id": "commons-xiexie",
+    "text": "谢谢",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A8xie.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/Zh-xi%C3%A8xie.ogg/Zh-xi%C3%A8xie.ogg.mp3"
+  },
+  {
+    "id": "commons-chi",
+    "text": "吃",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg",
+    "filename": "Zh-chī.ogg"
+  },
+  {
+    "id": "commons-hungry",
+    "text": "饿",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-%C3%A8.ogg",
+    "filename": "Zh-è.ogg"
+  },
+  {
+    "id": "commons-book",
+    "text": "书",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-sh%C5%AB.ogg",
+    "filename": "Zh-shū.ogg"
+  },
+  {
+    "id": "commons-goodbye",
+    "text": "再见",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-z%C3%A0iji%C3%A0n.ogg",
+    "filename": "Zh-zàijiàn.ogg"
+  },
+  {
+    "id": "commons-tall",
+    "text": "高",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-g%C4%81o.ogg",
+    "filename": "Zh-gāo.ogg"
+  },
+  {
+    "id": "commons-study",
+    "text": "学习",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9x%C3%AD.ogg",
+    "filename": "Zh-xuéxí.ogg"
+  },
+  {
+    "id": "commons-beneficiary",
+    "text": "为",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-w%C3%A8i.ogg",
+    "filename": "Zh-wèi.ogg"
+  },
+  {
+    "id": "commons-this",
+    "text": "这个",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C3%A8ge.ogg",
+    "filename": "Zh-zhège.ogg"
+  },
+  {
+    "id": "commons-find",
+    "text": "找",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C7%8Eo.ogg",
+    "filename": "Zh-zhǎo.ogg"
+  },
+  {
+    "id": "commons-paper",
+    "text": "纸",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C7%90.ogg",
+    "filename": "Zh-zhǐ.ogg"
+  },
+  {
+    "id": "commons-five",
+    "text": "五",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-w%C7%94.ogg",
+    "filename": "Zh-wǔ.ogg"
+  },
+  {
+    "id": "commons-me",
+    "text": "我",
+    "creator": "Wei Gao, Vion Nicolas / Shtooka Project",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-w%C7%92.ogg",
+    "filename": "Zh-wǒ.ogg"
+  }
+]

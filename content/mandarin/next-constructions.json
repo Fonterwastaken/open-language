@@ -1,0 +1,458 @@
+[
+  {
+    "id": "frequency",
+    "form": "S 常常 V",
+    "gloss": "Describe a regular habit",
+    "explanation": "常常 normally precedes the verb and describes frequent repetition.",
+    "deps": [
+      "我",
+      "他",
+      "她",
+      "常常",
+      "看",
+      "电影",
+      "运动",
+      "读",
+      "书",
+      "听",
+      "音乐"
+    ],
+    "examples": [
+      [
+        "I often watch movies.",
+        "我常常看电影"
+      ],
+      [
+        "He often exercises.",
+        "他常常运动"
+      ],
+      [
+        "She often reads books.",
+        "她常常读书"
+      ],
+      [
+        "I often listen to music.",
+        "我常常听音乐"
+      ]
+    ]
+  },
+  {
+    "id": "sequence",
+    "form": "先 A，再 B",
+    "gloss": "Put activities in order",
+    "explanation": "先 introduces the first action; 再 introduces the next action.",
+    "deps": [
+      "我",
+      "先",
+      "再",
+      "吃",
+      "饭",
+      "看",
+      "书",
+      "喝",
+      "茶",
+      "学习",
+      "洗澡",
+      "睡觉",
+      "起床",
+      "刷牙"
+    ],
+    "examples": [
+      [
+        "First I eat, then read a book.",
+        "我先吃饭再看书"
+      ],
+      [
+        "First I drink tea, then study.",
+        "我先喝茶再学习"
+      ],
+      [
+        "First I shower, then sleep.",
+        "我先洗澡再睡觉"
+      ],
+      [
+        "First I get up, then brush my teeth.",
+        "我先起床再刷牙"
+      ]
+    ]
+  },
+  {
+    "id": "intention",
+    "form": "S 打算 V",
+    "gloss": "Describe an intention",
+    "explanation": "打算 comes before the intended action; it does not assert that the action occurred.",
+    "deps": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "打算",
+      "去",
+      "北京",
+      "上海",
+      "学习",
+      "中文",
+      "买",
+      "电脑"
+    ],
+    "examples": [
+      [
+        "I plan to go to Beijing.",
+        "我打算去北京"
+      ],
+      [
+        "He plans to study Chinese.",
+        "他打算学习中文"
+      ],
+      [
+        "She plans to buy a computer.",
+        "她打算买电脑"
+      ],
+      [
+        "You plan to go to Shanghai.",
+        "你打算去上海"
+      ]
+    ]
+  },
+  {
+    "id": "advice",
+    "form": "S 应该 V",
+    "gloss": "Give advice",
+    "explanation": "应该 expresses what someone ought to do; it is weaker than an absolute requirement.",
+    "deps": [
+      "你",
+      "他",
+      "她",
+      "应该",
+      "休息",
+      "学习",
+      "喝",
+      "水",
+      "运动"
+    ],
+    "examples": [
+      [
+        "You should rest.",
+        "你应该休息"
+      ],
+      [
+        "He should study.",
+        "他应该学习"
+      ],
+      [
+        "You should drink water.",
+        "你应该喝水"
+      ],
+      [
+        "She should exercise.",
+        "她应该运动"
+      ]
+    ]
+  },
+  {
+    "id": "necessity",
+    "form": "S 必须 V",
+    "gloss": "Express necessity",
+    "explanation": "必须 precedes the necessary action. It expresses a stronger requirement than 应该.",
+    "deps": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "必须",
+      "工作",
+      "走",
+      "学习",
+      "休息"
+    ],
+    "examples": [
+      [
+        "I must work.",
+        "我必须工作"
+      ],
+      [
+        "You must leave.",
+        "你必须走"
+      ],
+      [
+        "He must study.",
+        "他必须学习"
+      ],
+      [
+        "She must rest.",
+        "她必须休息"
+      ]
+    ]
+  },
+  {
+    "id": "opinion",
+    "form": "S 觉得 A",
+    "gloss": "Express an opinion",
+    "explanation": "觉得 introduces an impression or judgment, not necessarily an objective fact.",
+    "deps": [
+      "我",
+      "他",
+      "她",
+      "你",
+      "觉得",
+      "中文",
+      "很",
+      "难",
+      "电影",
+      "有意思",
+      "书",
+      "重要",
+      "菜",
+      "好吃"
+    ],
+    "examples": [
+      [
+        "I think Chinese is difficult.",
+        "我觉得中文很难"
+      ],
+      [
+        "He thinks the movie is interesting.",
+        "他觉得电影很有意思"
+      ],
+      [
+        "She thinks books are important.",
+        "她觉得书很重要"
+      ],
+      [
+        "You think the food is tasty.",
+        "你觉得菜很好吃"
+      ]
+    ]
+  },
+  {
+    "id": "concession",
+    "form": "虽然 A，但是 B",
+    "gloss": "Express a contrast",
+    "explanation": "虽然 introduces a concession; 但是 marks the contrasting result.",
+    "deps": [
+      "虽然",
+      "但是",
+      "我",
+      "他",
+      "她",
+      "累",
+      "忙",
+      "工作",
+      "学习",
+      "中文",
+      "难",
+      "喜欢",
+      "电影",
+      "有意思",
+      "不"
+    ],
+    "examples": [
+      [
+        "Although I am tired, I work.",
+        "虽然我累但是我工作"
+      ],
+      [
+        "Although he is busy, he studies.",
+        "虽然他忙但是他学习"
+      ],
+      [
+        "Although Chinese is difficult, I like it.",
+        "虽然中文难但是我喜欢中文"
+      ],
+      [
+        "Although the movie is interesting, she does not like it.",
+        "虽然电影有意思但是她不喜欢电影"
+      ]
+    ]
+  },
+  {
+    "id": "alternative",
+    "form": "A 还是 B",
+    "gloss": "Ask a choice question",
+    "explanation": "还是 offers alternatives in a question. The reply should identify one option or reject both.",
+    "deps": [
+      "你",
+      "想",
+      "喝",
+      "茶",
+      "咖啡",
+      "还是",
+      "水",
+      "牛奶",
+      "吃",
+      "米饭",
+      "面条",
+      "去",
+      "北京",
+      "上海"
+    ],
+    "examples": [
+      [
+        "Would you like tea or coffee?",
+        "你想喝茶还是咖啡"
+      ],
+      [
+        "Would you like water or milk?",
+        "你想喝水还是牛奶"
+      ],
+      [
+        "Would you like rice or noodles?",
+        "你想吃米饭还是面条"
+      ],
+      [
+        "Do you want to go to Beijing or Shanghai?",
+        "你想去北京还是上海"
+      ]
+    ]
+  },
+  {
+    "id": "accompaniment",
+    "form": "S 跟 A 一起 V",
+    "gloss": "Describe doing something with someone",
+    "explanation": "跟 introduces the companion, and 一起 comes before the shared activity.",
+    "deps": [
+      "我",
+      "他",
+      "她",
+      "你",
+      "跟",
+      "朋友",
+      "同学",
+      "一起",
+      "吃",
+      "饭",
+      "看",
+      "电影",
+      "学习",
+      "中文",
+      "喝",
+      "茶"
+    ],
+    "examples": [
+      [
+        "I eat with a friend.",
+        "我跟朋友一起吃饭"
+      ],
+      [
+        "He watches movies with classmates.",
+        "他跟同学一起看电影"
+      ],
+      [
+        "She studies Chinese with a friend.",
+        "她跟朋友一起学习中文"
+      ],
+      [
+        "I drink tea with you.",
+        "我跟你一起喝茶"
+      ]
+    ]
+  },
+  {
+    "id": "distance",
+    "form": "A 离 B 很近／很远",
+    "gloss": "Describe distance",
+    "explanation": "离 introduces the reference point. 近 or 远 describes the distance.",
+    "deps": [
+      "学校",
+      "家",
+      "医院",
+      "酒店",
+      "机场",
+      "车站",
+      "离",
+      "很",
+      "近",
+      "远"
+    ],
+    "examples": [
+      [
+        "The school is close to home.",
+        "学校离家很近"
+      ],
+      [
+        "The hospital is far from the hotel.",
+        "医院离酒店很远"
+      ],
+      [
+        "The airport is far from home.",
+        "机场离家很远"
+      ],
+      [
+        "The hotel is close to the station.",
+        "酒店离车站很近"
+      ]
+    ]
+  },
+  {
+    "id": "result-find",
+    "form": "V 到",
+    "gloss": "Describe achieving a result",
+    "explanation": "到 can follow a verb to express reaching a result, such as successfully finding something.",
+    "deps": [
+      "我",
+      "你",
+      "他",
+      "她",
+      "找到",
+      "书",
+      "手机",
+      "钥匙",
+      "票",
+      "了"
+    ],
+    "examples": [
+      [
+        "I found the book.",
+        "我找到书了"
+      ],
+      [
+        "He found his phone.",
+        "他找到手机了"
+      ],
+      [
+        "She found the key.",
+        "她找到钥匙了"
+      ],
+      [
+        "You found the ticket.",
+        "你找到票了"
+      ]
+    ]
+  },
+  {
+    "id": "progressive-change",
+    "form": "越来越 A",
+    "gloss": "Describe a changing situation",
+    "explanation": "越来越 indicates that a quality is increasing over time.",
+    "deps": [
+      "我",
+      "他",
+      "她",
+      "天气",
+      "越来越",
+      "忙",
+      "累",
+      "冷",
+      "热",
+      "好"
+    ],
+    "examples": [
+      [
+        "I am getting busier.",
+        "我越来越忙"
+      ],
+      [
+        "He is getting more tired.",
+        "他越来越累"
+      ],
+      [
+        "The weather is getting colder.",
+        "天气越来越冷"
+      ],
+      [
+        "She is getting better.",
+        "她越来越好"
+      ]
+    ]
+  }
+]

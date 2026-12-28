@@ -1,0 +1,237 @@
+[
+  {
+    "id": "next-daily-story",
+    "title": "我的一天",
+    "translation": "A day in my life",
+    "skills": [
+      "sequence",
+      "frequency",
+      "concession"
+    ],
+    "lines": [
+      [
+        "早上，我先刷牙，再吃早餐。",
+        "zǎo shang wǒ xiān shuā yá zài chī zǎo cān",
+        "In the morning I brush my teeth first, then eat breakfast."
+      ],
+      [
+        "我八点去学校。",
+        "wǒ bā diǎn qù xué xiào",
+        "I go to school at eight."
+      ],
+      [
+        "下午，我在图书馆学习。",
+        "xià wǔ wǒ zài tú shū guǎn xué xí",
+        "In the afternoon I study at the library."
+      ],
+      [
+        "晚上，我跟朋友一起吃饭。",
+        "wǎn shang wǒ gēn péng you yī qǐ chī fàn",
+        "In the evening I eat with a friend."
+      ],
+      [
+        "虽然我很累，但是我很开心。",
+        "suī rán wǒ hěn lèi dàn shì wǒ hěn kāi xīn",
+        "Although I am tired, I am very happy."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "我下午在哪里学习？",
+        "choices": [
+          "图书馆",
+          "医院",
+          "酒店"
+        ],
+        "answer": "图书馆",
+        "why": "下午，我在图书馆学习。 · The afternoon activity happens at the library."
+      },
+      {
+        "prompt": "我晚上跟谁一起吃饭？",
+        "choices": [
+          "老师",
+          "朋友",
+          "司机"
+        ],
+        "answer": "朋友",
+        "why": "晚上，我跟朋友一起吃饭。 · The narrator eats with a friend."
+      }
+    ]
+  },
+  {
+    "id": "next-travel-story",
+    "title": "明天去上海",
+    "translation": "Tomorrow's trip to Shanghai",
+    "skills": [
+      "intention",
+      "sequence",
+      "distance"
+    ],
+    "lines": [
+      [
+        "明天，我打算去上海。",
+        "míng tiān wǒ dǎ suàn qù shàng hǎi",
+        "Tomorrow I plan to go to Shanghai."
+      ],
+      [
+        "我上午八点出发。",
+        "wǒ shàng wǔ bā diǎn chū fā",
+        "I set off at eight in the morning."
+      ],
+      [
+        "我先坐地铁，再坐火车。",
+        "wǒ xiān zuò dì tiě zài zuò huǒ chē",
+        "I take the subway first, then the train."
+      ],
+      [
+        "酒店离车站不远。",
+        "jiǔ diàn lí chē zhàn bù yuǎn",
+        "The hotel is not far from the station."
+      ],
+      [
+        "到了酒店，我想休息。",
+        "dào le jiǔ diàn wǒ xiǎng xiū xi",
+        "When I reach the hotel, I want to rest."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "我先坐什么车？",
+        "choices": [
+          "火车",
+          "出租车",
+          "地铁"
+        ],
+        "answer": "地铁",
+        "why": "先坐地铁，再坐火车。 · The subway comes first."
+      },
+      {
+        "prompt": "酒店离车站远吗？",
+        "choices": [
+          "很远",
+          "不远",
+          "不知道"
+        ],
+        "answer": "不远",
+        "why": "酒店离车站不远。 · The hotel is not far from the station."
+      }
+    ]
+  },
+  {
+    "id": "next-dining-story",
+    "title": "和同事吃饭",
+    "translation": "A meal with a colleague",
+    "skills": [
+      "accompaniment",
+      "opinion"
+    ],
+    "lines": [
+      [
+        "今天我跟同事一起去饭店。",
+        "jīn tiān wǒ gēn tóng shì yī qǐ qù fàn diàn",
+        "Today I go to a restaurant with a colleague."
+      ],
+      [
+        "我想吃饺子，他想吃面条。",
+        "wǒ xiǎng chī jiǎo zi tā xiǎng chī miàn tiáo",
+        "I want dumplings; he wants noodles."
+      ],
+      [
+        "我们还想喝茶。",
+        "wǒ men hái xiǎng hē chá",
+        "We also want to drink tea."
+      ],
+      [
+        "我觉得饺子很好吃。",
+        "wǒ jué de jiǎo zi hěn hǎo chī",
+        "I think the dumplings are delicious."
+      ],
+      [
+        "然后，我们买单。",
+        "rán hòu wǒ men mǎi dān",
+        "Then we pay the bill."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "同事想吃什么？",
+        "choices": [
+          "饺子",
+          "面条",
+          "米饭"
+        ],
+        "answer": "面条",
+        "why": "他想吃面条。 · The colleague wants noodles."
+      },
+      {
+        "prompt": "我们还想喝什么？",
+        "choices": [
+          "茶",
+          "水",
+          "咖啡"
+        ],
+        "answer": "茶",
+        "why": "我们还想喝茶。 · They also want tea."
+      }
+    ]
+  },
+  {
+    "id": "next-study-story",
+    "title": "学习中文",
+    "translation": "Learning Chinese",
+    "skills": [
+      "frequency",
+      "progressive-change",
+      "intention"
+    ],
+    "lines": [
+      [
+        "我最近常常学习中文。",
+        "wǒ zuì jìn cháng cháng xué xí zhōng wén",
+        "Recently I have been studying Chinese often."
+      ],
+      [
+        "中文越来越难，但是很有意思。",
+        "zhōng wén yuè lái yuè nán dàn shì hěn yǒu yì si",
+        "Chinese is getting harder, but it is very interesting."
+      ],
+      [
+        "我有时跟同学一起练习。",
+        "wǒ yǒu shí gēn tóng xué yī qǐ liàn xí",
+        "Sometimes I practice with classmates."
+      ],
+      [
+        "明年我打算去北京。",
+        "míng nián wǒ dǎ suàn qù běi jīng",
+        "Next year I plan to go to Beijing."
+      ],
+      [
+        "我希望能在中国说中文。",
+        "wǒ xī wàng néng zài zhōng guó shuō zhōng wén",
+        "I hope to be able to speak Chinese in China."
+      ]
+    ],
+    "questions": [
+      {
+        "prompt": "我最近常常学什么？",
+        "choices": [
+          "英语",
+          "中文",
+          "音乐"
+        ],
+        "answer": "中文",
+        "why": "我最近常常学习中文。 · The narrator studies Chinese."
+      },
+      {
+        "prompt": "我明年打算去哪里？",
+        "choices": [
+          "上海",
+          "北京",
+          "学校"
+        ],
+        "answer": "北京",
+        "why": "明年我打算去北京。 · The plan is to go to Beijing."
+      }
+    ]
+  }
+]

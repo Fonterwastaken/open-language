@@ -1,0 +1,1263 @@
+{
+  "assessmentSpeakers": [],
+  "practiceSpeakers": [],
+  "tones": [
+    [
+      "tone.ma1",
+      "妈",
+      "mā",
+      1,
+      "practice"
+    ],
+    [
+      "tone.ma2",
+      "麻",
+      "má",
+      2,
+      "practice"
+    ],
+    [
+      "tone.ma3",
+      "马",
+      "mǎ",
+      3,
+      "practice"
+    ],
+    [
+      "tone.ma4",
+      "骂",
+      "mà",
+      4,
+      "practice"
+    ],
+    [
+      "tone.ba1",
+      "八",
+      "bā",
+      1,
+      "practice"
+    ],
+    [
+      "tone.ba2",
+      "拔",
+      "bá",
+      2,
+      "practice"
+    ],
+    [
+      "tone.ba3",
+      "把",
+      "bǎ",
+      3,
+      "practice"
+    ],
+    [
+      "tone.ba4",
+      "爸",
+      "bà",
+      4,
+      "practice"
+    ],
+    [
+      "tone.tang1",
+      "汤",
+      "tāng",
+      1,
+      "assessment"
+    ],
+    [
+      "tone.tang2",
+      "糖",
+      "táng",
+      2,
+      "assessment"
+    ],
+    [
+      "tone.tang3",
+      "躺",
+      "tǎng",
+      3,
+      "assessment"
+    ],
+    [
+      "tone.tang4",
+      "烫",
+      "tàng",
+      4,
+      "assessment"
+    ]
+  ],
+  "phonemes": [
+    [
+      "phone.ba",
+      "八",
+      "bā",
+      [
+        "b",
+        "p"
+      ],
+      "b",
+      "practice"
+    ],
+    [
+      "phone.pa",
+      "趴",
+      "pā",
+      [
+        "b",
+        "p"
+      ],
+      "p",
+      "practice"
+    ],
+    [
+      "phone.da",
+      "搭",
+      "dā",
+      [
+        "d",
+        "t"
+      ],
+      "d",
+      "practice"
+    ],
+    [
+      "phone.ta",
+      "他",
+      "tā",
+      [
+        "d",
+        "t"
+      ],
+      "t",
+      "practice"
+    ],
+    [
+      "phone.ge",
+      "哥",
+      "gē",
+      [
+        "g",
+        "k"
+      ],
+      "g",
+      "practice"
+    ],
+    [
+      "phone.ke",
+      "科",
+      "kē",
+      [
+        "g",
+        "k"
+      ],
+      "k",
+      "practice"
+    ],
+    [
+      "phone.zhi",
+      "知",
+      "zhī",
+      [
+        "zh",
+        "ch"
+      ],
+      "zh",
+      "practice"
+    ],
+    [
+      "phone.chi",
+      "吃",
+      "chī",
+      [
+        "zh",
+        "ch"
+      ],
+      "ch",
+      "practice"
+    ],
+    [
+      "phone.ji",
+      "鸡",
+      "jī",
+      [
+        "j",
+        "q"
+      ],
+      "j",
+      "practice"
+    ],
+    [
+      "phone.qi",
+      "七",
+      "qī",
+      [
+        "j",
+        "q"
+      ],
+      "q",
+      "practice"
+    ],
+    [
+      "phone.ban",
+      "班",
+      "bān",
+      [
+        "b",
+        "p"
+      ],
+      "b",
+      "assessment"
+    ],
+    [
+      "phone.pan",
+      "攀",
+      "pān",
+      [
+        "b",
+        "p"
+      ],
+      "p",
+      "assessment"
+    ]
+  ],
+  "listening": [
+    [
+      "listen.tea",
+      "我想喝茶。",
+      "wǒ xiǎng hē chá",
+      [
+        "I want tea.",
+        "I want water.",
+        "I don't want tea."
+      ],
+      "I want tea.",
+      "practice"
+    ],
+    [
+      "listen.name",
+      "你叫什么名字？",
+      "nǐ jiào shén me míng zi",
+      [
+        "What's your name?",
+        "Where are you going?",
+        "What do you want?"
+      ],
+      "What's your name?",
+      "practice"
+    ],
+    [
+      "listen.home",
+      "我在家。",
+      "wǒ zài jiā",
+      [
+        "I'm at home.",
+        "I'm at school.",
+        "I'm going home."
+      ],
+      "I'm at home.",
+      "practice"
+    ],
+    [
+      "listen.price",
+      "这个多少钱？",
+      "zhè ge duō shao qián",
+      [
+        "How much is this?",
+        "How many people?",
+        "Where is this?"
+      ],
+      "How much is this?",
+      "practice"
+    ],
+    [
+      "listen.tomorrow",
+      "明天见。",
+      "míng tiān jiàn",
+      [
+        "See you tomorrow.",
+        "See you today.",
+        "Good morning."
+      ],
+      "See you tomorrow.",
+      "practice"
+    ],
+    [
+      "listen.water",
+      "他不想喝水。",
+      "tā bù xiǎng hē shuǐ",
+      [
+        "He doesn't want water.",
+        "He wants water.",
+        "He doesn't want tea."
+      ],
+      "He doesn't want water.",
+      "assessment"
+    ],
+    [
+      "listen.school",
+      "她明天去学校。",
+      "tā míng tiān qù xué xiào",
+      [
+        "She goes to school tomorrow.",
+        "She is at home today.",
+        "She went to school yesterday."
+      ],
+      "She goes to school tomorrow.",
+      "assessment"
+    ],
+    [
+      "listen.coffee",
+      "我想喝咖啡。",
+      "wǒ xiǎng hē kā fēi",
+      [
+        "I want coffee.",
+        "I want tea.",
+        "I don’t want coffee."
+      ],
+      "I want coffee.",
+      "practice"
+    ],
+    [
+      "listen.no-coffee",
+      "我不想喝咖啡。",
+      "wǒ bù xiǎng hē kā fēi",
+      [
+        "I don’t want coffee.",
+        "I want coffee.",
+        "I don’t want water."
+      ],
+      "I don’t want coffee.",
+      "practice"
+    ],
+    [
+      "listen.want-coffee",
+      "你想喝咖啡吗？",
+      "nǐ xiǎng hē kā fēi ma",
+      [
+        "Do you want coffee?",
+        "Do you want tea?",
+        "Where is the coffee?"
+      ],
+      "Do you want coffee?",
+      "practice"
+    ],
+    [
+      "listen.identity",
+      "他是老师。",
+      "tā shì lǎo shī",
+      [
+        "That person is a teacher.",
+        "That person is a student.",
+        "That person is not a teacher."
+      ],
+      "That person is a teacher.",
+      "practice"
+    ],
+    [
+      "listen.no-ticket",
+      "我没有票。",
+      "wǒ méi yǒu piào",
+      [
+        "I don’t have a ticket.",
+        "I have a ticket.",
+        "I don’t have a book."
+      ],
+      "I don’t have a ticket.",
+      "practice"
+    ],
+    [
+      "listen.doctor",
+      "医生在哪里？",
+      "yī shēng zài nǎ lǐ",
+      [
+        "Where is the doctor?",
+        "Where is the teacher?",
+        "Is he a doctor?"
+      ],
+      "Where is the doctor?",
+      "practice"
+    ],
+    [
+      "listen.movies",
+      "我喜欢电影。",
+      "wǒ xǐ huan diàn yǐng",
+      [
+        "I like movies.",
+        "I like music.",
+        "I don’t like movies."
+      ],
+      "I like movies.",
+      "practice"
+    ],
+    [
+      "listen.school-tomorrow",
+      "我明天去学校。",
+      "wǒ míng tiān qù xué xiào",
+      [
+        "I’m going to school tomorrow.",
+        "I’m going to school today.",
+        "I’m going to the shop tomorrow."
+      ],
+      "I’m going to school tomorrow.",
+      "practice"
+    ],
+    [
+      "listen.phone-price",
+      "手机多少钱？",
+      "shǒu jī duō shao qián",
+      [
+        "How much is the phone?",
+        "Where is the phone?",
+        "How much is the book?"
+      ],
+      "How much is the phone?",
+      "practice"
+    ],
+    [
+      "listen.permission",
+      "我可以喝茶吗？",
+      "wǒ kě yǐ hē chá ma",
+      [
+        "May I drink tea?",
+        "May I drink water?",
+        "Do you like tea?"
+      ],
+      "May I drink tea?",
+      "practice"
+    ],
+    [
+      "listen.movie-now",
+      "我正在看电影。",
+      "wǒ zhèng zài kàn diàn yǐng",
+      [
+        "I’m watching a movie right now.",
+        "I’m reading a book right now.",
+        "I watched a movie yesterday."
+      ],
+      "I’m watching a movie right now.",
+      "practice"
+    ],
+    [
+      "listen.no-coffee-past",
+      "我没喝咖啡。",
+      "wǒ méi hē kā fēi",
+      [
+        "I didn’t drink coffee.",
+        "I didn’t drink tea.",
+        "I don’t want coffee."
+      ],
+      "I didn’t drink coffee.",
+      "practice"
+    ],
+    [
+      "closure.first-greeting.1",
+      "你好，我叫小明。",
+      "nǐ hǎo, wǒ jiào xiǎo míng",
+      [
+        "Hello, my name is Xiaoming.",
+        "Goodbye, my name is Xiaoming.",
+        "Hello, I am a teacher."
+      ],
+      "Hello, my name is Xiaoming.",
+      "practice"
+    ],
+    [
+      "closure.first-greeting.2",
+      "谢谢你帮我。",
+      "xiè xie nǐ bāng wǒ",
+      [
+        "Please help me.",
+        "Thank you for helping me.",
+        "Sorry I cannot help you."
+      ],
+      "Thank you for helping me.",
+      "practice"
+    ],
+    [
+      "closure.first-greeting.3",
+      "再见，明天见。",
+      "zài jiàn, míng tiān jiàn",
+      [
+        "Hello, see you today.",
+        "Thank you, see you tonight.",
+        "Goodbye, see you tomorrow."
+      ],
+      "Goodbye, see you tomorrow.",
+      "practice"
+    ],
+    [
+      "closure.first-people.1",
+      "我今天很忙。",
+      "wǒ jīn tiān hěn máng",
+      [
+        "I am very busy today.",
+        "You are very busy today.",
+        "I am very tired today."
+      ],
+      "I am very busy today.",
+      "practice"
+    ],
+    [
+      "closure.first-people.2",
+      "你想喝茶吗？",
+      "nǐ xiǎng hē chá ma",
+      [
+        "Would I like tea?",
+        "Would you like tea?",
+        "Would you like coffee?"
+      ],
+      "Would you like tea?",
+      "practice"
+    ],
+    [
+      "closure.first-people.3",
+      "他在学校学习。",
+      "tā zài xué xiào xué xí",
+      [
+        "They are working at school.",
+        "We are studying at school.",
+        "They (one person) are studying at school."
+      ],
+      "They (one person) are studying at school.",
+      "practice"
+    ],
+    [
+      "closure.more-people.1",
+      "我跟朋友一起吃饭。",
+      "wǒ gēn péng you yì qǐ chī fàn",
+      [
+        "I eat with a friend.",
+        "I eat with my family.",
+        "I study with a friend."
+      ],
+      "I eat with a friend.",
+      "practice"
+    ],
+    [
+      "closure.more-people.2",
+      "她是我的同学。",
+      "tā shì wǒ de tóng xué",
+      [
+        "She is my teacher.",
+        "She is my classmate.",
+        "She is my older sister."
+      ],
+      "She is my classmate.",
+      "practice"
+    ],
+    [
+      "closure.more-people.3",
+      "我和家人住在北京。",
+      "wǒ hé jiā rén zhù zài běi jīng",
+      [
+        "I live in Beijing with a friend.",
+        "I live in Shanghai with my family.",
+        "I live in Beijing with my family."
+      ],
+      "I live in Beijing with my family.",
+      "practice"
+    ],
+    [
+      "closure.personal-details.1",
+      "我妈妈在家做饭。",
+      "wǒ mā ma zài jiā zuò fàn",
+      [
+        "My mother is cooking at home.",
+        "My father is cooking at home.",
+        "My mother is working at home."
+      ],
+      "My mother is cooking at home.",
+      "practice"
+    ],
+    [
+      "closure.personal-details.2",
+      "哥哥今天不上班。",
+      "gē ge jīn tiān bù shàng bān",
+      [
+        "My younger brother is not working today.",
+        "My older brother is not working today.",
+        "My older brother is working today."
+      ],
+      "My older brother is not working today.",
+      "practice"
+    ],
+    [
+      "closure.personal-details.3",
+      "妹妹喜欢喝牛奶。",
+      "mèi mei xǐ huan hē niú nǎi",
+      [
+        "My older sister likes drinking milk.",
+        "My younger sister likes drinking tea.",
+        "My younger sister likes drinking milk."
+      ],
+      "My younger sister likes drinking milk.",
+      "practice"
+    ],
+    [
+      "closure.menu.1",
+      "我想吃面包。",
+      "wǒ xiǎng chī miàn bāo",
+      [
+        "I want to eat bread.",
+        "I want to eat eggs.",
+        "I want to drink milk."
+      ],
+      "I want to eat bread.",
+      "practice"
+    ],
+    [
+      "closure.menu.2",
+      "今天早上我吃鸡蛋。",
+      "jīn tiān zǎo shang wǒ chī jī dàn",
+      [
+        "I eat bread this morning.",
+        "I eat eggs this morning.",
+        "I eat eggs this evening."
+      ],
+      "I eat eggs this morning.",
+      "practice"
+    ],
+    [
+      "closure.menu.3",
+      "请给我一杯果汁。",
+      "qǐng gěi wǒ yì bēi guǒ zhī",
+      [
+        "Please give me a glass of milk.",
+        "Please give me a glass of water.",
+        "Please give me a glass of juice."
+      ],
+      "Please give me a glass of juice.",
+      "practice"
+    ],
+    [
+      "closure.food-needs.1",
+      "我饿了，想吃饭。",
+      "wǒ è le, xiǎng chī fàn",
+      [
+        "I'm hungry and want to eat.",
+        "I'm thirsty and want to drink.",
+        "I'm tired and want to sleep."
+      ],
+      "I'm hungry and want to eat.",
+      "practice"
+    ],
+    [
+      "closure.food-needs.2",
+      "他很渴，想喝水。",
+      "tā hěn kě, xiǎng hē shuǐ",
+      [
+        "He is hungry and wants food.",
+        "He is thirsty and wants water.",
+        "He is thirsty and wants tea."
+      ],
+      "He is thirsty and wants water.",
+      "practice"
+    ],
+    [
+      "closure.food-needs.3",
+      "这杯茶太热了。",
+      "zhè bēi chá tài rè le",
+      [
+        "This cup of tea is too cold.",
+        "This cup of coffee is too hot.",
+        "This cup of tea is too hot."
+      ],
+      "This cup of tea is too hot.",
+      "practice"
+    ],
+    [
+      "closure.routine.1",
+      "我每天七点起床。",
+      "wǒ měi tiān qī diǎn qǐ chuáng",
+      [
+        "I get up at seven every day.",
+        "I go to sleep at seven every day.",
+        "I get up at eight every day."
+      ],
+      "I get up at seven every day.",
+      "practice"
+    ],
+    [
+      "closure.routine.2",
+      "他上午在公司工作。",
+      "tā shàng wǔ zài gōng sī gōng zuò",
+      [
+        "He works at home in the morning.",
+        "He works at the company in the morning.",
+        "He works at the company in the afternoon."
+      ],
+      "He works at the company in the morning.",
+      "practice"
+    ],
+    [
+      "closure.routine.3",
+      "我晚上想在家休息。",
+      "wǒ wǎn shang xiǎng zài jiā xiū xi",
+      [
+        "I want to study at home this evening.",
+        "I want to rest at home this morning.",
+        "I want to rest at home this evening."
+      ],
+      "I want to rest at home this evening.",
+      "practice"
+    ],
+    [
+      "closure.directions.1",
+      "银行在酒店旁边。",
+      "yín háng zài jiǔ diàn páng biān",
+      [
+        "The bank is beside the hotel.",
+        "The bank is inside the hotel.",
+        "The hospital is beside the hotel."
+      ],
+      "The bank is beside the hotel.",
+      "practice"
+    ],
+    [
+      "closure.directions.2",
+      "车站就在前面。",
+      "chē zhàn jiù zài qián miàn",
+      [
+        "The station is behind us.",
+        "The station is just ahead.",
+        "The school is just ahead."
+      ],
+      "The station is just ahead.",
+      "practice"
+    ],
+    [
+      "closure.directions.3",
+      "我在门外面等你。",
+      "wǒ zài mén wài miàn děng nǐ",
+      [
+        "I'm waiting for you inside the door.",
+        "I'm waiting for you beside the bank.",
+        "I'm waiting for you outside the door."
+      ],
+      "I'm waiting for you outside the door.",
+      "practice"
+    ]
+  ],
+  "contours": [
+    {
+      "id": "1",
+      "label": "High / level",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2",
+      "label": "Rising",
+      "values": [
+        -3,
+        -3,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "3",
+      "label": "Low / dipping (isolated example)",
+      "values": [
+        1,
+        0,
+        -1,
+        -2,
+        -3,
+        -3,
+        -3,
+        -2,
+        -1,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "4",
+      "label": "Falling",
+      "values": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        -1,
+        -2,
+        -3,
+        -4,
+        -5
+      ]
+    }
+  ],
+  "strokeGuides": {
+    "一": [
+      [
+        [
+          20,
+          51
+        ],
+        [
+          80,
+          49
+        ]
+      ]
+    ],
+    "二": [
+      [
+        [
+          29,
+          33
+        ],
+        [
+          72,
+          33
+        ]
+      ],
+      [
+        [
+          15,
+          73
+        ],
+        [
+          85,
+          73
+        ]
+      ]
+    ],
+    "三": [
+      [
+        [
+          25,
+          22
+        ],
+        [
+          75,
+          22
+        ]
+      ],
+      [
+        [
+          32,
+          49
+        ],
+        [
+          68,
+          49
+        ]
+      ],
+      [
+        [
+          15,
+          80
+        ],
+        [
+          85,
+          80
+        ]
+      ]
+    ],
+    "人": [
+      [
+        [
+          53,
+          17
+        ],
+        [
+          48,
+          44
+        ],
+        [
+          34,
+          66
+        ],
+        [
+          15,
+          85
+        ]
+      ],
+      [
+        [
+          51,
+          39
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          85,
+          85
+        ]
+      ]
+    ],
+    "口": [
+      [
+        [
+          25,
+          23
+        ],
+        [
+          25,
+          77
+        ]
+      ],
+      [
+        [
+          25,
+          23
+        ],
+        [
+          76,
+          23
+        ],
+        [
+          76,
+          77
+        ]
+      ],
+      [
+        [
+          25,
+          77
+        ],
+        [
+          76,
+          77
+        ]
+      ]
+    ],
+    "日": [
+      [
+        [
+          29,
+          15
+        ],
+        [
+          29,
+          86
+        ]
+      ],
+      [
+        [
+          29,
+          15
+        ],
+        [
+          73,
+          15
+        ],
+        [
+          73,
+          86
+        ]
+      ],
+      [
+        [
+          29,
+          49
+        ],
+        [
+          73,
+          49
+        ]
+      ],
+      [
+        [
+          29,
+          86
+        ],
+        [
+          73,
+          86
+        ]
+      ]
+    ],
+    "木": [
+      [
+        [
+          15,
+          33
+        ],
+        [
+          85,
+          33
+        ]
+      ],
+      [
+        [
+          50,
+          12
+        ],
+        [
+          50,
+          88
+        ]
+      ],
+      [
+        [
+          49,
+          36
+        ],
+        [
+          35,
+          61
+        ],
+        [
+          15,
+          78
+        ]
+      ],
+      [
+        [
+          51,
+          37
+        ],
+        [
+          66,
+          62
+        ],
+        [
+          86,
+          79
+        ]
+      ]
+    ],
+    "大": [
+      [
+        [
+          17,
+          35
+        ],
+        [
+          83,
+          35
+        ]
+      ],
+      [
+        [
+          51,
+          14
+        ],
+        [
+          49,
+          45
+        ],
+        [
+          36,
+          65
+        ],
+        [
+          13,
+          86
+        ]
+      ],
+      [
+        [
+          51,
+          47
+        ],
+        [
+          66,
+          69
+        ],
+        [
+          87,
+          86
+        ]
+      ]
+    ],
+    "土": [
+      [
+        [
+          27,
+          34
+        ],
+        [
+          73,
+          34
+        ]
+      ],
+      [
+        [
+          50,
+          15
+        ],
+        [
+          50,
+          79
+        ]
+      ],
+      [
+        [
+          15,
+          79
+        ],
+        [
+          85,
+          79
+        ]
+      ]
+    ],
+    "中": [
+      [
+        [
+          25,
+          30
+        ],
+        [
+          25,
+          70
+        ]
+      ],
+      [
+        [
+          25,
+          30
+        ],
+        [
+          75,
+          30
+        ],
+        [
+          75,
+          70
+        ]
+      ],
+      [
+        [
+          25,
+          70
+        ],
+        [
+          75,
+          70
+        ]
+      ],
+      [
+        [
+          50,
+          10
+        ],
+        [
+          50,
+          90
+        ]
+      ]
+    ]
+  },
+  "contextExamples": [
+    {
+      "citation": "nǐ hǎo",
+      "surface": "ní hǎo",
+      "syllables": [
+        {
+          "tone": 3
+        },
+        {
+          "tone": 3
+        }
+      ]
+    },
+    {
+      "citation": "bù shì",
+      "surface": "bú shì",
+      "syllables": [
+        {
+          "tone": 4,
+          "role": "bu-negation"
+        },
+        {
+          "tone": 4
+        }
+      ]
+    },
+    {
+      "citation": "yī gè",
+      "surface": "yí gè",
+      "syllables": [
+        {
+          "tone": 1,
+          "role": "yi-numeral"
+        },
+        {
+          "tone": 4
+        }
+      ]
+    },
+    {
+      "citation": "yī běn",
+      "surface": "yì běn",
+      "syllables": [
+        {
+          "tone": 1,
+          "role": "yi-numeral"
+        },
+        {
+          "tone": 3
+        }
+      ]
+    }
+  ],
+  "relatedCompetencies": {
+    "listen.coffee": "desire.production",
+    "listen.no-coffee": "negation.production",
+    "listen.want-coffee": "question.production",
+    "listen.identity": "grammar.identity.writing",
+    "listen.no-ticket": "grammar.negative-possession.writing",
+    "listen.doctor": "grammar.location-question.writing",
+    "listen.movies": "grammar.like.writing",
+    "listen.phone-price": "grammar.price.writing",
+    "listen.permission": "grammar.permission.writing",
+    "listen.movie-now": "grammar.progressive.writing",
+    "listen.no-coffee-past": "grammar.negative-past.writing",
+    "listen.tea": "desire.production",
+    "listen.name": "grammar.name.writing",
+    "listen.home": "grammar.location.writing",
+    "listen.price": "grammar.price.writing",
+    "listen.school-tomorrow": "grammar.time-before-verb.writing",
+    "closure.first-greeting.1": "hello.recognition",
+    "closure.first-greeting.2": "lex.8c22-8c22.recall",
+    "closure.first-greeting.3": "lex.518d-89c1.recall",
+    "closure.first-people.1": "i.recall",
+    "closure.first-people.2": "you.recall",
+    "closure.first-people.3": "lex.4ed6.recall",
+    "closure.more-people.1": "lex.670b-53cb.recall",
+    "closure.more-people.2": "lex.540c-5b66.recall",
+    "closure.more-people.3": "lex.5bb6-4eba.recall",
+    "closure.personal-details.1": "lex.5988-5988.recall",
+    "closure.personal-details.2": "lex.54e5-54e5.recall",
+    "closure.personal-details.3": "lex.59b9-59b9.recall",
+    "closure.menu.1": "lex.9762-5305.recall",
+    "closure.menu.2": "lex.9e21-86cb.recall",
+    "closure.menu.3": "lex.679c-6c41.recall",
+    "closure.food-needs.1": "lex.997f.recall",
+    "closure.food-needs.2": "lex.6e34.recall",
+    "closure.food-needs.3": "lex.70ed.recall",
+    "closure.routine.1": "lex.8d77-5e8a.recall",
+    "closure.routine.2": "lex.5de5-4f5c.recall",
+    "closure.routine.3": "lex.4f11-606f.recall",
+    "closure.directions.1": "lex.65c1-8fb9.recall",
+    "closure.directions.2": "lex.524d-9762.recall",
+    "closure.directions.3": "lex.5916-9762.recall"
+  }
+}

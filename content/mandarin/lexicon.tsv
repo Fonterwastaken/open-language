@@ -1,0 +1,319 @@
+# group|hanzi|pinyin|English gloss|alternate English cue
+people|他|tā|he|male third-person pronoun
+people|她|tā|she|female third-person pronoun (Hanzi distinguishes it from 他)
+people|我们|wǒ men|we|I and other people
+people|你们|nǐ men|you (plural)|the people I am addressing
+people|他们|tā men|they|male or mixed group (third person plural)
+people|人|rén|person|human being
+people|朋友|péng you|friend|a person you are friends with
+people|同学|tóng xué|classmate|someone in your class
+people|老师|lǎo shī|teacher|a person who teaches
+people|学生|xué sheng|student|a person who studies at school
+people|妈妈|mā ma|mom|mother (informal)
+people|爸爸|bà ba|dad|father (informal)
+people|哥哥|gē ge|older brother|brother older than you
+people|姐姐|jiě jie|older sister|sister older than you
+people|弟弟|dì di|younger brother|brother younger than you
+people|妹妹|mèi mei|younger sister|sister younger than you
+people|孩子|hái zi|child|a young person (child)
+people|名字|míng zi|name|what a person is called
+people|医生|yī shēng|doctor|medical doctor
+people|客人|kè rén|guest|a visitor or guest
+people|中国人|zhōng guó rén|Chinese person|a person from China
+people|家人|jiā rén|family members|members of one's family
+social|谢谢|xiè xie|thank you|express gratitude
+social|再见|zài jiàn|goodbye|say goodbye when leaving
+social|请|qǐng|please|polite request marker
+social|对不起|duì bu qǐ|sorry|apologize to someone
+social|没关系|méi guān xi|it's okay|reply to an apology
+social|不客气|bù kè qi|you're welcome|reply to thanks
+social|早上好|zǎo shang hǎo|good morning|morning greeting
+social|晚上好|wǎn shang hǎo|good evening|evening greeting
+social|认识|rèn shi|to know (a person)|be acquainted with someone
+social|欢迎|huān yíng|welcome|greet someone arriving
+social|叫|jiào|to be called|have a particular name
+social|姓|xìng|to have the surname|state a family name
+social|高兴|gāo xìng|happy|pleased or glad
+social|问题|wèn tí|question / problem|something to ask or solve
+numbers|零|líng|zero|the number 0
+numbers|一|yī|one|the number 1
+numbers|二|èr|two|the number 2
+numbers|三|sān|three|the number 3
+numbers|四|sì|four|the number 4
+numbers|五|wǔ|five|the number 5
+numbers|六|liù|six|the number 6
+numbers|七|qī|seven|the number 7
+numbers|八|bā|eight|the number 8
+numbers|九|jiǔ|nine|the number 9
+numbers|十|shí|ten|the number 10
+numbers|百|bǎi|hundred|the unit 100
+numbers|千|qiān|thousand|the unit 1000
+numbers|万|wàn|ten thousand|the unit 10000
+numbers|两|liǎng|two (before classifiers)|the numeral before a measure word for 2
+numbers|个|gè|general classifier|the common measure word for people and objects
+numbers|本|běn|classifier for books|measure word for bound volumes
+numbers|杯|bēi|cup / classifier for cups|measure word for a cup of liquid
+numbers|张|zhāng|classifier for flat objects|measure word for a sheet or ticket
+numbers|块|kuài|piece / colloquial yuan|colloquial unit of Chinese currency
+numbers|元|yuán|yuan|standard Chinese currency unit
+numbers|岁|suì|years of age|unit for someone's age
+numbers|次|cì|occurrence / time|classifier for number of occasions
+food|米饭|mǐ fàn|cooked rice|rice served as a meal
+food|面条|miàn tiáo|noodles|long strands of cooked dough
+food|面包|miàn bāo|bread|baked bread
+food|鸡蛋|jī dàn|egg|a chicken egg
+food|牛奶|niú nǎi|milk|cow's milk
+food|咖啡|kā fēi|coffee|a drink made from roasted coffee beans
+food|果汁|guǒ zhī|fruit juice|juice made from fruit
+food|苹果|píng guǒ|apple|the fruit apple
+food|香蕉|xiāng jiāo|banana|a yellow curved fruit
+food|水果|shuǐ guǒ|fruit|fruit in general
+food|菜|cài|dish / vegetables|a prepared dish or vegetables
+food|肉|ròu|meat|animal flesh as food
+food|鸡肉|jī ròu|chicken meat|chicken as food
+food|牛肉|niú ròu|beef|meat from cattle
+food|鱼|yú|fish|fish as an animal or food
+food|汤|tāng|soup|a liquid dish
+food|饺子|jiǎo zi|dumplings|Chinese filled dumplings
+food|包子|bāo zi|steamed buns|filled steamed buns
+food|糖|táng|sugar / candy|sweet sugar or sweets
+food|盐|yán|salt|seasoning made of salt
+food|饭|fàn|meal / cooked rice|a meal or cooked rice
+food|早餐|zǎo cān|breakfast|the morning meal
+food|午饭|wǔ fàn|lunch|the midday meal
+food|晚饭|wǎn fàn|dinner|the evening meal
+food|菜单|cài dān|menu|list of dishes in a restaurant
+food|好吃|hǎo chī|delicious (food)|tastes good to eat
+food|好喝|hǎo hē|tasty (drink)|tastes good to drink
+food|辣|là|spicy|hot with chili
+food|甜|tián|sweet|having a sugary taste
+food|饿|è|hungry|needing food
+food|渴|kě|thirsty|needing a drink
+places|家|jiā|home|where one lives with family
+places|学校|xué xiào|school|place where students learn
+places|大学|dà xué|university|higher education institution
+places|医院|yī yuàn|hospital|place for medical care
+places|商店|shāng diàn|shop|a store selling goods
+places|超市|chāo shì|supermarket|large grocery store
+places|饭店|fàn diàn|restaurant|place to eat a meal
+places|咖啡店|kā fēi diàn|café|shop serving coffee
+places|银行|yín háng|bank|financial institution
+places|机场|jī chǎng|airport|place where planes depart
+places|车站|chē zhàn|station|transport station
+places|地铁站|dì tiě zhàn|subway station|metro station
+places|厕所|cè suǒ|toilet / restroom|place to use the bathroom
+places|公园|gōng yuán|park|public green space
+places|图书馆|tú shū guǎn|library|place to borrow or read books
+places|办公室|bàn gōng shì|office|room for office work
+places|房间|fáng jiān|room|an enclosed room in a building
+places|门|mén|door|an entrance that opens
+places|桌子|zhuō zi|table|furniture with a flat top
+places|椅子|yǐ zi|chair|seat with a back
+places|城市|chéng shì|city|large urban area
+places|中国|zhōng guó|China|the country China
+places|北京|běi jīng|Beijing|the capital of China
+places|上海|shàng hǎi|Shanghai|the Chinese city Shanghai
+places|这里|zhè lǐ|here|this place
+places|那里|nà lǐ|there|that place
+places|哪里|nǎ lǐ|where|ask about a place
+places|里面|lǐ miàn|inside|the interior of something
+places|外面|wài miàn|outside|the exterior of something
+places|旁边|páng biān|beside|next to something
+places|前面|qián miàn|in front|the front side
+places|后面|hòu miàn|behind|the back side
+places|左边|zuǒ biān|left side|side to one's left
+places|右边|yòu biān|right side|side to one's right
+places|路|lù|road / way|a road or route
+travel|车|chē|vehicle|a wheeled vehicle
+travel|汽车|qì chē|car|motor car
+travel|出租车|chū zū chē|taxi|a cab
+travel|公交车|gōng jiāo chē|public bus|city bus
+travel|地铁|dì tiě|subway|urban metro train
+travel|火车|huǒ chē|train|railway train
+travel|飞机|fēi jī|airplane|a flying passenger vehicle
+travel|自行车|zì xíng chē|bicycle|a pedal bike
+travel|票|piào|ticket|document for admission or travel
+travel|护照|hù zhào|passport|international travel identity document
+travel|行李|xíng li|luggage|bags taken on a trip
+travel|地图|dì tú|map|diagram of places and roads
+travel|手机|shǒu jī|mobile phone|cellphone
+travel|钱|qián|money|cash or funds
+travel|价格|jià gé|price|cost of a product
+travel|贵|guì|expensive|costing a lot
+travel|便宜|pián yi|cheap|costing little
+travel|远|yuǎn|far|a long distance away
+travel|近|jìn|near|a short distance away
+travel|快|kuài|fast|moving quickly
+travel|慢|màn|slow|not moving quickly
+travel|方向|fāng xiàng|direction|the way something points
+travel|旅行|lǚ xíng|travel|go on a journey
+travel|酒店|jiǔ diàn|hotel|commercial accommodation
+travel|电梯|diàn tī|elevator|lift between floors
+time|今天|jīn tiān|today|the current day
+time|明天|míng tiān|tomorrow|the day after today
+time|昨天|zuó tiān|yesterday|the day before today
+time|现在|xiàn zài|now|the present moment
+time|时候|shí hou|time / moment|a point or period in time
+time|早上|zǎo shang|early morning|the early part of the day
+time|上午|shàng wǔ|morning (before noon)|the hours before midday
+time|中午|zhōng wǔ|noon|midday
+time|下午|xià wǔ|afternoon|hours after midday
+time|晚上|wǎn shang|evening|late part of the day
+time|星期|xīng qī|week|a period of seven days
+time|星期一|xīng qī yī|Monday|first weekday
+time|星期二|xīng qī èr|Tuesday|second weekday
+time|星期三|xīng qī sān|Wednesday|third weekday
+time|星期四|xīng qī sì|Thursday|fourth weekday
+time|星期五|xīng qī wǔ|Friday|fifth weekday
+time|星期六|xīng qī liù|Saturday|sixth day in the Monday-based week
+time|星期天|xīng qī tiān|Sunday|last day in the Monday-based week
+time|月|yuè|month / moon|calendar month or moon
+time|年|nián|year|calendar year
+time|天|tiān|day / sky|unit of days or sky
+time|号|hào|day of month / number|date marker in everyday speech
+time|点|diǎn|o'clock / point|hour marker when telling time
+time|分钟|fēn zhōng|minute|sixty seconds
+time|小时|xiǎo shí|hour|sixty minutes
+time|半|bàn|half|one of two equal parts
+time|以前|yǐ qián|before / formerly|at an earlier time
+time|以后|yǐ hòu|after / later|at a subsequent time
+time|每天|měi tiān|every day|each day
+time|生日|shēng rì|birthday|anniversary of one's birth
+actions|是|shì|to be (identity)|link subject to a noun identity
+actions|有|yǒu|to have / there is|possess or exist
+actions|在|zài|to be at|be located somewhere
+actions|去|qù|to go|move away to a place
+actions|来|lái|to come|move toward a place or speaker
+actions|吃|chī|to eat|consume food
+actions|买|mǎi|to buy|purchase something
+actions|卖|mài|to sell|exchange goods for money
+actions|看|kàn|to look / watch|look at or watch something
+actions|听|tīng|to listen|listen to a sound
+actions|说|shuō|to speak / say|say something aloud
+actions|读|dú|to read|read text aloud or silently
+actions|写|xiě|to write|produce written text
+actions|学|xué|to learn / study|acquire knowledge
+actions|学习|xué xí|to study|engage in learning
+actions|工作|gōng zuò|to work / work|do one's job
+actions|做|zuò|to do / make|perform or make something
+actions|住|zhù|to live / stay|reside somewhere
+actions|坐|zuò|to sit / take transport|sit down or ride a vehicle
+actions|走|zǒu|to walk / leave|move on foot or depart
+actions|跑|pǎo|to run|move quickly on foot
+actions|开|kāi|to open / drive|open something or drive
+actions|关|guān|to close / turn off|shut something or switch it off
+actions|等|děng|to wait|stay until something happens
+actions|找|zhǎo|to look for|search for something
+actions|问|wèn|to ask|pose a question
+actions|回答|huí dá|to answer|respond to a question
+actions|知道|zhī dào|to know (a fact)|be aware of information
+actions|懂|dǒng|to understand|comprehend something
+actions|喜欢|xǐ huan|to like|feel fond of something
+actions|爱|ài|to love|feel love for someone or something
+actions|需要|xū yào|to need|require something
+actions|要|yào|to want / need|express wanting or necessity
+actions|会|huì|can (learned skill)|know how to do something
+actions|能|néng|can (ability / circumstances)|be able to do something
+actions|可以|kě yǐ|may / can|have permission to do something
+actions|给|gěi|to give|hand something to someone
+actions|拿|ná|to take / hold|take or hold in one's hand
+actions|用|yòng|to use|make use of something
+actions|带|dài|to bring / carry|carry something along
+actions|睡觉|shuì jiào|to sleep|go to sleep
+actions|起床|qǐ chuáng|to get up|get out of bed
+actions|休息|xiū xi|to rest|take a break
+actions|玩|wán|to play / have fun|engage in recreation
+actions|帮助|bāng zhù|to help|provide assistance
+actions|开始|kāi shǐ|to begin|start an activity
+actions|结束|jié shù|to finish / end|bring something to an end
+actions|回来|huí lái|to come back|return toward here
+actions|回去|huí qù|to go back|return away from here
+actions|进|jìn|to enter|go inside
+actions|出|chū|to exit / go out|move out of a place
+actions|送|sòng|to give / deliver / see off|deliver or present something
+qualities|好|hǎo|good|of good quality
+qualities|大|dà|big|large in size
+qualities|小|xiǎo|small|little in size
+qualities|多|duō|many / much|a large quantity
+qualities|少|shǎo|few / little|a small quantity
+qualities|长|cháng|long|extended in length
+qualities|短|duǎn|short|not long in length
+qualities|高|gāo|tall / high|having great height
+qualities|低|dī|low|not high
+qualities|热|rè|hot|high in temperature
+qualities|冷|lěng|cold|low in temperature
+qualities|新|xīn|new|recently made or acquired
+qualities|旧|jiù|old / used|not new (objects)
+qualities|忙|máng|busy|occupied with activities
+qualities|累|lèi|tired|feeling fatigued
+qualities|难|nán|difficult|hard to accomplish
+qualities|容易|róng yì|easy|not difficult
+qualities|漂亮|piào liang|pretty|attractive in appearance
+qualities|重要|zhòng yào|important|having great significance
+qualities|一样|yī yàng|same|not different
+qualities|不一样|bù yī yàng|different|not the same
+qualities|有意思|yǒu yì si|interesting|engaging or interesting
+qualities|舒服|shū fu|comfortable|feeling at ease
+qualities|干净|gān jìng|clean|free of dirt
+qualities|安静|ān jìng|quiet|not noisy
+function|这|zhè|this|proximal demonstrative
+function|那|nà|that|distal demonstrative
+function|哪|nǎ|which|ask which one
+function|什么|shén me|what|ask about a thing
+function|谁|shéi|who|ask about a person
+function|怎么|zěn me|how|ask about a manner
+function|为什么|wèi shén me|why|ask for a reason
+function|多少|duō shao|how much / how many|ask about an amount
+function|几|jǐ|how many (small number)|ask for a small number
+function|很|hěn|very|degree adverb before an adjective
+function|太|tài|too / extremely|degree adverb in 太…了
+function|也|yě|also|indicate inclusion of another subject or action
+function|都|dōu|all / both|apply to all members
+function|只|zhǐ|only|restrict to one thing (adverb)
+function|还|hái|still / also|indicate continuation or addition
+function|已经|yǐ jīng|already|indicate something already happened
+function|正在|zhèng zài|currently doing|mark ongoing action
+function|和|hé|and / with|join nouns or noun phrases
+function|但是|dàn shì|but|introduce contrast
+function|因为|yīn wèi|because|introduce a reason
+function|所以|suǒ yǐ|so / therefore|introduce a consequence
+function|如果|rú guǒ|if|introduce a condition
+function|就|jiù|then / as early as|mark consequence or early occurrence
+function|的|de|attributive particle|particle connecting a modifier to a noun
+function|了|le|aspect / change particle|particle marking completion or a new situation
+function|过|guo|experiential aspect particle|mark having done something before
+function|着|zhe|durative aspect particle|mark an ongoing state
+function|没|méi|not have / did not|negate possession or completed action
+function|别|bié|don't (imperative)|negative command marker
+function|比|bǐ|compared with|comparative marker
+function|最|zuì|most|superlative degree adverb
+function|更|gèng|even more|comparative degree adverb
+function|一起|yī qǐ|together|do something jointly
+function|可能|kě néng|possibly / possible|express possibility
+objects|书|shū|book|a volume to read
+objects|字|zì|written character|a written symbol
+objects|汉字|hàn zì|Chinese character|a character of Chinese writing
+objects|汉语|hàn yǔ|Chinese language|Chinese as a language
+objects|中文|zhōng wén|Chinese (language)|Chinese language in general
+objects|英语|yīng yǔ|English language|English as a language
+objects|电脑|diàn nǎo|computer|electronic computing device
+objects|电视|diàn shì|television|a TV set or television
+objects|电影|diàn yǐng|movie|a film
+objects|音乐|yīn yuè|music|organized musical sound
+objects|衣服|yī fu|clothes|items of clothing
+objects|鞋|xié|shoes|footwear
+objects|包|bāo|bag|a container carried by hand or shoulder
+objects|雨|yǔ|rain|water falling from clouds
+objects|雪|xuě|snow|frozen precipitation
+objects|天气|tiān qì|weather|conditions of the atmosphere
+objects|颜色|yán sè|color|visual hue
+objects|红色|hóng sè|red|the color red
+objects|白色|bái sè|white|the color white
+objects|黑色|hēi sè|black|the color black
+objects|狗|gǒu|dog|the animal dog
+objects|猫|māo|cat|the animal cat
+objects|药|yào|medicine|a medicinal drug
+objects|身体|shēn tǐ|body / health|physical body or health
+objects|眼睛|yǎn jing|eyes|organs of sight
+objects|手|shǒu|hand|part of the body at the end of the arm
+objects|照片|zhào piàn|photograph|a photo
