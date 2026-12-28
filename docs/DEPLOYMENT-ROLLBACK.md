@@ -84,6 +84,21 @@ npm run verify:release   # where the full static build is available
 - **After any rollback:** verify `/health`, `/progress`, queue counts, and one
   read-only learner path before reopening registration/contributions.
 
+## If Pages production looks stale (check first)
+
+`GET https://openlang.app/deployment.json` stamps the revision of the live
+deployment. If it does not match current `main` HEAD, production is serving an
+old deployment — this happened on 2026-12-28 (live revision stuck at the
+PR #23 merge while #26/#27/#28 landed). Diagnose in the Cloudflare Pages
+dashboard: latest production build for branch `main`, its log tail, build
+command and output directory (`public-beta`). The **Static build check**
+GitHub workflow runs the identical `npm run build:static && npm run
+verify:release` pipeline on GitHub runners; if that is green while Pages is
+red, the cause is dashboard configuration/environment, not the code. The
+build also downloads the pinned audio snapshot
+(`content/mandarin/open-audio-lock.json` origin) — confirm that origin still
+serves the locked revision.
+
 ## Remaining operator-only blockers
 
 These cannot be completed from the sandbox (no Cloudflare credentials there)
