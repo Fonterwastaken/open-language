@@ -1,5 +1,7 @@
 # Public repositories: monorepo status and transition contract
 
+**2026-12-28 release update:** [open-language-public](https://github.com/Fonterwastaken/open-language-public) is the clean public release and contributor entry point. The original OSS tree remains the audited snapshot source; the historical consolidation contract below is preserved for traceability.
+
 Open Language is consolidating into one canonical public monorepo — this
 repo — per [MONOREPO-MIGRATION.md](MONOREPO-MIGRATION.md) (2026-12-27).
 `open-language-core` is the transition reference for the 26 formerly-shared

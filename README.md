@@ -254,7 +254,8 @@ contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md). Run
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| **`open-language-oss` (this repo)** | public | Canonical monorepo: engine packages, learner experience, pack SDK, content factory, contributor app, language fixtures, provenance gates |
+| **`open-language-public` (this repo)** | public | Clean public release and contributor entry point: engine packages, learner experience, pack SDK, content factory, contributor app, language fixtures, provenance gates |
+| `open-language-oss` | public (historical) | Audited snapshot source; previous history is not part of this release |
 | [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval |
 | `open-language` | private / inaccessible here | Historical application, curriculum/audio, and deployment reference; not accessed or verified |
 

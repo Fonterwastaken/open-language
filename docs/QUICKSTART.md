@@ -13,9 +13,8 @@ mobile is excluded; see [MOBILE-EXCLUSION.md](MOBILE-EXCLUSION.md).
 ## Install and run the deterministic gates
 
 ```sh
-git clone https://github.com/Fonterwastaken/open-language-oss.git
-cd open-language-oss
-git checkout arena/685a5f08-open-language-oss
+git clone https://github.com/Fonterwastaken/open-language-public.git
+cd open-language-public
 npm ci
 npm test
 npm run benchmark:release-eval
