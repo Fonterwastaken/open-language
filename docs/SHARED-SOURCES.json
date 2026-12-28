@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "canonicalSource": "this repo since the 2026-12-27 monorepo migration (docs/MONOREPO-MIGRATION.md); Fonterwastaken/open-language-core@cd1777b1 is the transition reference for the 24 content-compared shared files until archival. packages/learning-runtime/src/index.ts and packages/learning-runtime/src/session.ts are OSS-canonical; the latter carries the authenticated audio-review restore contract.",
+  "canonicalSource": "this repo since the 2026-12-27 monorepo migration (docs/MONOREPO-MIGRATION.md); Fonterwastaken/open-language-core@cd1777b1 is the transition reference for the 23 content-compared shared files until archival. packages/learning-runtime/src/index.ts, packages/learning-runtime/src/session.ts, and packages/learner-experience/src/curriculum.ts are OSS-canonical; the latter carries the learner progression fixes migrated in PR #13.",
   "comparisonNormalization": "CRLF -> LF and trailing EOF whitespace ignored; all other bytes must match",
   "sharedFiles": [
     "packages/language-ir/src/index.ts",
@@ -8,7 +8,6 @@
     "packages/learner-experience/src/adaptive-session.ts",
     "packages/learner-experience/src/audio.ts",
     "packages/learner-experience/src/course.ts",
-    "packages/learner-experience/src/curriculum.ts",
     "packages/learner-experience/src/diagnostic-feedback.ts",
     "packages/learner-experience/src/guided-flow.ts",
     "packages/learner-experience/src/independent-cue.ts",
@@ -30,7 +29,8 @@
   ],
   "coreOnlyExpected": {
     "packages/content-factory/index.mjs": "Integrated into this repo at packages/content-factory/index.mjs during the monorepo migration; canonical here now, Core copy pending archival. Listed here so the transitional --core comparison does not flag the Core copy as unexpected.",
-    "packages/learning-runtime/src/index.ts": "OSS carries the upstream anti-starvation rankCandidates change (eef67dd) that is not yet in Core main; OSS is canonical for this file until Core archival. Behavior is protected by tests/scheduler-antistarvation.test.mjs; the other 24 shared files remain content-compared.",
+    "packages/learner-experience/src/curriculum.ts": "OSS-canonical for the learner progression and beginner conversation fixes migrated from PR #95 (PR #13). Core is pending archival; listed here so the transitional --core comparison does not flag the Core copy as unexpected.",
+    "packages/learning-runtime/src/index.ts": "OSS carries the upstream anti-starvation rankCandidates change (eef67dd) that is not yet in Core main; OSS is canonical for this file until Core archival. Behavior is protected by tests/scheduler-antistarvation.test.mjs; the other 23 shared files remain content-compared.",
     "packages/learning-runtime/src/session.ts": "OSS-canonical for the authenticated human-review attestation restore contract approved on 2026-12-27. Core must receive the same late-review preservation and conflict checks before this file can rejoin sharedFiles."
   },
   "ossOnlyPackages": [
@@ -65,6 +65,7 @@
     "packages/learner-experience/src/character-families.ts",
     "packages/learner-experience/src/conversation-repair.ts",
     "packages/learner-experience/src/course-listening.ts",
+    "packages/learner-experience/src/curriculum.ts",
     "packages/learner-experience/src/dialogue.ts",
     "packages/learner-experience/src/domain-dialogues.ts",
     "packages/learner-experience/src/domain-reading.ts",
