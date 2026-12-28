@@ -1105,3 +1105,8 @@ body:has(.lesson-screen[data-guided-flow]) main,body:has(.speaking-screen .flow-
 .knowledge-repair-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--ui-border);min-width:0}
 .knowledge-repair-row>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.knowledge-repair-row strong{font-weight:500;font-size:14px}
 .knowledge-stage{font-size:11px;color:var(--muted);flex-shrink:0}.knowledge-repairs summary{min-height:44px;align-content:center;cursor:pointer}
+
+/* Saved lessons are a single CTA, not a three-column reference row. */
+.saved-lesson-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;padding:14px 16px;min-height:44px;border:1px solid var(--ui-border);border-radius:14px;color:var(--ink);background:var(--card);text-decoration:none}.saved-lesson-link>span:first-child{display:grid;gap:4px;min-width:0}.saved-lesson-link small{font-weight:400;color:var(--muted);overflow-wrap:anywhere}.saved-lesson-link>span:last-child{flex:none;color:var(--green)}.saved-lesson-link:hover{background:var(--soft)}
+
+.stack a.saved-lesson-link,.stack a.r37-mode-tile{text-decoration:none}.stack a.saved-lesson-link:hover strong,.stack a.r37-mode-tile:hover strong{text-decoration:underline;text-underline-offset:3px}
