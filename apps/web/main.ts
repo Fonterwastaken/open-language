@@ -7,7 +7,7 @@ import {nextReadingCard,readingPathScreen,bindReadingPath,openReader,charactersR
 import {readingPath,nextText,isPathText,pathTokens} from '../../packages/learner-experience/src/path-reading.js';
 import {pickNote,noteFor,type GrammarNote} from '../../packages/learner-experience/src/grammar-notes.js';
 import {promptCard} from '../../packages/learner-experience/src/prompt-card.js';
-import {lessonScript,lessonTaken,dueForReview,REVIEW_MOST,type LessonScript} from '../../packages/learner-experience/src/lesson-script.js';
+import {lessonScript,lessonTaken,dueForReview,REVIEW_MOST,useCharacterOrigins,type LessonScript} from '../../packages/learner-experience/src/lesson-script.js';
 import {openLesson} from './lesson-player.js';
 import {openBreakdown,closeBreakdown} from './breakdown.js';
 import {bindPath,journeyMarkup,pathCard,pathScreen,weekCard,wordsCard} from './journey.js';
@@ -425,6 +425,8 @@ function questionCard({ask,note}:{ask:string;note:string}){
 }
 /* ---- a new lesson runs as a set sequence; reviews and checks use the planner ---- */
 const INTRO=ns('open-language-intro-v1'),TILES=ns('open-language-recall-tiles-v1');
+/* the character notes on a new word; the card works without them until they arrive */
+fetch('./character-data/origins.json').then(r=>r.ok?r.json():null).then(d=>{if(d?.characters)useCharacterOrigins(d.characters)}).catch(()=>{});
 function scriptFor(id:string){
  const read=new Set(practiceRecords().filter(r=>isPathText(r.contentId)&&practiceResult(pack,r)?.achieved).map(r=>r.contentId));
  /* the introduction is for anyone early in the course who has not had it */

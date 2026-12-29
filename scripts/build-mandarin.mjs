@@ -162,6 +162,28 @@ const coreIds=coreLexemes(pack),coreBy=new Map(pack.units.map(u=>[u.id,u])),rese
  }
  console.log('REVIEW CHECKS added '+added);
 }
+// Base words that were filed as "extra" practice came after the whole HSK bank, so
+// 和 or 知道 arrived at lesson 550 of 581. Lexeme-only extras are core lessons in their chapter.
+{
+ const units=new Map(pack.units.map(u=>[u.id,u])),skills=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
+ let promoted=0;
+ for(const m of pack.learningContent.curriculum)for(const l of m.lessons)if(l.extension&&l.competencyIds.length&&l.competencyIds.every(id=>units.get(skills.get(id))?.kind==='lexeme')){delete l.extension;promoted++}
+ console.log('BASIC WORDS promoted '+promoted);
+}
+// Two words that share one English gloss (渴 and 口渴) are both right when a learner writes
+// from meaning; without this, the other form was marked wrong.
+{
+ const lexemes=pack.units.filter(u=>u.kind==='lexeme'),unitOf=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
+ const byGloss=new Map();for(const u of lexemes){const k=u.gloss.trim().toLowerCase();byGloss.set(k,[...(byGloss.get(k)??[]),u.form])}
+ let aliased=0;
+ for(const e of pack.exercises){
+  if(e.type!=='recall'||e.choices||e.partition!=='practice')continue;
+  const unit=pack.units.find(u=>u.id===unitOf.get(e.competencyIds?.[0]));if(!unit||unit.kind!=='lexeme')continue;
+  const alternates=(byGloss.get(unit.gloss.trim().toLowerCase())??[]).filter(f=>f!==unit.form&&!e.answers.includes(f));
+  if(alternates.length){e.answers=[...e.answers,...alternates];aliased++}
+ }
+ console.log('SAME-GLOSS ANSWERS '+aliased);
+}
 await writeFile('language-packs/mandarin.json',JSON.stringify(pack,null,2)+'\n');
 const recordingTargets=[...pack.units.filter(u=>u.kind==='lexeme'||['desire','negation','question'].includes(u.id)).map(u=>({id:`audio.${u.id}`,text:u.form,citationPinyin:u.transliteration,kind:'lexical',sourceId:u.id})),...pack.learningContent.stories.flatMap(story=>story.lines.map((l,i)=>({id:`audio.story.${story.id}.${i+1}`,text:l.text,citationPinyin:l.transliteration,kind:'utterance',sourceId:story.id})))];
 for(const group of [labSource.tones,labSource.phonemes,labSource.listening])for(const [id,text,citationPinyin] of group)recordingTargets.push({id:`audio.lab.${id}`,text,citationPinyin,kind:'utterance',sourceId:id});

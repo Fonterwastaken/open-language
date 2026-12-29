@@ -1,6 +1,25 @@
 // Additive vocabulary curriculum from the pinned CC BY 4.0 candidate inventory.
 // Existing exercises, historical evidence and previous lesson IDs are untouched.
+// Corrections checked against standard dictionary readings and senses. The HSK 2.0
+// official definitions are terse, so a few are wrong for the sense a learner meets.
+const CORRECTIONS={
+ '越':{pinyin:'yuè'},
+ '数字':{gloss:'number; digit'},
+ '意见':{gloss:'opinion; view'},
+ '梦想':{gloss:'dream; aspiration'},
+ '应聘':{gloss:'apply for a job'},
+ '配合':{gloss:'cooperate; coordinate'},
+ '打扮':{gloss:'dress up; make up'},
+ '打工':{gloss:'work a part-time job'},
+ '果然':{gloss:'as expected; sure enough'},
+ '篇':{gloss:'classifier for articles and pages'},
+ '重':{gloss:'heavy; serious'},
+ '便':{gloss:'convenient; then (formal)'},
+ '朝':{gloss:'towards (formal)'},
+ '称':{gloss:'to call (by name); to weigh'},
+};
 export function addLexicalBank(pack,bank,lab){
+ for(const e of bank.entries){const c=CORRECTIONS[e.form];if(c)Object.assign(e,c)}
  const version='0.5.1', norm=s=>s.normalize('NFKC').replace(/[\p{P}\s]/gu,'').toLowerCase();
  const old=new Map(pack.units.map(u=>[u.form,u])), marks={'\u0304':1,'\u0301':2,'\u030c':3,'\u0300':4};
  const hidden=new Set([...pack.exercises.filter(e=>e.partition==='assessment').flatMap(e=>e.answers.map(norm)),...[...lab.tones,...lab.phonemes,...lab.listening].filter(r=>r.includes('assessment')).map(r=>norm(r[1]))]);

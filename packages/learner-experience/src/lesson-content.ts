@@ -60,6 +60,18 @@ export const scenes:Readonly<Record<string,Scene>>={
   {what:'Your parents and your sister arrive.',replies:['家人','同学','他们']},
   {what:'And the person you spend weekends with?',replies:['朋友','家人','你们']},
  ]},
+ 'menu':{title:'At the café',turns:[
+  {what:'The waiter asks what you want.',say:['你要什么？','nǐ yào shén me?','What do you want?'],replies:['我要面包。','我要水果。','我要茶。']},
+  {what:'The bread is here. Now a drink.',say:['喝什么？','hē shén me?','What would you like to drink?'],replies:['我要果汁。','我不喝茶。','我要鸡蛋。']},
+  {what:'Your tea is very hot.',say:['小心，很热。','xiǎo xīn, hěn rè.','Careful, it’s hot.'],replies:['谢谢。我要冷的。','不客气。','再见。']},
+  {what:'You are leaving. The waiter says goodbye.',say:['谢谢！再见！','xiè xie! zài jiàn!','Thank you! Goodbye!'],replies:['再见！','你好！','对不起！']},
+ ]},
+ 'directions':{title:'Asking the way',turns:[
+  {what:'A passer-by asks where you are going.',say:['你去哪里？','nǐ qù nǎ lǐ?','Where are you going?'],replies:['我去商店。','我在北京。','我去里面。']},
+  {what:'You ask where the shop is.',replies:['商店在哪里？','你好！','谢谢！']},
+  {what:'They point across the road.',say:['在那里，前面。','zài nà lǐ, qián miàn.','It’s over there, in front.'],replies:['谢谢！','对不起！','再见！']},
+  {what:'Thank them and go.',replies:['谢谢你！','没关系。','你好。']},
+ ]},
 };
 
 /** Everything a lesson says aloud, so the build can give it a recording. */

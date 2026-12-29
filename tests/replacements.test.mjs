@@ -72,9 +72,9 @@ test('preserved identifiers: domain scenarios, passages, dialogues, objectives',
     assert.ok(dialogues.some(d => d.id === target), `objective target missing: ${target}`);
 });
 
-test('reading set: 97 passages (13 path + 6 source + 6 graded + 8 immersive + 64 domain), questions well-formed', () => {
+test('reading set: 102 passages (18 path + 6 source + 6 graded + 8 immersive + 64 domain), questions well-formed', () => {
   const all = extraReading(pack);
-  assert.equal(all.length, 97);
+  assert.equal(all.length, 102);
   for (const p of all) {
     assert.ok(p.story.lines.length >= 2, p.story.id);
     assert.ok(p.questions.length >= 1, p.story.id);

@@ -41,6 +41,8 @@ const hanOnly=(text:string)=>text.replace(/[^\p{Script=Han}]/gu,'');
 const tokenRow=(tokens:readonly Token[],blank=-1)=>`<span class="lp-tokens">${tokens.map((t,i)=>i===blank?'<span class="lp-token blank"><small>&nbsp;</small><b>＿</b><small>&nbsp;</small></span>':`<span class="lp-token${t.fixed?' fixed':''}"><small>${esc(t.pinyin)}</small><b lang="zh-Hans">${esc(t.form)}</b><small>${esc(t.gloss.split(/[;(]/u)[0].trim())}</small></span>`).join('')}</span>`;
 const big=(label:string,attrs='data-go',disabled=false)=>`<button type="button" class="primary big" ${attrs}${disabled?' disabled':''}>${label}</button>`;
 const listenButton=(text:string,label='Listen')=>`<button type="button" class="lp-listen" data-say="${esc(text)}">${speaker}<span>${label}</span></button>`;
+/* "I am busy (use 很).": the hint is the word to use, shown apart from the sentence. */
+const englishWithUse=(english:string)=>{const m=english.match(/^(.*?)\s*\(use (.+?)\)([.?!]?)$/u);return m?`${esc(m[1]+m[3])} <small class="lp-use">Use <span lang="zh-Hans">${esc(m[2])}</span></small>`:esc(english)};
 const rotate=<T,>(items:readonly T[],by:number)=>items.map((_,i)=>items[(i+by)%items.length]);
 
 export function openLesson(host:LessonHost){
@@ -222,7 +224,9 @@ export function openLesson(host:LessonHost){
    const fixed=step.examples.some(x=>x.tokens.some(t=>t.fixed));
    /* lead with the word that carries the pattern, then what it does */
    const key=[...new Set(step.examples[0].tokens.filter(t=>t.fixed).map(t=>t.form))].join(' … ');
-   frame(`<p class="lp-label">A new way to build a sentence</p><h2>${key?`<span lang="zh-Hans">${esc(key)}</span> · `:''}${esc(step.gloss.charAt(0).toUpperCase()+step.gloss.slice(1))}</h2><div class="lp-examples">${step.examples.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}">${tokenRow(x.tokens)}<span>${esc(x.english)}</span></button>`).join('')}</div>${fixed?'<p>The marked word is the pattern. Change the others to say something else.</p>':''}`,big('My turn'));onGo();say(step.examples[0].zh);break}
+   frame(`<p class="lp-label">A new way to build a sentence</p><h2>${key?`<span lang="zh-Hans">${esc(key)}</span> · `:''}${esc(step.gloss.charAt(0).toUpperCase()+step.gloss.slice(1))}</h2><div class="lp-examples">${step.examples.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}">${tokenRow(x.tokens)}<span>${englishWithUse(x.english)}</span></button>`).join('')}</div>${fixed?'<p>The marked word is the pattern. Change the others to say something else.</p>':''}`,big('My turn'));onGo();say(step.examples[0].zh);break}
+  case 'context':{
+   frame(`<p class="lp-label">In a sentence</p><h2>The words in use</h2><div class="lp-examples">${step.lines.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}"><span class="lp-zh" lang="zh-Hans">${esc(x.zh).replace(esc(x.word),`<mark class="lp-hit">${esc(x.word)}</mark>`)}</span><span>${esc(x.english)}</span></button>`).join('')}</div><p class="small">Tap a sentence to hear it.</p>`,big('Got it'));onGo();say(step.lines[0].zh);break}
   case 'build':case 'gap':{
    const x=step.sentence,e=step.exercise,gap=step.kind==='gap'?step:undefined;
    const solution=gap?[x.tokens[gap.at].form]:x.tokens.map(t=>t.form),whole=solution.join('');
