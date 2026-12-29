@@ -6570,7 +6570,7 @@
     {
       "id": "audio.lex.8d8a",
       "text": "越",
-      "citationPinyin": "è",
+      "citationPinyin": "yuè",
       "kind": "lexical",
       "sourceId": "lex.8d8a"
     },
@@ -21298,35 +21298,35 @@
     {
       "id": "audio.practice.grammar.progressive-correlation.1.answer",
       "text": "我越看书越喜欢学习",
-      "citationPinyin": "wǒ è kàn shū è xǐ huan xué xí",
+      "citationPinyin": "wǒ yuè kàn shū yuè xǐ huan xué xí",
       "kind": "utterance",
       "sourceId": "grammar.progressive-correlation.1"
     },
     {
       "id": "audio.practice.grammar.progressive-correlation.2.answer",
       "text": "她越看书越累",
-      "citationPinyin": "tā è kàn shū è lèi",
+      "citationPinyin": "tā yuè kàn shū yuè lèi",
       "kind": "utterance",
       "sourceId": "grammar.progressive-correlation.2"
     },
     {
       "id": "audio.practice.transfer.expanded.progressive-correlation.6211-8d8a-5b66-8d8a-559c-6b22-6c49-8bed.answer",
       "text": "我越学越喜欢汉语",
-      "citationPinyin": "wǒ è xué è xǐ huan hàn yǔ",
+      "citationPinyin": "wǒ yuè xué yuè xǐ huan hàn yǔ",
       "kind": "utterance",
       "sourceId": "transfer.expanded.progressive-correlation.6211-8d8a-5b66-8d8a-559c-6b22-6c49-8bed"
     },
     {
       "id": "audio.practice.transfer.expanded.progressive-correlation.6211-4eec-8d8a-7b49-8d8a-7740-6025.answer",
       "text": "我们越等越着急",
-      "citationPinyin": "wǒ men è děng è zháo jí",
+      "citationPinyin": "wǒ men yuè děng yuè zháo jí",
       "kind": "utterance",
       "sourceId": "transfer.expanded.progressive-correlation.6211-4eec-8d8a-7b49-8d8a-7740-6025"
     },
     {
       "id": "audio.practice.transfer.expanded.progressive-correlation.5979-8d8a-52aa-529b-6210-7ee9-8d8a-597d.answer",
       "text": "她越努力成绩越好",
-      "citationPinyin": "tā è nǔ lì chéng jì è hǎo",
+      "citationPinyin": "tā yuè nǔ lì chéng jì yuè hǎo",
       "kind": "utterance",
       "sourceId": "transfer.expanded.progressive-correlation.5979-8d8a-52aa-529b-6210-7ee9-8d8a-597d"
     },

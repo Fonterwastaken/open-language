@@ -4,7 +4,7 @@
 import type {Pack,Exercise,Unit} from '../../language-ir/src/index.js';
 import {DAY,dueAt,type LearnerState} from '../../learning-runtime/src/index.js';
 import {promptCard} from './prompt-card.js';
-import {characterNotes,scenes,type Scene} from './lesson-content.js';
+import {characterNotes,scenes,type CharacterNote,type Scene} from './lesson-content.js';
 import {readingPath} from './path-reading.js';
 
 export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string}[]};
@@ -22,6 +22,7 @@ export type Step=
  |{kind:'pattern';gloss:string;shape:string;examples:Sentence[]}
  |{kind:'build';sentence:Sentence;exercise:Exercise;tiles:string[];typed:boolean}
  |{kind:'gap';sentence:Sentence;at:number;exercise:Exercise;tiles:string[];typed:boolean}
+ |{kind:'context';lines:{word:string;zh:string;english:string}[]}
  |{kind:'story';textId:string};
 export type Token={form:string;pinyin:string;gloss:string;fixed:boolean};
 export type Sentence={zh:string;english:string;tokens:Token[]};
@@ -33,10 +34,21 @@ const han=(text:string)=>Array.from(text).filter(c=>/\p{Script=Han}/u.test(c));
 const turned=<T,>(items:T[],by:number)=>items.map((_,i)=>items[(i+by)%items.length]);
 const pick=<T,>(correct:T,others:T[],by:number)=>turned([correct,...others.slice(0,2)],by%3);
 
+type Origin={p:string;d:string;parts?:readonly (readonly [string,string])[]};
+let origins:Readonly<Record<string,Origin>>={};
+/** Make Me a Hanzi readings, meanings and parts (loaded once by the app) for every
+ * character the hand-written notes do not cover. */
+export function useCharacterOrigins(data:Readonly<Record<string,Origin>>){origins=data}
+function noteFor(char:string):CharacterNote|undefined{
+ const hand=characterNotes[char];if(hand)return hand;
+ const o=origins[char];if(!o)return undefined;
+ const parts=(o.parts??[]).map(([c,role])=>role==='sound'?`${c} (sound)`:c).join(' + ');
+ return [o.p,o.d.split(',')[0].trim(),parts||undefined];
+}
 function wordOf(pack:Pack,competencyId:string):Word|undefined{
  const unitId=pack.competencies.find(c=>c.id===competencyId)?.unitId,unit:Unit|undefined=pack.units.find(u=>u.id===unitId);
  if(!unit||!WORDS.includes(unit.kind)||!unit.transliteration||!han(unit.form).length)return undefined;
- const characters=[...new Set(han(unit.form))].flatMap(char=>{const n=characterNotes[char];return n?[{char,pinyin:n[0],meaning:n[1],parts:n[2]??''}]:[]});
+ const characters=[...new Set(han(unit.form))].flatMap(char=>{const n=noteFor(char);return n?[{char,pinyin:n[0],meaning:n[1],parts:n[2]??''}]:[]});
  return {form:unit.form,pinyin:unit.transliteration,gloss:unit.gloss,competencyId,characters};
 }
 const exerciseIndex=new WeakMap<Pack,Map<string,Exercise[]>>();
@@ -105,6 +117,18 @@ function sentences(pack:Pack,id:string,shape:string,met:ReadonlySet<string>){
   return [{sentence:{zh,english,tokens:parts},exercise,unmet}];
  }).sort((a,b)=>a.unmet-b.unmet);
 }
+/** One course sentence built around the word, made only of words the learner has met. */
+function contextLine(pack:Pack,id:string,met:ReadonlySet<string>){
+ const form=wordOf(pack,id)?.form;if(!form)return undefined;
+ const lines=practice(pack,id).filter(e=>e.type==='recall'&&!e.guidedStage&&e.answers[0]===form).flatMap(e=>{
+  const [cloze='',...rest]=e.prompt.split('\n'),english=rest.find(l=>l.startsWith('Sentence meaning: '));
+  if(!cloze.includes('___')||!english)return [];
+  const zh=cloze.replace('___',form),parts=tokens(pack,zh,'');
+  if(!parts||parts.some(t=>!met.has(t.form)&&!NAMES[t.form]))return [];
+  return [{zh,english:english.slice('Sentence meaning: '.length).trim()}];
+ });
+ return lines[0];
+}
 /** The same list, never already in the right order. */
 function shuffled<T>(items:T[],seed:number){
  const out=items.map((v,i)=>({v,k:(i*7+seed*3)%items.length*items.length+i})).sort((a,b)=>a.k-b.k).map(x=>x.v);
@@ -157,7 +181,8 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
   if(unit&&lines.length){patterns.push({gloss:unit.gloss,shape:unit.form,lines});continue}
   return undefined;
  }
- if(!words.length)return undefined;
+ /* a grammar-only lesson has a pattern and no new word: it is staged from its sentences */
+ if(!words.length&&!patterns.length)return undefined;
  const pool=[...words,...known.flatMap(id=>wordOf(pack,id)??[])];
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];
@@ -181,21 +206,27 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
   if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)});
  });
  if(words.length>1)steps.push({kind:'match',words:words.slice(0,5)});
- words.forEach(word=>steps.push({kind:'read',word,exercise:firstCheck(pack,word.competencyId)!,review:false}));
- const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
- /* every lesson writes its words: from their meaning, and once from their sound */
- words.slice(0,hard?8:4).forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
- words.slice(0,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
  patterns.forEach((p,n)=>{
   const line=(i:number)=>p.lines[Math.min(i,p.lines.length-1)];
   const wordTiles=(at:number,answer:readonly string[])=>shuffled([...answer,...words.map(w=>w.form).filter(f=>!answer.includes(f)).slice(0,2)],at+n+1);
   steps.push({kind:'pattern',gloss:p.gloss,shape:p.shape,examples:[p.lines[0],...p.lines.slice(3,4)].map(x=>x.sentence)});
   const build=line(1);
-  steps.push({kind:'build',sentence:build.sentence,exercise:build.exercise,tiles:wordTiles(1,build.sentence.tokens.map(t=>t.form)),typed:false});
-  const gap=line(2),found=gap.sentence.tokens.findIndex(t=>t.fixed),at=found<0?gap.sentence.tokens.length-1:found,missing=gap.sentence.tokens[at].form;
-  steps.push({kind:'gap',sentence:gap.sentence,at,exercise:gap.exercise,tiles:wordTiles(2,[missing]),typed:hard});
-  if(hard){const own=line(p.lines.length>2?2:0);steps.push({kind:'build',sentence:own.sentence,exercise:own.exercise,tiles:wordTiles(3,own.sentence.tokens.map(t=>t.form)),typed:true})}
+  /* a pattern with two sentences is shown and built; with three it also gets a gap */
+  if(p.lines.length>1)steps.push({kind:'build',sentence:build.sentence,exercise:build.exercise,tiles:wordTiles(1,build.sentence.tokens.map(t=>t.form)),typed:false});
+  if(p.lines.length>2){const gap=line(2),found=gap.sentence.tokens.findIndex(t=>t.fixed),at=found<0?gap.sentence.tokens.length-1:found,missing=gap.sentence.tokens[at].form;
+  steps.push({kind:'gap',sentence:gap.sentence,at,exercise:gap.exercise,tiles:wordTiles(2,[missing]),typed:hard});}
+  if(hard&&p.lines.length>2){const own=line(p.lines.length>2?2:0);steps.push({kind:'build',sentence:own.sentence,exercise:own.exercise,tiles:wordTiles(3,own.sentence.tokens.map(t=>t.form)),typed:true})}
  });
+ words.forEach(word=>steps.push({kind:'read',word,exercise:firstCheck(pack,word.competencyId)!,review:false}));
+ /* the words in whole sentences, where the course has one that uses only words already met */
+ /* the course words taught up to this lesson, in course order: a sentence may use only these */
+ const taughtBefore=new Set(lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).flatMap(id=>wordOf(pack,id)?.form??[]));
+ const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
+ if(context.length)steps.push({kind:'context',lines:context});
+ const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
+ /* every lesson writes its words: from their meaning, and once from their sound */
+ words.slice(0,hard?8:4).forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
+ words.slice(0,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
  /* end on a whole text, once every word in it has been met */
  const unit=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
  const units=new Set([...known,...lesson.competencyIds].map(id=>unit.get(id)!));
