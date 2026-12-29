@@ -651,20 +651,16 @@ h1 .glyph, h1 [lang^="zh"] { font-size: inherit; }
 .dialogue-partner { min-width: min(100%, 280px); }
 input[lang^="zh"]::placeholder, textarea[lang^="zh"]::placeholder { font-family: system-ui, sans-serif; }
 
-/* Lesson screens use the whole height: the work sits in the middle, the next step within thumb reach */
+/* Lesson screens use the whole height */
 .lesson-screen:not(.lab-screen) { min-height: calc(100dvh - 48px - env(safe-area-inset-bottom)); grid-template-rows: auto; align-content: start; display: flex; flex-direction: column; }
 body:has(.lesson-screen) main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .lesson-screen > .practice-panel { flex: 1; display: flex; flex-direction: column; gap: 20px; }
-@media (min-width: 600px) {
-  /* spacers, not margins on the end children: the last child is often a hidden error line */
-  .lesson-screen > .practice-panel::before { content: ''; margin-top: auto; }
-  .lesson-screen > .practice-panel::after { content: ''; margin-bottom: auto; }
-}
-/* Phones: the prompt stays where it was, answers and the next step sit by the thumb.
-   Typed answers keep their button under the field, or the keyboard would cover it. */
+/* Held from the top. Centring the work, or keeping answers against the bottom edge, made
+   everything jump once an answer added its feedback underneath. */
+.lesson-screen > .practice-panel { padding-top: min(4vh, 32px); }
+@media (min-width: 600px) { .lesson-screen > .practice-panel { padding-top: min(7vh, 64px); } }
+/* Phones: a screen with nothing to answer keeps its next step by the thumb. */
 @media (max-width: 599px) {
-  .lesson-screen > .practice-panel { padding-top: min(4vh, 32px); }
-  .lesson-screen > .practice-panel > .actions { margin-top: auto; }
   .lesson-screen > .practice-panel:not(:has(.actions, #answer)) > .lesson-action { margin-top: auto; }
 }
 
@@ -1035,14 +1031,13 @@ body:has(.summary-screen) main { padding-bottom: 8px; }
 
 /* A lesson, one step at a time */
 .explorer.lesson-player { display: none; }
-.explorer.lesson-player[open] { display: flex; flex-direction: column; gap: 16px; animation: none; width: 100%; padding-inline: max(16px, calc(50% - 224px)); }
+.explorer.lesson-player[open] { display: flex; flex-direction: column; gap: 16px; animation: none; width: 100%; padding-inline: max(16px, calc(50% - 224px)); scrollbar-gutter: stable both-edges; }
 .explorer.lesson-player > .lp-body { flex: 1 0 auto; }
 .lp-top { display: flex; align-items: center; gap: 12px; }
 .lp-top .meter { flex: 1; height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
 .lp-top .meter i { display: block; height: 100%; background: var(--accent); transition: width 0.3s ease; }
-.lp-body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.lp-body::before { content: ''; margin-top: auto; }
-.lp-body::after { content: ''; margin-bottom: auto; }
+/* Held from the top, not centred: an answer adds a line underneath and nothing above it may move. */
+.lp-body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: min(7vh, 64px); text-align: center; }
 .lp-body h2 { font-size: 1.625rem; line-height: 1.25; text-wrap: balance; }
 .lp-body > p { max-width: 38ch; color: var(--muted); text-wrap: balance; }
 .lp-label { font-size: 0.875rem; font-weight: 600; }
@@ -1107,3 +1102,5 @@ body:has(.summary-screen) main { padding-bottom: 8px; }
 .lp-learned strong { color: var(--ink); }
 .lp-learned .ui-icon { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .lp-top .meter i { transition: none; } }
+.lp-type { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.lp-type input { flex: 1 1 200px; min-width: 0; min-height: 56px; padding: 0 16px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 1.375rem; font-family: var(--han); text-align: center; }

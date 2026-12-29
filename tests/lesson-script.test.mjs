@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {lessonScript,lessonTaken,lessons} from '../dist/packages/learner-experience/src/lesson-script.js';
+import {lessonScript,lessonTaken,lessons,dueForReview,REVIEW_MOST} from '../dist/packages/learner-experience/src/lesson-script.js';
+import {promptCard} from '../dist/packages/learner-experience/src/prompt-card.js';
 import {scenes} from '../dist/packages/learner-experience/src/lesson-content.js';
-import {replay} from '../dist/packages/learning-runtime/src/index.js';
+import {replay,evaluateDetailed,POLICY_VERSION} from '../dist/packages/learning-runtime/src/index.js';
 
 /* The built pack is only there after build:static. */
 let course;
@@ -50,9 +51,35 @@ test('every lesson that can be staged meets each word before asking for it',{ski
   assert.ok(staged>10,String(staged));
 });
 
-test('a later lesson opens with old words, one of them written from its meaning',{skip},()=>{
-  const state=replay(course,[]),[first,second]=['first-greeting','polite-replies'].map(id=>lessons(course).find(l=>l.id===id));
-  const after={...state};for(const id of first.competencyIds)after[id]={...state[id],attempts:1};
-  const opening=lessonScript(course,second.id,after,false).steps.filter(s=>s.review);
+const [greeting,polite]=['first-greeting','polite-replies'].map(id=>course?lessons(course).find(l=>l.id===id):undefined);
+/** A state where these words were answered once, with a memory last refreshed at `at`. */
+const after=(ids,at)=>{
+  const state=replay(course,[]);
+  return {...state,...Object.fromEntries(ids.map(id=>[id,{...state[id],attempts:1,lastAt:at,knowledge:{recognition:{attempts:1,correct:1,distinct:[],lastExposure:at,delayedDays:0,latestCorrect:true,memory:{halfLifeDays:1,lastReviewAt:at,reviews:1,recallAfterReview:1}}}}]))};
+};
+const DAY=86400000,NOW=1e12;
+
+test('words that are fading come back in the next lesson, some written from meaning',{skip},()=>{
+  const state=after(greeting.competencyIds,NOW-3*DAY);
+  assert.equal(dueForReview(course,state,[],NOW).length,greeting.competencyIds.length);
+  const opening=lessonScript(course,polite.id,state,false,new Set(),NOW).steps.filter(s=>s.review);
   assert.deepEqual(opening.map(s=>s.kind),['read','write','read']);
+  /* what is shown is what gets recorded: a task that asks from the meaning */
+  assert.match(promptCard(opening[1].exercise.prompt).ask,/^How do you say/);
+});
+
+test('what a lesson records makes its words due later, not straight away',{skip},()=>{
+  const reads=lessonScript(course,greeting.id,replay(course,[]),true).steps.filter(s=>s.kind==='read');
+  const state=replay(course,reads.map((step,i)=>({id:'e'+i,packId:course.id,packVersion:course.version,exerciseId:step.exercise.id,at:NOW+i,...evaluateDetailed(course,step.exercise,step.exercise.answers[0],true),hintsUsed:0,durationMs:1000,policyVersion:POLICY_VERSION})));
+  assert.equal(dueForReview(course,state,[],NOW+60000).length,0);
+  assert.equal(dueForReview(course,state,[],NOW+3*DAY).length,reads.length);
+});
+
+test('with nothing fading there is only a short warm-up, and a long absence is capped',{skip},()=>{
+  const fresh=after(greeting.competencyIds,NOW);
+  assert.equal(dueForReview(course,fresh,[],NOW).length,0);
+  assert.equal(lessonScript(course,polite.id,fresh,false,new Set(),NOW).steps.filter(s=>s.review).length,3);
+  const many=lessons(course).slice(0,60).flatMap(l=>l.competencyIds).filter(id=>!polite.competencyIds.includes(id));
+  const away=lessonScript(course,polite.id,after(many,NOW-30*DAY),false,new Set(),NOW).steps.filter(s=>s.review);
+  assert.equal(away.length,REVIEW_MOST);
 });
