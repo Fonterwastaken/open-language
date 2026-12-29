@@ -135,6 +135,7 @@
     "packages/telemetry/src/index.ts",
     "packages/telemetry/src/schema.ts",
     "packages/telemetry/src/tracker.ts",
+    "packages/learner-experience/src/connections.ts",
     "packages/learner-experience/src/tones.ts",
     "packages/learner-experience/src/vocabulary.ts"
   ],

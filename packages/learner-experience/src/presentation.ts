@@ -52,7 +52,7 @@ export function answerFormatIssue(pack:Pack,e:Exercise,response:string){
  if(e.choices||e.guidedStage||!response.trim()||!/^(cmn|zh)(-|$)/i.test(pack.targetLanguage))return '';
  const hanzi=e.answers.some(a=>/\p{Script=Han}/u.test(a)),py=hasAuthoredPinyin(e),hasHan=/\p{Script=Han}/u.test(response);
  if(hasHan&&/[a-z]/i.test(response))return 'Use either Chinese characters or pinyin, not both in the same answer.';
- if(hanzi&&!py&&!hasHan)return 'This task needs Chinese characters. Use the pinyin input helper below to type Hanzi.';
+ if(hanzi&&!py&&!hasHan)return 'This task needs Chinese characters. Type pinyin and tap the characters.';
  if(py&&!hanzi&&hasHan)return 'This task needs pinyin rather than Chinese characters.';
  if(py&&!hasHan&&!pinyinKey(response))return 'Check the pinyin format: keep each syllable together and put its tone number at the end, or use tone marks.';
  return '';
