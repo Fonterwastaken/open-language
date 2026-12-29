@@ -225,6 +225,10 @@ export function openLesson(host:LessonHost){
    /* lead with the word that carries the pattern, then what it does */
    const key=[...new Set(step.examples[0].tokens.filter(t=>t.fixed).map(t=>t.form))].join(' … ');
    frame(`<p class="lp-label">A new way to build a sentence</p><h2>${key?`<span lang="zh-Hans">${esc(key)}</span> · `:''}${esc(step.gloss.charAt(0).toUpperCase()+step.gloss.slice(1))}</h2><div class="lp-examples">${step.examples.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}">${tokenRow(x.tokens)}<span>${englishWithUse(x.english)}</span></button>`).join('')}</div>${fixed?'<p>The marked word is the pattern. Change the others to say something else.</p>':''}`,big('My turn'));onGo();say(step.examples[0].zh);break}
+  case 'check':{
+   const e=step.exercise;
+   frame(`<p class="lp-label">Check</p>${e.display?`<p class="lp-display" lang="zh-Hans">${esc(e.display)}</p>`:''}<h2>${esc(e.prompt)}</h2>${choices((e.choices??[]).map(c=>[c,esc(c)] as const))}`);
+   choose(e.answers[0],(firstTry,response)=>{void host.record(e,response,false,Date.now()-started);carryOn(esc(e.explanation??''))});break}
   case 'context':{
    frame(`<p class="lp-label">In a sentence</p><h2>The words in use</h2><div class="lp-examples">${step.lines.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}"><span class="lp-zh" lang="zh-Hans">${esc(x.zh).replace(esc(x.word),`<mark class="lp-hit">${esc(x.word)}</mark>`)}</span><span>${esc(x.english)}</span></button>`).join('')}</div><p class="small">Tap a sentence to hear it.</p>`,big('Got it'));onGo();say(step.lines[0].zh);break}
   case 'build':case 'gap':{

@@ -23,6 +23,7 @@ export type Step=
  |{kind:'build';sentence:Sentence;exercise:Exercise;tiles:string[];typed:boolean}
  |{kind:'gap';sentence:Sentence;at:number;exercise:Exercise;tiles:string[];typed:boolean}
  |{kind:'context';lines:{word:string;zh:string;english:string}[]}
+ |{kind:'check';exercise:Exercise}
  |{kind:'story';textId:string};
 export type Token={form:string;pinyin:string;gloss:string;fixed:boolean};
 export type Sentence={zh:string;english:string;tokens:Token[]};
@@ -172,17 +173,26 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* every word of the course, to offer wrong answers from */
  const known=lessons(pack).flatMap(l=>l.competencyIds).filter(id=>tried(state,id)&&!lesson.competencyIds.includes(id));
  const met=new Set([...known,...lesson.competencyIds].flatMap(id=>wordOf(pack,id)?.form??[]));
- const words:Word[]=[],patterns:{gloss:string;shape:string;lines:ReturnType<typeof sentences>}[]=[];
+ const words:Word[]=[],patterns:{gloss:string;shape:string;lines:ReturnType<typeof sentences>}[]=[],checks:Exercise[]=[],marks:Word[]=[];
  for(const id of lesson.competencyIds){
   const word=wordOf(pack,id);
   if(word&&meaningCheck(pack,id)&&written(pack,id)){words.push(word);continue}
   const unit=pack.units.find(u=>u.id===pack.competencies.find(c=>c.id===id)?.unitId);
   const lines=unit?.kind==='construction'?sentences(pack,id,unit.form,met):[];
   if(unit&&lines.length){patterns.push({gloss:unit.gloss,shape:unit.form,lines});continue}
+  /* a reading, a character or a sound: taught by its own checked questions */
+  if(unit&&(unit.kind==='text'||unit.kind==='grapheme'||unit.kind==='prosody')){
+   /* reading questions carry a story id, which the practice index leaves out */
+   const tasks=pack.exercises.filter(e=>e.partition==='practice'&&e.competencyIds.includes(id)&&e.type==='recognize'&&!!e.choices&&!e.guidedStage);
+   if(!tasks.length)return undefined;
+   checks.push(...tasks);
+   if(unit.kind==='grapheme'&&unit.transliteration)marks.push({form:unit.form,pinyin:unit.transliteration,gloss:unit.gloss,competencyId:id,characters:[]});
+   continue;
+  }
   return undefined;
  }
  /* a grammar-only lesson has a pattern and no new word: it is staged from its sentences */
- if(!words.length&&!patterns.length)return undefined;
+ if(!words.length&&!patterns.length&&!checks.length)return undefined;
  const pool=[...words,...known.flatMap(id=>wordOf(pack,id)??[])];
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];
@@ -190,6 +200,8 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  const firstChar=(word:Word)=>word.characters[0]?.char??han(word.form)[0];
  const steps:Step[]=[];
  if(first)steps.push({kind:'sounds'},{kind:'ear'},{kind:'writing'});
+ /* characters without a word of their own are met and traced first */
+ marks.forEach(word=>steps.push({kind:'meet',word},{kind:'trace',char:firstChar(word),word}));
  /* what is fading comes back first; a short warm-up stands in when nothing is */
  const due=dueForReview(pack,state,lesson.competencyIds,now).slice(0,REVIEW_MOST);
  const recent=known.filter(id=>!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
@@ -230,6 +242,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* end on a whole text, once every word in it has been met */
  const unit=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
  const units=new Set([...known,...lesson.competencyIds].map(id=>unit.get(id)!));
+ checks.slice(0,6).forEach(exercise=>steps.push({kind:'check',exercise}));
  const story=readingPath(pack,units,read).find(s=>s.state==='ready'&&!s.missing.length);
  if(story)steps.push({kind:'story',textId:story.text.id});
  return {lessonId,title:lesson.title,words,steps};
