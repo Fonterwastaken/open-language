@@ -2,6 +2,7 @@ import type {Pack,Story} from '../../language-ir/src/index.js';
 import {tokenize} from './environment.js';
 import {domainPassages} from './domain-reading.js';
 import {immersivePassages} from './immersive-reading.js';
+import {pathTexts} from './path-reading.js';
 // Synthetic replacement passages authored for the 2026-12-27 OSS release closure
 // (passage IDs preserved; see docs/PROVENANCE-REPLACEMENTS.md). Short texts built
 // from beginner sentences; glosses are draft teaching content. No hidden
@@ -29,7 +30,9 @@ export function extraReading(pack:Pack):ReadingPassage[]{
  const cached=readingCache.get(pack);if(cached)return cached;
  if(!/^(cmn|zh)(-|$)/.test(pack.targetLanguage))return [];
  const initial=source.map(([id,title,lines,prompt,choices,answer])=>materialize(pack,{id,title,lines,questions:[{prompt,choices,answer}]}));
- const result=[...initial,...passages.map(p=>materialize(pack,p)),...immersivePassages.map(p=>materialize(pack,p)),...domainPassages.map(p=>materialize(pack,p))];readingCache.set(pack,result);return result;
+ /* the right answer is written first in the path texts; vary where it shows */
+ const path=pathTexts.map((t,n)=>{const [prompt,choices,answer]=t.question,shift=n%3;return materialize(pack,{id:t.id,title:t.title,translation:t.translation,lines:t.lines,questions:[{prompt,choices:[...choices.slice(shift),...choices.slice(0,shift)],answer:(answer-shift+3)%3}]})});
+ const result=[...path,...initial,...passages.map(p=>materialize(pack,p)),...immersivePassages.map(p=>materialize(pack,p)),...domainPassages.map(p=>materialize(pack,p))];readingCache.set(pack,result);return result;
 }
 /** Temporary reading rehearsal, deliberately separate from proficiency evidence. */
 export class ReadingRun{
