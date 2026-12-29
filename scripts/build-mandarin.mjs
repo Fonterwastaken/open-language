@@ -164,7 +164,9 @@ const coreIds=coreLexemes(pack),coreBy=new Map(pack.units.map(u=>[u.id,u])),rese
 }
 // Base words that were filed as "extra" practice came after the whole HSK bank, so
 // 和 or 知道 arrived at lesson 550 of 581. Lexeme-only extras are core lessons in their chapter.
-{
+// Off by default: the 128 words move into the audio cohort (first 500 core lexemes), and the
+// audio snapshot does not cover them yet, so the production build's coverage gate fails.
+if(process.env.OL_BASIC_WORDS_EARLY==='1'){
  const units=new Map(pack.units.map(u=>[u.id,u])),skills=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
  let promoted=0;
  for(const m of pack.learningContent.curriculum)for(const l of m.lessons)if(l.extension&&l.competencyIds.length&&l.competencyIds.every(id=>units.get(skills.get(id))?.kind==='lexeme')){delete l.extension;promoted++}
