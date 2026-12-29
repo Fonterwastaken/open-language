@@ -5,6 +5,7 @@ import type {Pack,Exercise} from '../../language-ir/src/index.js';
 import {introduced,type LearnerState,type Decision,type Evidence} from '../../learning-runtime/src/index.js';
 import {curriculumPath,activeLesson,planGuidedCourse,reviewCandidates} from './curriculum.js';
 import {courseEligible} from './course.js';
+import {lessonTaken} from './lesson-script.js';
 import type {LearningGoal} from './adaptive-session.js';
 /* the sounds module, and any later lesson that is characters on their own */
 const scriptOnly=(pack:Pack,ids:readonly string[])=>{const kinds=new Map(pack.units.map(u=>[u.id,u.kind])),units=new Map(pack.competencies.map(c=>[c.id,c.unitId]));return ids.every(id=>kinds.get(units.get(id)??'')==='grapheme')};
@@ -20,10 +21,11 @@ export function foundationSkills(pack:Pack){
  }
  return ids;
 }
-/** The lesson a session is built around. */
+/** The lesson a session is built around: the next one not yet gone through,
+ * then whatever still needs work. */
 export function dailyLesson(pack:Pack,state:LearnerState){
  const rows=curriculumPath(pack,state);
- for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!l.complete&&!isFoundation(pack,m.id,l));if(lesson)return {module:m,lesson}}
+ for(const fresh of [true,false])for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!l.complete&&!isFoundation(pack,m.id,l)&&(!fresh||!lessonTaken(state,l.competencyIds)));if(lesson)return {module:m,lesson}}
  return activeLesson(pack,state);
 }
 export function nextFoundation(pack:Pack,state:LearnerState){
@@ -47,6 +49,9 @@ export function planDailySession(pack:Pack,state:LearnerState,candidates:Decisio
  const returning=events.length>sessionEvents.length;
  if(returning&&seen.length<WARM_UP){const again=warmUp(pack,state,candidates,seen,now);if(again)return again}
  const basics=foundationSkills(pack),basic=(d:Decision)=>d.exercise.competencyIds.every(id=>basics.has(id));
+ /* no word more than twice in one sitting: a session ends rather than grinds */
+ const asked=new Map<string,number>();for(const id of seen)for(const c of pack.exercises.find(e=>e.id===id)?.competencyIds??[])asked.set(c,(asked.get(c)??0)+1);
+ candidates=candidates.filter(d=>d.exercise.competencyIds.some(c=>(asked.get(c)??0)<2));
  const plan=(pool:Decision[],lessonId?:string)=>planGuidedCourse(pack,state,pool,seen,events,lessonId,goal,sessionEvents,now,lessonId?undefined:anchorId);
  if(returning&&(seen.length===6||seen.length===11)){const next=nextFoundation(pack,state);const taste=next&&plan(candidates.filter(basic),next.lesson.id);if(taste)return taste}
  return plan(candidates.filter(d=>!basic(d)))??(seen.length?null:plan(candidates));
