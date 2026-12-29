@@ -1730,6 +1730,7 @@
         "summary": "Speech utilities, lab items and an HVPT block validator exist. No perception or production outcome has been measured.",
         "limitations": [
           "No human listener or acoustic validation.",
+          "RES-ZH-02 simulation: treating a contextual tone as a lexical key can count one unit twice. No observed pronunciation.",
           "Audio assets are excluded from the public release.",
           "Contrast inventories are incomplete."
         ],
@@ -1771,6 +1772,7 @@
       ],
       "revisionCriteria": [
         "Revise if perception and production measures are not separable.",
+        "Recheck lexical counts if adding a tone annotation changes the number of units.",
         "Remove blocks with insufficient speaker and token sampling."
       ],
       "roadmapMilestone": "M2-MEASUREMENT",
@@ -2194,6 +2196,7 @@
         "limitations": [
           "No comprehension outcome data.",
           "Tokenisation errors bias coverage.",
+          "RES-ZH-02 simulation: with limited ICU data, word segmentation tied whitespace and missed all 12 synthetic joins.",
           "Interest and background knowledge are sparse."
         ],
         "lastReviewed": "2026-12-27"
@@ -2234,6 +2237,7 @@
       ],
       "revisionCriteria": [
         "Revise if predicted comprehensibility does not correlate with comprehension.",
+        "Recheck boundary counts when the segmenter or its data change.",
         "Broaden uncertainty when validation fails."
       ],
       "roadmapMilestone": "M2-MEASUREMENT",

@@ -444,10 +444,30 @@
       "evidenceReference": "Phase-1 synthetic scientific fixtures; individual provenance and limitations are recorded in science/fixtures/*.json and science/README.md.",
       "verificationStatus": "documented-synthetic",
       "appliesTo": [
-        "science/fixtures/**"
+        "science/fixtures/language-pair-program.json",
+        "science/fixtures/mandarin-diagnostics-demo.json",
+        "science/fixtures/repertoire.json",
+        "science/fixtures/transfer-features.json"
       ],
       "quarantine": false,
       "notes": "Synthetic diagnostic and transfer fixtures. Draft, not independently validated instruction or human evidence."
+    },
+    {
+      "id": "prov-zh-segmentation-ids",
+      "sourceId": "src-zh-segmentation-ids",
+      "sourceUrl": "languages/zh/graph.json",
+      "authorOrRightsHolder": "Open Language contributors (graph). OpenAI Codex via OpenQuota (synthetic ID sequences).",
+      "license": "CC0-1.0",
+      "attributionRequirements": "No attribution required. Retain the source and limitations for reproducibility.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "RES-ZH-02, 2026-12-29. Six lists of unit IDs from src-fixture-zh (2026-12-27, CC0-1.0). See science/results/RES-ZH-02.md.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "science/fixtures/mandarin-segmentation.json"
+      ],
+      "quarantine": false,
+      "notes": "Only the synthetic ID combinations. No demo material, external text, annotations by human reviewers or learner records."
     },
     {
       "id": "prov-ud-es-gsd-derived",

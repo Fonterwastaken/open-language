@@ -613,9 +613,12 @@
       "existingEvidence": {
         "level": "theory",
         "summary": "A pronunciation evidence contract and HVPT block validator exist. No human listener or acoustic outcome is included.",
-        "sources": [],
+        "sources": [
+          "science/results/RES-ZH-02.md (synthetic software check only)"
+        ],
         "limitations": [
           "No listener study.",
+          "RES-ZH-02 simulation: the same unit can have two tone keys. A planned tone is not a recorded pronunciation.",
           "No audio assets in the public release.",
           "ASR performance varies by accent and device."
         ]
@@ -672,6 +675,7 @@
       ],
       "revisionCriteria": [
         "Revise permitted claims if ASR predicts intelligibility for a narrow use.",
+        "Check whether changing only the tone context changes lexical coverage.",
         "Revise blocks with insufficient variability."
       ],
       "rejectionCriteria": [
@@ -713,10 +717,13 @@
       "existingEvidence": {
         "level": "theory",
         "summary": "A coverage heuristic, uncertainty range, story adapter and balance report exist. None is validated against comprehension.",
-        "sources": [],
+        "sources": [
+          "science/results/RES-ZH-02.md (synthetic software check only)"
+        ],
         "limitations": [
           "No comprehension outcome data.",
           "Tokenisation bias.",
+          "RES-ZH-02 simulation: the same Node executable recovered 0 or 12 of 12 synthetic joins with different ICU data.",
           "Sparse interest and background knowledge."
         ]
       },
@@ -766,6 +773,7 @@
       ],
       "revisionCriteria": [
         "Revise if predictions do not correlate with comprehension.",
+        "Compare boundary probes before combining counts from different runtimes.",
         "Broaden uncertainty when validation fails."
       ],
       "rejectionCriteria": [
