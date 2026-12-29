@@ -1,7 +1,7 @@
 # Rights-cleared corpus intelligence
 
 Open Language publishes **aggregate, reproducible statistics** from
-rights-cleared sources. Raw corpora stay outside Git. No frequency is invented,
+rights-cleared sources. Raw corpora stay outside this repository. No frequency is invented,
 and no synthetic fixture is presented as empirical evidence.
 
 Implementation: `scripts/corpus-derive.mjs` and
@@ -12,7 +12,7 @@ record `prov-ud-es-gsd-derived` plus `npm run provenance`.
 
 | ID | Source | Version / commit | Modality | Licence | Redistribution | Derived statistics | Kept in Git |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `CORPUS-UD-ES-GSD-STATS` | [UD Spanish-GSD](https://github.com/UniversalDependencies/UD_Spanish-GSD) | `v2.18`, commit `1b694f5c6bbeed3b130c6eeae75d70836a360832`, 2026-11-10 | written | **CC BY-SA 4.0** | allowed with attribution + share-alike | allowed with attribution + share-alike | only the aggregate derivation |
+| `CORPUS-UD-ES-GSD-STATS` | [UD Spanish-GSD](https://github.com/UniversalDependencies/UD_Spanish-GSD) | `v2.18`, commit `1b694f5c6bbeed3b130c6eeae75d70836a360832`, committed 2026-11-10 | written | **CC BY-SA 4.0** | annotations with attribution + share-alike | allowed with attribution + share-alike | aggregate derivation and reconciliation |
 | `es-synthetic` | project-authored synthetic fixture | `0.1.0` | written | CC0-1.0 | allowed | allowed | synthetic counts |
 | `zh-synthetic` | project-authored synthetic fixture | `0.1.0` | written | CC0-1.0 | allowed | allowed | synthetic counts |
 
@@ -29,30 +29,74 @@ evidence about a language.
 - Commit used: **`1b694f5c6bbeed3b130c6eeae75d70836a360832`**.
 - Files: `es_gsd-ud-train.conllu` (14,186 sentences), `es_gsd-ud-dev.conllu`
   (1,400), `es_gsd-ud-test.conllu` (427); 16,013 sentences.
-- Annotation: AnCora-derived UD v2 with automatic morphology components noted
-  in the source README. Genres are written newspaper/encyclopedic; there is no
-  spoken or learner subcorpus.
+- [Source documentation](https://github.com/UniversalDependencies/UD_Spanish-GSD/blob/1b694f5c6bbeed3b130c6eeae75d70836a360832/README.md):
+  the data come from the legacy Universal Dependency Treebank. Automatic
+  morphology used tools trained on AnCora. Written blogs, news, reviews and
+  wiki text can reflect genre bias and annotation errors.
 - Derived totals (non-punctuation tokens, excluding `PUNCT`/`SYM`):
   382,595 tokens, mean 23.893 tokens/sentence, median 21, 36,291 distinct
-  lemmas.
+  keys.
 - Graph cross-check: `café` (13 lemma counts) and `hola` (5) match graph unit
-  forms; `gracias` and `por favor` do not match the lemma table as written.
-  These are **method artefacts**, not evidence that the forms are absent:
-  `gracias` has source lemma `gracia`, and `por favor` is tokenized as `por` +
-  `favor`.
+  forms. The two misses need a different check.
+
+## Why two Spanish forms miss the lookup
+
+[TASK-CORPUS-ES-RECONCILE](https://github.com/Fonterwastaken/open-language/issues/5)
+· `PROG-LANG-ES-01` · `SCI-INP-002` · `CONTRACT-10` and `CONTRACT-02`.
+**Observational draft.** Both forms occur in the sample. Their intended
+senses remain open for a Spanish linguist.
+
+The [derivation](../scripts/corpus-derive.mjs) lowercases each
+[graph form](../languages/es/graph.json) with the Spanish locale and looks
+it up as **one** key. It keeps the original case of `LEMMA`, falling back to
+`FORM` for a missing lemma. Neither target occurs as a single key even if we also
+lowercase the corpus keys. The [predictions recorded before reading the files](https://github.com/Fonterwastaken/open-language/issues/5#issuecomment-8185285138)
+concerned inflection and word boundaries.
+
+| Graph unit | What the [source check](../tests/corpus-es-reconcile.test.mjs) finds | Disposition and decision for a Spanish reviewer |
+| --- | --- | --- |
+| `ES-LEX-GRACIAS` · *gracias* | Some matches have lemma *gracia*, tag `NOUN` and `Number=Plur` together, even before *a*. Some exact-lemma matches lack the plural marker. The probe also finds case variants of the lemma and, separately, proper-noun tags. | **Inflection explains part of the mismatch.** Other forms also map to *gracia*. Check context for gratitude (`ES-SENSE-GRACIAS-THANKS`), a causal reading of *gracias a*, other nominal uses or a name. |
+| `ES-LEX-PORFAVOR` · *por favor* | No single word matches. Two consecutive words match after lowercasing their forms, with the respective lemmas *por* and *favor*. A literal lowercase pair search finds none. | **Two-word tokenization.** Check whether the occurrences actually mark a polite request (`ES-SENSE-PORFAVOR-REQUEST`). Adjacency alone cannot establish that function. |
+
+The distinction between gratitude and cause is documented in RAE/ASALE,
+*Diccionario de la lengua española*, 24th ed., entry *gracia*, subentries
+*gracias* and *gracias a* (reference only). It does not label these occurrences.
+
+The check pools all three splits above. It reads [CoNLL-U](https://universaldependencies.org/format.html)
+integer word IDs, ignoring range headers and decimal nodes. A pair requires
+consecutive IDs in one sentence. Punctuation, symbols and missing tags break
+a pair. The check compares Spanish-lowercased forms without stemming or
+stripping accents. It reports presence only. Tag checks are exploratory.
+
+A separate Codex session independently reproduced the misses and surface
+matches from the same files. Both agents may share assumptions. There is
+no human linguistic decision or learner data. Keep the graph and coverage
+claims unchanged pending review. Recheck both rows if the inputs or lookup
+rules change. The source and code above clarify the derivation's shorthand
+for provenance, genres and casing.
 
 ## Reproduce the analysis
 
+From the repository root after `npm ci` and `npm run build`, use a fresh
+external directory. Verify the committed result before interpreting it.
+
 ```sh
-git clone --depth 1 https://github.com/UniversalDependencies/UD_Spanish-GSD /tmp/ud-es
-node scripts/corpus-derive.mjs --source /tmp/ud-es --write corpora/derived/ud-es-gsd.json
-node scripts/corpus-derive.mjs --source /tmp/ud-es --check
+OL_UD_ES_DIR=$(mktemp -d /tmp/ol-ud-es.XXXXXXXX) &&
+  export OL_UD_ES_DIR &&
+  git -C "${OL_UD_ES_DIR:?}" init -q &&
+  git -C "$OL_UD_ES_DIR" fetch --no-tags --depth=1 https://github.com/UniversalDependencies/UD_Spanish-GSD 1b694f5c6bbeed3b130c6eeae75d70836a360832 &&
+  git -C "$OL_UD_ES_DIR" -c core.autocrlf=false checkout --detach FETCH_HEAD &&
+  node scripts/corpus-derive.mjs --source "$OL_UD_ES_DIR" --check &&
+  node scripts/factory-cli.mjs validate &&
+  node --test tests/corpus-es-reconcile.test.mjs
 ```
 
-Or through the CLI:
+All four tests should pass. With `OL_UD_ES_DIR` unset the source test skips,
+leaving the manifest check and two synthetic controls. To check the
+derivation through the CLI:
 
 ```sh
-node scripts/factory-cli.mjs analyze --source /tmp/ud-es --check
+node scripts/factory-cli.mjs analyze --source "${OL_UD_ES_DIR:?}" --check
 ```
 
 The script verifies:
@@ -63,8 +107,8 @@ The script verifies:
 4. the three expected `.conllu` files exist.
 
 It then computes per-file SHA-256 and byte size, sentence/token counts, sentence
-length buckets, UPOS counts, top 30 lemmas, distinct lemma count and a
-case-folded graph-form coverage probe. It writes the same JSON bytes on the same
+length buckets, UPOS counts, top 30 lemmas, distinct lemma count and the
+graph-form lookup described above. It writes the same JSON bytes on the same
 commit, so `--check` is a real reproducibility check.
 
 ## Derivation contents and claim boundary
@@ -77,7 +121,7 @@ commit, so `--check` is a real reproducibility check.
 - `analysis.totals`: aggregate counts, mean/median, length buckets;
 - `analysis.upos` and `analysis.topLemmas`: count lists, not per-token data;
 - `analysis.graphCrossCheck`: matched/missing graph forms and a caveat;
-- `claims.supported` and `claims.notClaimed`;
+- `claims.empirical` and `claims.notClaimed`;
 - `limitations`: genre, annotation, lemma-vs-form, multiword and evidence limits;
 - `provenance`.
 
@@ -91,18 +135,27 @@ performance or efficacy. A corpus count is evidence about a corpus.
 
 ## Rights and attribution rules
 
-CC BY-SA 4.0 is a **share-alike** licence. For this derivation:
+Open Language contributors distribute the aggregate derivation and the
+two-form reconciliation under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+They add filtering, aggregation and comparisons with graph forms to annotations
+by Universal Dependencies Spanish-GSD contributors. For the legacy data see
+McDonald et al., [*Universal Dependency Annotation for Multilingual Parsing*](https://aclanthology.org/P13-2017/)
+(ACL 2013). The [treebank licence](https://github.com/UniversalDependencies/UD_Spanish-GSD/blob/1b694f5c6bbeed3b130c6eeae75d70836a360832/LICENSE.txt)
+covers annotations. The underlying text has separate rights and stays outside
+this repository.
 
-- attribute “Universal Dependencies Spanish-GSD contributors (AnCora-derived)”
-  and “Open Language contributors”;
+For the derivation and reconciliation:
+
+- credit Universal Dependencies Spanish-GSD contributors for the annotation
+  and Open Language contributors for the derivation and reconciliation;
 - link to <https://creativecommons.org/licenses/by-sa/4.0/>;
 - indicate modifications (aggregation, token filtering, graph cross-check);
-- distribute adaptations of the derivation under CC BY-SA 4.0;
+- distribute adaptations under CC BY-SA 4.0;
 - keep the source repository and exact commit visible;
 - do not imply endorsement by UD or the source authors.
 
-The registry record `prov-ud-es-gsd-derived` carries these terms. The generic
-synthetic record deliberately no longer covers `corpora/derived/**`.
+The registry records these terms for the JSON derivation under
+`prov-ud-es-gsd-derived`. The generic synthetic record excludes `corpora/derived/**`.
 
 ## Adding a corpus
 
@@ -128,8 +181,8 @@ path at build/test time; they are never committed.
 ```sh
 npm run provenance
 npm run provenance:release
-node scripts/corpus-derive.mjs --source /tmp/ud-es --check
-node scripts/factory-cli.mjs analyze --source /tmp/ud-es --check
+node scripts/corpus-derive.mjs --source "${OL_UD_ES_DIR:?}" --check
+node scripts/factory-cli.mjs analyze --source "${OL_UD_ES_DIR:?}" --check
 npm test
 ```
 
