@@ -75,4 +75,7 @@ await mkdir('dist/character-data',{recursive:true});
 const root='node_modules/hanzi-writer-data';const available=[];
 for(const char of characters){try{const bytes=await readFile(root+'/'+char+'.json');const data=JSON.parse(bytes);if(!Array.isArray(data.medians)||!data.medians.length||data.medians.length!==data.strokes.length)throw Error('Invalid character data '+char);const key=char.codePointAt(0).toString(16);await writeFile('dist/character-data/'+key+'.json',bytes);available.push(char)}catch(e){if(e.code!=='ENOENT')throw e}}
 await cp(root+'/ARPHICPL.TXT','dist/character-data/ARPHICPL.TXT');await writeFile('dist/character-data/credits.json',JSON.stringify({source:'hanzi-writer-data 2.0.1 / Make Me a Hanzi / Arphic Technology',license:'Arphic Public License',url:'https://github.com/chanind/hanzi-writer-data',characters:available}));
+/* what each character is made of; LGPL, shipped with its licence texts */
+await cp('content/mandarin/character-origins.json','dist/character-data/origins.json');
+await cp('content/mandarin/character-origins-licence','dist/character-data/origins-licence',{recursive:true});
 console.log('Practice media:',entries.length,'synthetic preview files;',available.length,'characters with stroke data. No held-out audio generated.');

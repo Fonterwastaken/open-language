@@ -20,7 +20,7 @@ test('the first lesson introduces the language, then works each word in differen
   const kinds=script.steps.map(s=>s.kind);
   assert.deepEqual(kinds.slice(0,4),['sounds','ear','writing','meet']);
   assert.equal(kinds.at(-1),'story');
-  for(const kind of ['say','trace','listen','match','read','scene','write'])assert.ok(kinds.includes(kind),kind);
+  for(const kind of ['trace','hand','dictation','listen','match','read','scene','write'])assert.ok(kinds.includes(kind),kind);
   const asked=script.steps.filter(s=>s.word).map(s=>s.kind+':'+s.word.form);
   assert.equal(new Set(asked).size,asked.length,'no word is asked the same way twice');
   for(const word of script.words){

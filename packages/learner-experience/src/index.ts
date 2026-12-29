@@ -15,9 +15,9 @@ import {snapshot,restore,type SessionItem,type SessionDraft} from '../../learnin
 import {canonicalEvent,type EventStore} from '../../storage/src/index.js';
 export const MINUTES=[5,10,15,20] as const;
 export const GOALS=['everyday','conversation','reading','travel'] as const;
-export type Preferences={minutes:typeof MINUTES[number];goal:typeof GOALS[number];start:'beginner'|'some';showPinyin:boolean;audioRate:0.75|1;theme:'system'|'light'|'dark'};
-export const defaults:Preferences={minutes:10,goal:'everyday',start:'beginner',showPinyin:true,audioRate:1,theme:'system'};
-export function preferences(raw:unknown):Preferences{const r=(raw&&typeof raw==='object'?raw:{}) as Partial<Preferences>;return {minutes:MINUTES.includes(r.minutes!)?r.minutes!:10,goal:GOALS.includes(r.goal!)?r.goal!:'everyday',start:r.start==='some'?'some':'beginner',showPinyin:r.showPinyin!==false,audioRate:r.audioRate===.75?.75:1,theme:r.theme==='dark'||r.theme==='light'?r.theme:'system'}}
+export type Preferences={minutes:typeof MINUTES[number];goal:typeof GOALS[number];start:'beginner'|'some';showPinyin:boolean;audioRate:0.75|1;theme:'system'|'light'|'dark';practice:'standard'|'challenge'};
+export const defaults:Preferences={minutes:10,goal:'everyday',start:'beginner',showPinyin:true,audioRate:1,theme:'system',practice:'standard'};
+export function preferences(raw:unknown):Preferences{const r=(raw&&typeof raw==='object'?raw:{}) as Partial<Preferences>;return {minutes:MINUTES.includes(r.minutes!)?r.minutes!:10,goal:GOALS.includes(r.goal!)?r.goal!:'everyday',start:r.start==='some'?'some':'beginner',showPinyin:r.showPinyin!==false,audioRate:r.audioRate===.75?.75:1,theme:r.theme==='dark'||r.theme==='light'?r.theme:'system',practice:r.practice==='challenge'?'challenge':'standard'}}
 export type Mode='practice'|'placement'|'assessment';
 export type SessionRecord=Summary&{id:string;endedAt:number;policy:Policy;endReason?:'planned'|'exhausted'|'manual'};
 export type Summary={attempts:number;independent:number;assisted:number;notMatched:number;unverified?:number;newDemonstrated:number;activeMs:number;mode:Mode;endReason?:'planned'|'exhausted'|'manual'};

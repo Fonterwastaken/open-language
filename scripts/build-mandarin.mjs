@@ -149,6 +149,19 @@ const repairAudit=repairCoverage(pack);await writeFile('work/repair-coverage.jso
 const reserve=buildCoreReserve(pack,await rows('core-reserve-draft'),depthRows,labSource);await mkdir('work',{recursive:true});await writeFile('work/core-lexical-reserve.json',JSON.stringify(reserve,null,2)+'\n');console.log('R34 CORE RESERVE '+JSON.stringify({candidates:reserve.items.length,sourceRows:reserve.sourceRows,skips:reserve.skips,status:reserve.status}));
 // All language-specific source data stays outside the universal runtime.
 const coreIds=coreLexemes(pack),coreBy=new Map(pack.units.map(u=>[u.id,u])),reservedIds=new Set(reserve.items.map(i=>i.unitId));console.log('OL-04 COHORT '+JSON.stringify(coreIds));console.log('OL-04 MISSING RESERVE '+JSON.stringify(coreIds.filter(id=>!reservedIds.has(id)).map(id=>[coreBy.get(id).form,coreBy.get(id).gloss])));
+// A review has to be able to count. Words whose only meaning check belongs to
+// the first teaching pass (recorded as helped) get the same question unhelped.
+{
+ const words=new Set(pack.units.filter(u=>['lexeme','function','morpheme'].includes(u.kind)).map(u=>u.id));
+ const checks=pack.exercises.filter(e=>e.partition==='practice'&&e.type==='recognize'&&e.choices&&e.competencyIds.length===1&&!e.probeFor?.length&&!e.scenario&&!e.readingStoryId);
+ const plain=new Set(checks.filter(e=>!e.guidedStage).map(e=>e.competencyIds[0]));let added=0;
+ for(const {guidedStage,...e} of checks.filter(e=>e.guidedStage)){
+  const skill=e.competencyIds[0],unit=pack.competencies.find(c=>c.id===skill)?.unitId;
+  if(plain.has(skill)||!words.has(unit))continue;
+  const id=`check.meaning.${skill}`;pack.exercises.push({...e,id,contextId:id});plain.add(skill);added++;
+ }
+ console.log('REVIEW CHECKS added '+added);
+}
 await writeFile('language-packs/mandarin.json',JSON.stringify(pack,null,2)+'\n');
 const recordingTargets=[...pack.units.filter(u=>u.kind==='lexeme'||['desire','negation','question'].includes(u.id)).map(u=>({id:`audio.${u.id}`,text:u.form,citationPinyin:u.transliteration,kind:'lexical',sourceId:u.id})),...pack.learningContent.stories.flatMap(story=>story.lines.map((l,i)=>({id:`audio.story.${story.id}.${i+1}`,text:l.text,citationPinyin:l.transliteration,kind:'utterance',sourceId:story.id})))];
 for(const group of [labSource.tones,labSource.phonemes,labSource.listening])for(const [id,text,citationPinyin] of group)recordingTargets.push({id:`audio.lab.${id}`,text,citationPinyin,kind:'utterance',sourceId:id});
