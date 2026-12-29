@@ -1211,6 +1211,7 @@ details.chapter .stop.done > .dot { background: var(--accent); }
 .lp-example { display: grid; gap: 10px; justify-items: center; padding: 14px 10px; border: 0; border-radius: var(--radius); background: var(--surface); color: inherit; }
 .lp-use { display: block; margin-top: 4px; color: var(--muted, #9a9a9a); font-size: 0.85em; }
 .lp-zh { font-size: 1.25em; }
+.lp-display { font-size: 1.6em; white-space: pre-line; text-align: center; margin: 8px 0 12px; }
 .lp-hit { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent, #ff5a36); text-underline-offset: 4px; }
 .lp-break { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; background: none; font-weight: 650; color: var(--accent); }
 .lp-learned em { display: block; font-style: normal; font-size: 0.75rem; color: var(--muted); }

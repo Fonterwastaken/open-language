@@ -72,6 +72,23 @@ export const scenes:Readonly<Record<string,Scene>>={
   {what:'They point across the road.',say:['在那里，前面。','zài nà lǐ, qián miàn.','It’s over there, in front.'],replies:['谢谢！','对不起！','再见！']},
   {what:'Thank them and go.',replies:['谢谢你！','没关系。','你好。']},
  ]},
+ 'connected-travel-1':{title:'On the platform',turns:[
+  {what:'Someone asks where the platform is.',say:['请问，站台在哪里？','qǐng wèn, zhàn tái zài nǎ lǐ?','Excuse me, where is the platform?'],replies:['在那里。','我去北京。','谢谢你！']},
+  {what:'You want to know which carriage.',replies:['三号车厢。','我的座位。','对不起。']},
+  {what:'The train is here. Time to get on.',replies:['上车。','下车。','停车。']},
+  {what:'You are on board. Thank the attendant.',say:['请坐。','qǐng zuò.','Please sit down.'],replies:['谢谢！','对不起！','再见！']},
+ ]},
+ 'connected-actions-3':{title:'In a meeting',turns:[
+  {what:'The meeting starts.',say:['开会了。','kāi huì le.','The meeting has started.'],replies:['好的。','对不起。','谢谢你。']},
+  {what:'You have a question for the team.',replies:['我可以提问吗？','我可以坐吗？','我可以进吗？']},
+  {what:'Your manager asks for ideas.',say:['你有什么建议？','nǐ yǒu shén me jiàn yì?','Do you have any suggestions?'],replies:['我建议检查。','我很累。','我是学生。']},
+  {what:'You thank everyone.',replies:['谢谢你们！','再见！','对不起！']},
+ ]},
+ 'connected-people-2':{title:'Who is who at work',turns:[
+  {what:'Someone asks what you do.',say:['你是做什么的？','nǐ shì zuò shén me de?','What do you do?'],replies:['我是工程师。','我是老板。','我是学生。']},
+  {what:'You introduce your boss.',replies:['这是我的老板。','这是我的儿子。','这是我的朋友。']},
+  {what:'Someone asks where the customer is.',say:['顾客在哪里？','gù kè zài nǎ lǐ?','Where is the customer?'],replies:['在那里。','我是顾客。','我不喜欢。']},
+ ]},
 };
 
 /** Everything a lesson says aloud, so the build can give it a recording. */
