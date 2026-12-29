@@ -26,7 +26,7 @@
     "packages/learner-experience/src/backup.ts": "cf78fb2fb4d59f3e2ffaa8dfac6b7641b1fe8314efc384c47361d72014342487",
     "packages/learner-experience/src/catalog.ts": "159b3762f1925319e10fcbe07fbdada8ff1587187478ca344749596607476870",
     "packages/learner-experience/src/character-families.ts": "ac59dcbb3a5207e8883331b4d1e107c016b1f679d3e227ad9fc0a504813de4c3",
-    "packages/learner-experience/src/connections.ts": "ac20245cb35c83d548a5d26c57c61f9add485a4ac05a975be03005f5c7d9cda4",
+    "packages/learner-experience/src/connections.ts": "01e45862b8347acc4e749d88d7eeac0f402438a1ccdf6c9b2c481303e4a9734b",
     "packages/learner-experience/src/conversation-repair.ts": "54cf4b2ca4397310be2406ba00ab179109f83286231cb610932e3710e1b3f7b5",
     "packages/learner-experience/src/course-listening.ts": "6a36bdf11e675ce2cd0d62a07f9824e6e3613e9a6b76f034710344cb9bf4a1a6",
     "packages/learner-experience/src/course.ts": "aca8823a272725c86f5b70ec979463f3312627a7faa7398018a6ebaf230a54f4",

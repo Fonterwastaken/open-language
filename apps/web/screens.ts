@@ -4,6 +4,13 @@
 
 export const esc=(x:unknown)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 
+const backIcon='<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+/** The one header every screen uses, so titles stay put between screens. */
+export function pageHead(title:string,back?:{label:string;href?:string;id?:string},aside=''){
+ const b=!back?'':back.href?`<a class="icon-btn page-back" href="${back.href}" aria-label="${esc(back.label)}">${backIcon}</a>`:`<button type="button" class="icon-btn page-back" id="${back.id}" aria-label="${esc(back.label)}">${backIcon}</button>`;
+ return `<header class="screen-head page-head">${b}<h1>${esc(title)}</h1>${aside}</header>`;
+}
+
 /** Chinese practice-grid cells for short words; plain Han text for sentences
  * and for anything that is not Chinese. */
 export function tian(form:string,size:'sm'|'md'|'lg'='md'){
@@ -50,7 +57,7 @@ function fadingTiles(words:{form:string}[]){let width=0;return words.filter(w=>{
 export function todayScreen(d:Today){
  const mins=Math.floor(d.todayMinutes);
  return `<section class="screen today">
- <header class="today-head"><h1>Today</h1><a class="goal-ring" href="#settings" aria-label="${mins} of ${d.minutes} minutes practised today. Change your daily goal"><span><strong>${mins} of ${d.minutes} min</strong><small>${d.streak?`${d.streak} ${d.streak===1?'day':'days'} running`:d.goalReached?'Goal reached':'Daily goal'}</small></span>${ring(d.todayMinutes,d.minutes,'Daily goal')}</a><a class="icon-btn" href="#settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l1 3 3 1 3 3-2 2 1 3-2 3-3-1-2 4h-3l-2-4-3 1-2-3 1-3-2-2 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg></a></header>
+ ${pageHead('Today',undefined,`<a class="goal-ring" href="#settings" aria-label="${mins} of ${d.minutes} minutes practised today. Change your daily goal"><span><strong>${mins} of ${d.minutes} min</strong><small>${d.streak?`${d.streak} ${d.streak===1?'day':'days'} running`:d.goalReached?'Goal reached':'Daily goal'}</small></span>${ring(d.todayMinutes,d.minutes,'Daily goal')}</a>`)}
  <article class="hero" style="--hero:${d.art.bg};--hero-ink:${d.art.fg}">${d.art.html}<div class="hero-copy"><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p><button type="button" class="primary big hero-start" id="start">${playIcon}${esc(d.action)}</button></div></article>
  ${d.fadingCount?`<a class="fading" href="#check"><span class="fading-tiles" aria-hidden="true">${fadingTiles(d.fading).map((w,i)=>`<b lang="zh-Hans" style="opacity:${(1-i*.14).toFixed(2)}">${esc(Array.from(w.form).slice(0,2).join(''))}</b>`).join('')}</span><span class="fading-copy"><strong>${d.fadingCount} ${d.fadingCount===1?'word':'words'} to check</strong><small>What do they mean?</small></span><span class="round-play">${playIcon}</span></a>`:d.understood?`<a class="fading" href="#library"><span class="fading-copy"><strong>You understand ${d.understood} ${d.understood===1?'word':'words'}</strong><small>See your collection</small></span></a>`:''}
  ${d.repair}
@@ -62,17 +69,22 @@ export function todayScreen(d:Today){
 export type Activity={title:string;detail:string;icon:string;href?:string;id?:string};
 export function placesScreen(d:{resume:boolean;error:string;places:string;activities:Activity[];repair:string}){
  const tile=(a:Activity)=>{const inner=`<span class="ic" aria-hidden="true">${a.icon}</span><strong>${esc(a.title)}</strong><small>${esc(a.detail)}</small>`;return a.href?`<a class="activity" href="${a.href}">${inner}</a>`:`<button type="button" class="activity" id="${a.id}">${inner}</button>`};
- return `<section class="screen practice-hub">${d.resume?'<a class="saved-lesson-link" href="#learn"><span><strong>Resume your lesson</strong><small>Conversation and speaking open again once it is finished.</small></span><span aria-hidden="true">›</span></a>':''}<header class="screen-head"><h1>Places</h1><p class="error" role="alert">${esc(d.error)}</p></header>
+ return `<section class="screen practice-hub">${d.resume?'<a class="saved-lesson-link" href="#learn"><span><strong>Resume your lesson</strong><small>Conversation and speaking open again once it is finished.</small></span><span aria-hidden="true">›</span></a>':''}${pageHead('Places')}<p class="error" role="alert">${esc(d.error)}</p>
  ${d.places?`<div class="place-grid">${d.places}</div><a class="textbutton" href="#course">All lessons</a>`:''}
  <section class="section"><h2>Ways to practise</h2><div class="activity-grid">${d.activities.map(tile).join('')}</div></section>
  ${d.repair}</section>`;
 }
 
-export function vocabularyHeader(d:{understood:number;due:number;written:number;estimate?:{estimate:number;total:number;when:string}}){
- return `<section class="vocab"><p class="vocab-number"><strong>${d.understood}</strong><span>${d.understood===1?'word':'words'} you understand</span></p>
+/** The way into the character map. */
+export const mapEntry=(lit:number)=>`<a class="map-entry" href="#map"><span><strong>Your character map</strong><small>${lit?`${lit} ${lit===1?'character':'characters'} lit`:'Lights up as you learn'}</small></span><i aria-hidden="true">›</i></a>`;
+
+export function vocabularyHeader(d:{lit:number;understood:number;due:number;written:number;estimate?:{estimate:number;total:number;when:string}}){
+ const [count,what]=d.understood||!d.due?[d.understood,`${d.understood===1?'word':'words'} you understand`]:[d.due,`${d.due===1?'word':'words'} to check`];
+ return `<section class="vocab"><p class="vocab-number"><strong>${count}</strong><span>${what}</span></p>
  <div class="row wrap">${d.due?`<a class="primary" href="#check">${playIcon}Check ${Math.min(d.due,10)} ${Math.min(d.due,10)===1?'word':'words'}</a>`:''}<button type="button" class="secondary" id="size-test">${d.estimate?'Measure again':'Measure my vocabulary'}</button></div>
  ${d.estimate?`<p class="small">Estimate on ${esc(d.estimate.when)}: about ${d.estimate.estimate.toLocaleString('en')} of the ${d.estimate.total.toLocaleString('en')} words in this course.</p>`:''}
- <p class="small"><a href="#progress">${d.written} written from memory · all progress ›</a></p></section>`;
+ <p class="small"><a href="#progress">${d.written?`${d.written} written from memory · `:''}See progress ›</a></p></section>
+ ${mapEntry(d.lit)}`;
 }
 
 export type CheckCard={index:number;total:number;form:string;sizing:boolean;answered?:{ok:boolean;typed:string;meaning:string;pinyin:string;self:boolean}};
@@ -108,7 +120,7 @@ export function progressScreen(d:Progress){
  const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
  const goal=(g:Goal)=>`<div class="goal"><div class="goal-head"><h3>${esc(g.title)}</h3>${chip(g)}</div><p class="small">${esc(g.description)}</p>${meter(g.done,g.total,g.title)}<small>${g.done} of ${g.total} recalled · ${g.checked} used in a new situation</small>${g.next&&!d.busy&&g.done<g.total?`<button type="button" class="textbutton compact" data-course-lesson="${esc(g.next.id)}">Practise “${esc(g.next.title)}”</button>`:''}</div>`;
  return `<section class="screen progress">
- <header class="screen-head"><h1>Progress</h1></header>
+ ${pageHead('Progress',{label:'Back to Words',href:'#library'})}
  <section class="section"><div class="section-head"><h2>Written from memory</h2><a href="#library">All words</a></div>
   ${d.words.length?`<div class="tile"><div class="row wrap"><span class="big-number">${known}</span><p class="small">${known===1?'word':'words'}${d.patterns?` and ${d.patterns} sentence ${d.patterns===1?'pattern':'patterns'}`:''}${review?` · ${review} to revisit (red frame)`:''}</p></div><ul class="collection">${d.words.slice(0,24).map(w=>`<li class="${w.review?'review':''}">${tian(w.form,'sm')}<span>${esc(w.pinyin)}</span></li>`).join('')}</ul></div>`:`<div class="empty"><p>A word appears here once you write it without a hint.</p><a class="primary compact" href="#learn">Start a lesson</a></div>`}
  </section>

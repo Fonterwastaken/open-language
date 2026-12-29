@@ -4,7 +4,7 @@ import {handwritingFeedback,type Stroke} from '../../packages/learner-experience
 import {glyphData} from './art.js';
 import {esc} from './screens.js';
 
-export async function mountTrace(host:HTMLElement,char:string,{memory=false}:{memory?:boolean}={}){
+export async function mountTrace(host:HTMLElement,char:string,{memory=false,onDone}:{memory?:boolean;onDone?:()=>void}={}){
  host.innerHTML='<p class="small" role="status">Loading strokes…</p>';
  const data=await glyphData(char);
  if(!host.isConnected)return;
@@ -19,6 +19,7 @@ export async function mountTrace(host:HTMLElement,char:string,{memory=false}:{me
   guide.setAttribute('points',m?m.map(p=>p.join(',')).join(' '):'');
   for(const el of [start,number,guide])el.toggleAttribute('hidden',!m);
   if(m){start.setAttribute('cx',String(m[0][0]));start.setAttribute('cy',String(m[0][1]));number.setAttribute('x',String(m[0][0]));number.setAttribute('y',String(m[0][1]+16));number.textContent=String(index+1)}
+  if(!m&&onDone){onDone();onDone=undefined}
   svg.classList.toggle('complete',!m);svg.classList.toggle('helping',misses>=2);
   status.textContent=message||(m?`Stroke ${index+1} of ${total}`:(memory?'All strokes written.':'All strokes traced.'));
  };
