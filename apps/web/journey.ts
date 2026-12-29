@@ -8,11 +8,15 @@ export const STATUS_LABEL={write:'you can write it',know:'you know it',seen:'see
 const chips=(words:readonly PathWord[])=>words.length?`<span class="chips">${words.map(w=>`<button type="button" class="wchip ${w.status}" data-explore="${esc(w.form)}" lang="zh-Hans" aria-label="${esc(`${w.form}, ${w.gloss}, ${STATUS_LABEL[w.status]}`)}">${esc(w.form)}</button>`).join('')}</span>`:'';
 const legend='<ul class="legend" aria-label="Word colours"><li class="write">you can write it</li><li class="know">you know it</li><li class="seen">seen</li><li class="ahead">ahead</li></ul>';
 
-const stopItem=(s:Stop,here:boolean,locked:boolean)=>`<li class="stop${s.done?' done':''}${here?' here':''}"><i class="dot" aria-hidden="true"></i><div${here?' class="stop-card"':''}>
+const stopItem=(s:Stop,here:boolean,locked:boolean)=>{
+ /* the ring fills with the words the learner can write from memory */
+ const total=s.words.length,written=s.words.filter(w=>w.status==='write').length,pct=total?Math.round(100*written/total):0;
+ return `<li class="stop${s.done?' done':''}${here?' here':''}"><i class="dot" style="--p:${pct}" aria-hidden="true"></i><div${here?' class="stop-card"':''}>
  ${here?'<p class="small">You are here</p>':''}
  <button type="button" class="stop-title" data-course-lesson="${esc(s.lessonId)}"${locked?' disabled':''}>${esc(s.title)}</button>
+ ${total?`<small class="stop-meta">${written} of ${total} written from memory</small>`:''}
  ${chips(s.words)}
- ${here&&!locked?`<button type="button" class="primary big" data-course-lesson="${esc(s.lessonId)}">${s.words.some(w=>w.status!=='ahead')?'Carry on':'Start this stop'}</button>`:''}</div></li>`;
+ ${here&&!locked?`<button type="button" class="primary big" data-course-lesson="${esc(s.lessonId)}">${s.words.some(w=>w.status!=='ahead')?'Carry on':'Start this stop'}</button>`:''}</div></li>`;};
 const route=(stops:readonly Stop[],hereId:string,locked:boolean)=>`<ol class="route">${stops.map(s=>stopItem(s,s.lessonId===hereId,locked)).join('')}</ol>`;
 const bar=(done:number,total:number)=>`<span class="meter" aria-hidden="true"><i style="width:${total?Math.round(100*done/total):0}%"></i></span>`;
 
