@@ -466,7 +466,7 @@ function runLesson(script:LessonScript){
    return undefined;
   },
   finishReading:run=>persistPractice(run,recordReading(pack,run,crypto.randomUUID(),Date.now(),'reading')),
-  next:()=>{const next=dailyLesson(pack,j.state)?.lesson;return next&&!lessonTaken(j.state,next.competencyIds)&&scriptFor(next.id)?{title:next.title,open:()=>start()}:undefined},
+  next:()=>{const next=dailyLesson(pack,j.state)?.lesson;return next&&scriptFor(next.id)?{title:next.title,open:()=>start()}:undefined},
   closed:(finished,activeMs)=>{void Promise.all(pending).then(()=>{j.logLesson(answered,activeMs,finished);if(!j.item)render()})}});
 }
 function toneBar(){return `<div class="tone-bar" role="group" aria-label="Add a tone to the last syllable">${[1,2,3,4].map(n=>`<button type="button" class="t${n}" data-tone="${n}" aria-label="Tone ${n}"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="${CONTOURS[n]}"/></svg>${n}</button>`).join('')}</div>`}

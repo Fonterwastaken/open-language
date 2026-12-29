@@ -59,11 +59,12 @@ const after=(ids,at)=>{
 };
 const DAY=86400000,NOW=1e12;
 
-test('words that are fading come back in the next lesson, some written from meaning',{skip},()=>{
+test('words that are fading come back in the next lesson, written from meaning',{skip},()=>{
   const state=after(greeting.competencyIds,NOW-3*DAY);
   assert.equal(dueForReview(course,state,[],NOW).length,greeting.competencyIds.length);
   const opening=lessonScript(course,polite.id,state,false,new Set(),NOW).steps.filter(s=>s.review);
-  assert.deepEqual(opening.map(s=>s.kind),['read','write','read']);
+  /* words not yet written from memory are asked for in writing, not only recognised */
+  assert.deepEqual(opening.map(s=>s.kind),['write','write','write']);
   /* what is shown is what gets recorded: a task that asks from the meaning */
   assert.match(promptCard(opening[1].exercise.prompt).ask,/^How do you say/);
 });

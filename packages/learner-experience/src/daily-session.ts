@@ -5,7 +5,7 @@ import type {Pack,Exercise} from '../../language-ir/src/index.js';
 import {introduced,type LearnerState,type Decision,type Evidence} from '../../learning-runtime/src/index.js';
 import {curriculumPath,activeLesson,planGuidedCourse,reviewCandidates} from './curriculum.js';
 import {courseEligible} from './course.js';
-import {lessonTaken} from './lesson-script.js';
+import {lessonTaken,dueForReview} from './lesson-script.js';
 import type {LearningGoal} from './adaptive-session.js';
 /* the sounds module, and any later lesson that is characters on their own */
 const scriptOnly=(pack:Pack,ids:readonly string[])=>{const kinds=new Map(pack.units.map(u=>[u.id,u.kind])),units=new Map(pack.competencies.map(c=>[c.id,c.unitId]));return ids.every(id=>kinds.get(units.get(id)??'')==='grapheme')};
@@ -23,9 +23,19 @@ export function foundationSkills(pack:Pack){
 }
 /** The lesson a session is built around: the next one not yet gone through,
  * then whatever still needs work. */
+/* A lesson counts as settled when most of its words are written from memory, not just met. */
+const settled=(l:{done:number;total:number})=>l.done>=Math.ceil(l.total*.7);
+/* Past this many overdue words, the next session is a review of them, not new material. */
+const BACKLOG=6;
 export function dailyLesson(pack:Pack,state:LearnerState){
  const rows=curriculumPath(pack,state);
- for(const fresh of [true,false])for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!l.complete&&!isFoundation(pack,m.id,l)&&(!fresh||!lessonTaken(state,l.competencyIds)));if(lesson)return {module:m,lesson}}
+ const overdue=dueForReview(pack,state,[],Date.now());
+ if(overdue.length>BACKLOG){
+  const holder=rows.flatMap(m=>m.lessons.filter(l=>!l.extension&&l.competencyIds.some(id=>overdue.includes(id))).map(lesson=>({module:m,lesson})))[0];
+  if(holder)return holder;
+ }
+ /* the first lesson not yet settled: a new lesson waits for the ones before it */
+ for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!settled(l)&&!isFoundation(pack,m.id,l));if(lesson)return {module:m,lesson}}
  return activeLesson(pack,state);
 }
 export function nextFoundation(pack:Pack,state:LearnerState){

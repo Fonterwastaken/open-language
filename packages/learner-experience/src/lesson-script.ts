@@ -7,6 +7,7 @@ import {promptCard} from './prompt-card.js';
 import {characterNotes,scenes,type CharacterNote,type Scene} from './lesson-content.js';
 import {readingPath} from './path-reading.js';
 import {wordLinks,type WordLink} from './word-graph.js';
+import {courseDemonstrated} from './curriculum.js';
 
 export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string}[];links?:WordLink[]};
 export type Step=
@@ -208,12 +209,14 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* characters without a word of their own are met and traced first */
  marks.forEach(word=>steps.push({kind:'meet',word},{kind:'trace',char:firstChar(word),word}));
  /* what is fading comes back first; a short warm-up stands in when nothing is */
- const due=dueForReview(pack,state,lesson.competencyIds,now).slice(0,REVIEW_MOST);
- const recent=known.filter(id=>!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
- [...due,...recent.slice(0,Math.max(0,REVIEW_LEAST-due.length))].forEach((id,i)=>{
+ /* words met before that are not yet written from memory come back first, then what is due */
+ const open=known.filter(id=>wordOf(pack,id)&&meaningCheck(pack,id)&&!courseDemonstrated(pack,state,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0)).slice(0,REVIEW_LEAST);
+ const due=dueForReview(pack,state,[...lesson.competencyIds,...open],now).slice(0,Math.max(0,REVIEW_MOST-open.length));
+ const recent=known.filter(id=>!open.includes(id)&&!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
+ [...open,...due,...recent.slice(0,Math.max(0,REVIEW_LEAST-open.length-due.length))].forEach((id,i)=>{
   const word=wordOf(pack,id)!,recall=written(pack,id,state[id].attempts);
-  /* half are produced and half recognised; the harder setting produces them all */
-  const produce=!!recall&&(hard||(i+state[id].attempts)%2===0);
+  /* review writes from memory whenever the course has a written task: recognition alone does not prove the word */
+  const produce=!!recall;
   if(!produce)steps.push({kind:'read',word,exercise:meaningCheck(pack,id)!,review:true});
   else steps.push({kind:hard&&i%3===2?'dictation':'write',word,exercise:recall!,tiles:choiceTiles(word,i),typed:true,review:true});
  });
