@@ -57,6 +57,7 @@ const ART:Record<string,Art>={
  'next-daily':{motif:'bubble',bg:RED,char:'家'},'next-travel':{motif:'train',bg:SKY,char:'车'},'next-ideas':{motif:'idea',bg:JADE,char:'想'},'connected-daily':{motif:'cup',bg:SUN,char:'友'},'connected-travel':{motif:'street',bg:PLUM,char:'行'},'connected-ideas':{motif:'link',bg:INDIGO,char:'因'},'expanded-daily':{motif:'clock',bg:JADE,char:'人'},'expanded-travel':{motif:'train',bg:RED,char:'处'},'expanded-ideas':{motif:'idea',bg:PLUM,char:'问'},
  'bank-hsk1':{motif:'books',bg:JADE,char:'一'},'bank-hsk2':{motif:'books',bg:SKY,char:'二'},'bank-hsk3':{motif:'books',bg:PLUM,char:'三'},'bank-hsk4':{motif:'books',bg:INDIGO,char:'四'},'bank-hsk5':{motif:'books',bg:RED,char:'五'},
 };
+Object.assign(ART,{'lab-tone':{motif:'tones',bg:INDIGO,char:'声'},'lab-phoneme':{motif:'bubble',bg:JADE,char:'音'},'lab-listening':{motif:'idea',bg:PLUM,char:'听'},'lab-hanzi':{motif:'badge',bg:RED,char:'字'},'lab-dictation':{motif:'books',bg:SKY,char:'写'},'lab-pitch':{motif:'mountain',bg:JADE,char:'说'},'lab-sandhi':{motif:'link',bg:PLUM,char:'连'}} satisfies Record<string,Art>);
 const artFor=(id:string):Art=>ART[id]??{motif:'bubble',bg:RED,char:'学'};
 /** A slightly darker ink of the same colour, for the large background character. */
 const shade=(hex:string)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*.82).toString(16).padStart(2,'0')).join('');
@@ -82,4 +83,16 @@ export function heroArt(id:string,words:{form:string;pinyin:string}[]):{html:str
 export function banner(id:string){
  const a=artFor(id);
  return `<span class="art banner-art" aria-hidden="true"><svg viewBox="0 0 358 130" preserveAspectRatio="xMidYMid slice"><rect width="358" height="130" fill="${a.bg}"/>${mark(a.char,14,-30,188,shade(a.bg),-8)}<circle cx="44" cy="36" r="18" fill="${a.bg===SUN?RED:SUN}"/><g transform="translate(196 -10) scale(.95)">${motifs[a.motif](a.bg)}</g></svg></span>`;
+}
+
+/** A picture for something that has a topic but no lesson art of its own. */
+const TOPICS:[RegExp,string][]=[[/caf|food|drink|tea|coffee|restaurant|order|eat|meal|water/i,'food'],[/introduc|name|meet/i,'introductions'],[/shop|buy|market|price|pay|cost/i,'shopping'],[/travel|station|train|hotel|trip|airport|direction|way|where|lost/i,'next-travel'],[/plan|time|tomorrow|weekend|appointment|later/i,'plans'],[/school|study|class|learn|read|book|work|office|job/i,'bank-hsk1'],[/family|home|day|daily|morning|night|friend/i,'everyday'],[/help|health|doctor|problem|sick/i,'next-ideas'],[/greet|hello|polite|thank|sorry|neighbou?r/i,'conversation']];
+export const topicArt=(text:string)=>poster(TOPICS.find(([r])=>r.test(text))?.[1]??'connected-ideas');
+
+/** A cover drawn from the text's own characters. */
+export function cover(title:string){
+ const chars=Array.from(title).filter(isHan).slice(0,4);
+ const bg=[RED,JADE,INDIGO,PLUM,SKY,SUN][Array.from(title).reduce((n,c)=>n+c.codePointAt(0)!,0)%6],ink=bg===SUN?INK:CREAM;
+ const boxes:[number,number,number][]=chars.length<2?[[27,30,96]]:chars.length===2?[[11,42,64],[75,42,64]]:[[19,18,54],[77,18,54],[19,78,54],[77,78,54]];
+ return `<span class="art" aria-hidden="true"><svg viewBox="0 0 150 150" preserveAspectRatio="xMidYMid slice"><rect width="150" height="150" fill="${bg}"/>${chars.map((c,i)=>mark(c,boxes[i][0],boxes[i][1],boxes[i][2],ink)).join('')}</svg></span>`;
 }

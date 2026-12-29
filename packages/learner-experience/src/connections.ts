@@ -50,3 +50,25 @@ export function explanationAddsInfo(explanation:string,shown:readonly (string|un
  rest=rest.replace(/\b(means|is|the|a|an|word|phrase|character)\b/g,' ').replace(/[^\p{L}]/gu,'');
  return rest.length>2;
 }
+
+/** A character of this word that the learner already met inside another word. */
+export function knownLink(pack:Pack,form:string,met:ReadonlySet<string>){
+ for(const char of hanCharacters(form)){
+  const word=pack.units.find(u=>met.has(u.id)&&WORD_KINDS.includes(u.kind)&&u.form!==form&&u.form.includes(char));
+  if(word)return {char,form:word.form};
+ }
+ return undefined;
+}
+
+/** Two answers that differ in one character, where those two share a shape. */
+export function lookalike(pack:Pack,given:string,expected:string){
+ const a=Array.from(given.trim()),b=Array.from(expected.trim());
+ if(a.length!==b.length)return undefined;
+ const at=a.flatMap((c,i)=>c===b[i]?[]:[i]);
+ if(at.length!==1)return undefined;
+ const x=a[at[0]],y=b[at[0]];
+ if(!HAN.test(x)||!HAN.test(y))return undefined;
+ const first=connections(pack,x),second=connections(pack,y),shared=first.parts.filter(p=>second.parts.includes(p));
+ if(!shared.length&&!first.similar.includes(y)&&!second.similar.includes(x))return undefined;
+ return {given:first,expected:second,shared};
+}

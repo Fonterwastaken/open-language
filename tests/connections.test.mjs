@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {connections,explanationAddsInfo,hanCharacters} from '../dist/packages/learner-experience/src/connections.js';
+import {connections,explanationAddsInfo,hanCharacters,knownLink,lookalike} from '../dist/packages/learner-experience/src/connections.js';
 
 // An inline course: CI compiles the sources but does not build the full pack.
 const unit=(id,form,transliteration,gloss,kind='lexeme',linguisticFeatures)=>({id,form,transliteration,gloss,kind,linguisticFeatures});
@@ -38,4 +38,22 @@ test('explanations that repeat the screen are dropped; rules are kept',()=>{
   assert.equal(explanationAddsInfo('Written mā uses tone 1.',['mā','mā','Tone 1: High level']),false);
   assert.equal(explanationAddsInfo('Compare the authored forms with your own.',[]),false);
   assert.equal(explanationAddsInfo('想 before a verb expresses a wish.',['想','xiǎng','want / intend']),true);
+});
+
+test('a new word points back to a character already met',()=>{
+  assert.deepEqual(knownLink(pack,'好吃',new Set(['hello'])),{char:'好',form:'你好'});
+  assert.equal(knownLink(pack,'好吃',new Set()),undefined);
+  assert.equal(knownLink(pack,'你好',new Set(['hello'])),undefined);
+});
+
+test('only answers that differ in one related character are shown as look-alikes',()=>{
+  const family={targetLanguage:'zh-Hans',units:[
+    unit('ma','妈','mā','mum','grapheme',{components:['女','马']}),
+    unit('she','她','tā','she','grapheme',{components:['女','也']}),
+    unit('tea','茶','chá','tea','grapheme',{components:['艹']}),
+  ]};
+  assert.deepEqual(lookalike(family,'妈','她').shared,['女']);
+  assert.equal(lookalike(family,'茶','她'),undefined);
+  assert.equal(lookalike(family,'ta','她'),undefined);
+  assert.equal(lookalike(family,'妈妈','她'),undefined);
 });
