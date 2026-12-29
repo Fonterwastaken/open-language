@@ -111,14 +111,14 @@ export function trackList(words:{form:string;pinyin:string;gloss:string}[]){
  return `<ul class="tracks">${words.map(w=>`<li><b lang="zh-Hans">${esc(w.form)}</b><span><strong>${esc(w.pinyin)}</strong><small>${esc(w.gloss)}</small></span><button type="button" class="icon-btn" data-track="${esc(w.form)}" aria-label="Listen to ${esc(w.form)}">${playIcon}</button></li>`).join('')}</ul>`;
 }
 
-export type Goal={title:string;description:string;done:number;total:number;checked:number;next?:{id:string;title:string}};
+export type Goal={title:string;description:string;done:number;total:number;checked:number;started?:boolean;next?:{id:string;title:string}};
 export type Progress={
  words:Word[];patterns:number;calendar:{day:string;label:string;count:number}[];
  goals:Goal[];skills:Row[];repairs:string;details:string;busy:boolean;
 };
 export function progressScreen(d:Progress){
  const known=d.words.filter(w=>!w.review).length,review=d.words.length-known,week=d.calendar.reduce((n,x)=>n+x.count,0),peak=Math.max(1,...d.calendar.map(x=>x.count));
- const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
+ const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done||g.started?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
  const goal=(g:Goal)=>`<div class="goal"><div class="goal-head"><h3>${esc(g.title)}</h3>${chip(g)}</div><p class="small">${esc(g.description)}</p>${meter(g.done,g.total,g.title)}<small>${g.done} of ${g.total} recalled · ${g.checked} used in a new situation</small>${g.next&&!d.busy&&g.done<g.total?`<button type="button" class="textbutton compact" data-course-lesson="${esc(g.next.id)}">Practise “${esc(g.next.title)}”</button>`:''}</div>`;
  return `<section class="screen progress">
  ${pageHead('Progress',{label:'Back to Words',href:'#library'})}

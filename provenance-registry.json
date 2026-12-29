@@ -172,6 +172,23 @@
       "notes": "Short grammar and pronunciation explanations with one example each."
     },
     {
+      "id": "prov-lesson-content",
+      "sourceId": "src-lesson-content-ai-draft",
+      "sourceUrl": "packages/learner-experience/src/lesson-content.ts",
+      "authorOrRightsHolder": "Open Language contributors; drafted by an AI assistant",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Written by an AI assistant (Claude) on 2026-12-29 at the owner's request from the course vocabulary. Checked by the same assistant and by a deterministic vocabulary-fit test. No independent or native-speaker review. Draft teaching material.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/lesson-content.ts"
+      ],
+      "quarantine": false,
+      "notes": "Character meanings and parts, and short lesson scenes."
+    },
+    {
       "id": "prov-embedded-dialogue",
       "sourceId": "src-embedded-dialogue-synthetic-replacement",
       "sourceUrl": "packages/learner-experience/src/dialogue.ts",

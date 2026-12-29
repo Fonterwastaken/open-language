@@ -360,7 +360,7 @@ body:has(.lesson-screen) main { padding-top: 16px; }
 #answer { min-height: 60px; font-size: 1.25rem; text-align: center; border-width: 2px; }
 .lesson-action { display: grid; gap: 8px; }
 .lesson-action .primary { width: 100%; min-height: 56px; font-size: 1.0625rem; }
-.lesson-help-row { display: flex; justify-content: space-between; gap: 12px; }
+.lesson-help-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; }
 .lesson-help-row .textbutton { color: var(--muted); }
 .hint { background: var(--amber-soft); border-radius: 12px; padding: 12px 14px; }
 .flow-next-note { text-align: center; }
@@ -656,8 +656,9 @@ input[lang^="zh"]::placeholder, textarea[lang^="zh"]::placeholder { font-family:
 body:has(.lesson-screen) main { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .lesson-screen > .practice-panel { flex: 1; display: flex; flex-direction: column; gap: 20px; }
 @media (min-width: 600px) {
-  .lesson-screen > .practice-panel > :first-child { margin-top: auto; }
-  .lesson-screen > .practice-panel > :last-child { margin-bottom: auto; }
+  /* spacers, not margins on the end children: the last child is often a hidden error line */
+  .lesson-screen > .practice-panel::before { content: ''; margin-top: auto; }
+  .lesson-screen > .practice-panel::after { content: ''; margin-bottom: auto; }
 }
 /* Phones: the prompt stays where it was, answers and the next step sit by the thumb.
    Typed answers keep their button under the field, or the keyboard would cover it. */
@@ -1024,3 +1025,85 @@ body:has(.summary-screen) main { padding-bottom: 8px; }
 .tray-note { font-size: 0.875rem; color: var(--muted); }
 .trail li.story .mosaic { height: 88px; width: 64px; }
 .trail-copy .story-tag { color: var(--accent); font-weight: 700; }
+
+/* The question as a person would ask it, its situation underneath */
+.practice-question { text-wrap: balance; line-height: 1.3; }
+.practice-question.chinese { font-family: var(--han); font-size: 2rem; line-height: 1.4; }
+.practice-note { margin: -8px auto 0; max-width: 40ch; text-align: center; color: var(--muted); text-wrap: balance; }
+/* a button waiting for an answer is quiet, not a faded accent */
+.lesson-action .primary:disabled { opacity: 1; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+
+/* A lesson, one step at a time */
+.explorer.lesson-player { display: none; }
+.explorer.lesson-player[open] { display: flex; flex-direction: column; gap: 16px; animation: none; width: 100%; padding-inline: max(16px, calc(50% - 224px)); }
+.explorer.lesson-player > .lp-body { flex: 1 0 auto; }
+.lp-top { display: flex; align-items: center; gap: 12px; }
+.lp-top .meter { flex: 1; height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
+.lp-top .meter i { display: block; height: 100%; background: var(--accent); transition: width 0.3s ease; }
+.lp-body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.lp-body::before { content: ''; margin-top: auto; }
+.lp-body::after { content: ''; margin-bottom: auto; }
+.lp-body h2 { font-size: 1.625rem; line-height: 1.25; text-wrap: balance; }
+.lp-body > p { max-width: 38ch; color: var(--muted); text-wrap: balance; }
+.lp-label { font-size: 0.875rem; font-weight: 600; }
+.lp-body .lp-what { color: var(--ink); font-size: 1.125rem; font-weight: 600; }
+.lp-foot { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-height: 56px; margin-bottom: -24px; padding: 8px 0 24px; background: var(--bg); }
+.lp-foot .textbutton { align-self: center; color: var(--muted); }
+.lp-verdict { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.lp-verdict strong { font-size: 1.25rem; color: var(--ok); }
+.lp-verdict span { color: var(--muted); }
+.lp-listen { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.lp-listen[hidden] { display: none; }
+.lp-listen .ui-icon { width: 20px; height: 20px; color: var(--accent); }
+.lp-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lp-tones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.lp-tones button, .lp-glyphs button { display: grid; justify-items: center; gap: 4px; padding: 14px 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.lp-tones strong { font-size: 1.25rem; }
+.lp-tones span { font-family: var(--han); font-size: 1.75rem; }
+.lp-tones small, .lp-glyphs small, .lp-glyphs span { color: var(--muted); }
+.lesson-player svg.t1, .lesson-player svg.t2, .lesson-player svg.t3, .lesson-player svg.t4 { width: 36px; height: 20px; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-player svg.t1 { stroke: var(--t1); }
+.lesson-player svg.t2 { stroke: var(--t2); }
+.lesson-player svg.t3 { stroke: var(--t3); }
+.lesson-player svg.t4 { stroke: var(--t4); }
+.lp-glyphs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.lp-glyphs b { font-family: var(--han); font-size: 3rem; font-weight: 500; line-height: 1.2; }
+.lp-choices { display: grid; gap: 8px; width: 100%; }
+.lp-choices.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-choices.two .choice { display: grid; justify-items: center; gap: 4px; }
+.lp-choices.reply span { font-family: var(--han); font-size: 1.375rem; }
+.lp-choices .choice, .lp-match .choice { min-height: 56px; }
+.lp-match { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.lp-match > div { display: grid; gap: 8px; align-content: start; }
+.lp-match [data-form] { font-family: var(--han); font-size: 1.5rem; }
+.lp-match [aria-pressed="true"] { border-color: var(--accent); }
+.lp-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; text-align: left; }
+.lp-parts li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); }
+.lp-parts b { font-family: var(--han); font-size: 2rem; font-weight: 500; }
+.lp-parts span { display: grid; }
+.lp-parts small { color: var(--muted); }
+.lp-hanzi { font-family: var(--han); font-size: 4rem; line-height: 1.2; color: var(--ink) !important; }
+.lp-bubble { display: grid; justify-self: start; align-self: flex-start; gap: 2px; padding: 12px 16px; border: 0; border-radius: 16px 16px 16px 4px; background: var(--surface); text-align: left; }
+.lp-bubble b { font-family: var(--han); font-size: 1.5rem; font-weight: 500; }
+.lp-bubble small { color: var(--muted); }
+.lp-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.lp-slots button { width: 56px; height: 64px; border: 0; border-bottom: 3px solid var(--control); background: none; font-size: 2rem; font-family: var(--han); opacity: 1; }
+.lp-slots[data-result="correct"] button { border-color: var(--ok); color: var(--ok); }
+.lp-slots[data-result="incorrect"] button { border-color: var(--red); color: var(--red); }
+.lp-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lp-tiles button { min-width: 56px; height: 56px; border: 1px solid var(--control); border-radius: 12px; background: var(--surface); font-size: 1.625rem; font-family: var(--han); }
+.lp-tiles button:disabled { opacity: 0.25; }
+.lp-trace { width: min(100%, 300px); }
+.lp-story { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.lp-story li { display: flex; align-items: center; gap: 4px; }
+.lp-line { flex: 1; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--surface); text-align: left; }
+.lp-line span { font-family: var(--han); font-size: 1.375rem; }
+.lp-line small { display: block; color: var(--muted); }
+.lp-line small[hidden] { display: none; }
+.lp-learned { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.lp-learned button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: var(--radius); background: var(--surface); text-align: left; }
+.lp-learned b { font-family: var(--han); font-size: 1.75rem; font-weight: 500; }
+.lp-learned span { flex: 1; display: grid; color: var(--muted); }
+.lp-learned strong { color: var(--ink); }
+.lp-learned .ui-icon { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .lp-top .meter i { transition: none; } }
