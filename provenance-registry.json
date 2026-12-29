@@ -44,11 +44,30 @@
         "apps/web/icon-512.png",
         "apps/web/icon-maskable.png",
         "apps/web/bamboo.svg",
-        "apps/web/landscape.svg",
-        "apps/landing/share.png"
+        "apps/web/landscape.svg"
       ],
       "quarantine": false,
       "notes": "Production web app icons and decorative SVG illustrations integrated from Fonterwastaken/open-language."
+    },
+    {
+      "id": "prov-landing-images",
+      "sourceId": "src-open-language-landing-images",
+      "sourceUrl": "apps/landing/share.png",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors; character shapes Arphic Technology",
+      "license": "Apache-2.0",
+      "attributionRequirements": "Retain NOTICE/copyright attribution (Apache-2.0 section 4). Visible course text is CC BY 4.0 (CONTENT-LICENSE.md). Drawn character shapes come from the Arphic fonts under the Arphic Public License (character-data/ARPHICPL.TXT).",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Rendered from this repository's own web app and apps/web/art.ts on 2026-12-29; no third-party photographs or illustrations.",
+      "verificationStatus": "verified-project-authored",
+      "appliesTo": [
+        "apps/landing/share.png",
+        "apps/landing/shots/today.jpg",
+        "apps/landing/shots/trace.jpg",
+        "apps/landing/shots/check.jpg"
+      ],
+      "quarantine": false,
+      "notes": "Screenshots and social card for the front page."
     },
     {
       "id": "prov-mandarin-demo-synthetic",
