@@ -6,8 +6,9 @@ import {DAY,dueAt,type LearnerState} from '../../learning-runtime/src/index.js';
 import {promptCard} from './prompt-card.js';
 import {characterNotes,scenes,type CharacterNote,type Scene} from './lesson-content.js';
 import {readingPath} from './path-reading.js';
+import {wordLinks,type WordLink} from './word-graph.js';
 
-export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string}[]};
+export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string}[];links?:WordLink[]};
 export type Step=
  |{kind:'sounds'}|{kind:'ear'}|{kind:'writing'}
  |{kind:'meet';word:Word}
@@ -173,6 +174,9 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* every word of the course, to offer wrong answers from */
  const known=lessons(pack).flatMap(l=>l.competencyIds).filter(id=>tried(state,id)&&!lesson.competencyIds.includes(id));
  const met=new Set([...known,...lesson.competencyIds].flatMap(id=>wordOf(pack,id)?.form??[]));
+ /* the words a learner has met by this lesson, for the links shown on each new word */
+ const unitOf=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
+ const metUnits=new Set(lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).map(id=>unitOf.get(id)!));
  const words:Word[]=[],patterns:{gloss:string;shape:string;lines:ReturnType<typeof sentences>}[]=[],checks:Exercise[]=[],marks:Word[]=[];
  for(const id of lesson.competencyIds){
   const word=wordOf(pack,id);
@@ -193,6 +197,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  }
  /* a grammar-only lesson has a pattern and no new word: it is staged from its sentences */
  if(!words.length&&!patterns.length&&!checks.length)return undefined;
+ words.forEach(word=>{word.links=wordLinks(pack,unitOf.get(word.competencyId)!,metUnits)});
  const pool=[...words,...known.flatMap(id=>wordOf(pack,id)??[])];
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];

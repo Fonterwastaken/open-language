@@ -54,7 +54,8 @@
     "lab:check": "node scripts/export-lab.mjs --check",
     "demo:factory": "node examples/factory-contribution.mjs --write",
     "lab:serve": "node scripts/serve-lab.mjs",
-    "supply:contributor": "node scripts/build-contributor-supply.mjs"
+    "supply:contributor": "node scripts/build-contributor-supply.mjs",
+    "word-graph:check": "node scripts/check-word-graph.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",

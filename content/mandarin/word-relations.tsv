@@ -1,0 +1,86 @@
+# Semantic links between taught words. Authored in this repository as a draft, not taken from a
+# dictionary: every row is reviewStatus=draft and evidence=none until checked against a licensed
+# lexical source and reviewed by a native speaker. relation: synonym | antonym | hypernym (A is a kind of B).
+# form1|relation|form2|note
+渴|synonym|口渴|both mean thirsty; 口渴 is the fuller form
+里面|synonym|里|里 is the short form of 里面 (inside)
+忘记|synonym|忘|忘 is the short form of 忘记
+修理|synonym|修|修 is the short form of 修理 (repair)
+本子|synonym|笔记本|both are notebooks
+鞋子|synonym|鞋|鞋 is the short form of 鞋子
+跳舞|synonym|舞|舞 is the noun or verb dance; 跳舞 is the everyday verb
+有趣|synonym|有意思|both mean interesting
+早饭|synonym|早餐|both mean breakfast
+所有|synonym|全部|both mean all
+高兴|synonym|开心|both mean happy
+赶紧|synonym|赶快|both mean quickly, at once
+马上|synonym|立刻|both mean immediately
+帮|synonym|帮助|帮 is the short form of 帮助
+答|synonym|回答|答 is the short form of 回答
+选|synonym|选择|选 is the short form of 选择
+很|synonym|非常|both intensify an adjective
+大|antonym|小|size
+多|antonym|少|quantity
+长|antonym|短|length
+新|antonym|旧|new and old
+快|antonym|慢|speed
+冷|antonym|热|temperature
+贵|antonym|便宜|price
+远|antonym|近|distance
+前面|antonym|后面|front and back
+左边|antonym|右边|left and right
+里面|antonym|外面|inside and outside
+进|antonym|出|enter and leave
+早|antonym|晚|early and late
+早上|antonym|晚上|morning and evening
+开|antonym|关|open and close
+买|antonym|卖|buy and sell
+来|antonym|去|come and go
+有|antonym|没|have and do not have
+对|antonym|错|right and wrong
+好|antonym|坏|good and bad
+干净|antonym|脏|clean and dirty
+难|antonym|容易|difficult and easy
+饱|antonym|饿|full and hungry
+苦|antonym|甜|bitter and sweet
+开始|antonym|结束|start and end
+回来|antonym|回去|come back and go back
+上班|antonym|下班|start and finish work
+同意|antonym|反对|agree and oppose
+苹果|hypernym|水果|an apple is a fruit
+香蕉|hypernym|水果|a banana is a fruit
+西瓜|hypernym|水果|a watermelon is a fruit
+葡萄|hypernym|水果|grapes are fruit
+草莓|hypernym|水果|strawberries are fruit
+橙子|hypernym|水果|an orange is a fruit
+鸡肉|hypernym|肉|chicken is meat
+牛肉|hypernym|肉|beef is meat
+猪肉|hypernym|肉|pork is meat
+羊肉|hypernym|肉|mutton is meat
+米饭|hypernym|饭|cooked rice is a meal
+汽车|hypernym|车|a car is a vehicle
+自行车|hypernym|车|a bicycle is a vehicle
+公交车|hypernym|车|a bus is a vehicle
+出租车|hypernym|车|a taxi is a vehicle
+火车|hypernym|车|a train is a vehicle
+猫|hypernym|动物|a cat is an animal
+狗|hypernym|动物|a dog is an animal
+鸟|hypernym|动物|a bird is an animal
+老师|hypernym|人|a teacher is a person
+学生|hypernym|人|a student is a person
+医生|hypernym|人|a doctor is a person
+司机|hypernym|人|a driver is a person
+护士|hypernym|人|a nurse is a person
+爸爸|hypernym|家人|a dad is a family member
+妈妈|hypernym|家人|a mum is a family member
+哥哥|hypernym|家人|a big brother is a family member
+姐姐|hypernym|家人|a big sister is a family member
+弟弟|hypernym|家人|a little brother is a family member
+妹妹|hypernym|家人|a little sister is a family member
+爷爷|hypernym|家人|a grandfather is a family member
+奶奶|hypernym|家人|a grandmother is a family member
+红色|hypernym|颜色|red is a colour
+白色|hypernym|颜色|white is a colour
+黑色|hypernym|颜色|black is a colour
+星期一|hypernym|星期|Monday is a day of the week
+星期天|hypernym|星期|Sunday is a day of the week
