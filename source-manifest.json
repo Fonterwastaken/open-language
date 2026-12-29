@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "originalSourceModules": 64,
-  "addedSourceModules": 40,
-  "totalSourceModules": 104,
+  "addedSourceModules": 42,
+  "totalSourceModules": 106,
   "files": {
     "packages/language-intelligence/src/assignments.ts": "c39f204350e105c7ea57ccae5758712b0b7d0e19a043fa56a50c4f8925a92c75",
     "packages/language-intelligence/src/competency.ts": "8db61e17807884903ad9664ef40eb45f33f5726801c73f4f62e4255d671c894b",
@@ -68,8 +68,10 @@
     "packages/learner-experience/src/speaking.ts": "956e93e9825938cc5d24bd4a42004250738ecdec4df023e9400e80ded464c556",
     "packages/learner-experience/src/study-control.ts": "381f661c90b169abe56e63c940dd8a769d9f752afa86e8c27bd8a97e554f3493",
     "packages/learner-experience/src/study-time.ts": "a36ac7c7840142b4af42529c853e5b5d4d63539bf804b158f8521640d940e69e",
+    "packages/learner-experience/src/tones.ts": "b729767660a8d153ec840f2a13bc28821625a6c24344c213f31d14d767daacf7",
     "packages/learner-experience/src/typing.ts": "2f1dda67d3b0c40ff1328ad32f676f21a7f2d89619d4a7cf989abb92ba15ddde",
     "packages/learner-experience/src/unified-learning.ts": "4849ddd3aba706ee260b4c30e859deefe71cd2b61a823a58ab3655bebdd0d08c",
+    "packages/learner-experience/src/vocabulary.ts": "fb90f4e7de53e1ef1b326f053c33c55d85aec6d8cb8ba21061685604b7b24f41",
     "packages/learner-experience/src/workspace.ts": "afb2778087079d271039ef49dc04ae6ffddc12fa9b11165c6cc7c4d7db475f88",
     "packages/learning-runtime/src/diagnostics.ts": "63f2ccc72c08ba95e666b61324f9e42dbba78799070257aed6726a2410a707dc",
     "packages/learning-runtime/src/index.ts": "11983527d7c28e8666c154c2bd41871287b3cb244d5647dc59e306f56ddef6ca",

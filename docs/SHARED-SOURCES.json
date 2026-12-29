@@ -134,7 +134,9 @@
     "packages/telemetry/src/d1.ts",
     "packages/telemetry/src/index.ts",
     "packages/telemetry/src/schema.ts",
-    "packages/telemetry/src/tracker.ts"
+    "packages/telemetry/src/tracker.ts",
+    "packages/learner-experience/src/tones.ts",
+    "packages/learner-experience/src/vocabulary.ts"
   ],
   "canonicalByPackage": {
     "language-ir": "open-language-core",

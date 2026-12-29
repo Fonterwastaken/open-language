@@ -26,35 +26,76 @@ export function rows(list:(Row|false|undefined|'')[]){
 
 const meter=(done:number,total:number,label:string)=>`<div class="meter" role="progressbar" aria-label="${esc(label)}" aria-valuemin="0" aria-valuemax="${total||1}" aria-valuenow="${Math.min(done,total)}"><i style="width:${total?Math.min(100,100*done/total):0}%"></i></div>`;
 
+const playIcon='<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.87l12-7.500a1 1 0 0 0 0-1.740l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>';
+
+export function ring(done:number,total:number,label:string){
+ const f=total?Math.min(1,done/total):0,c=2*Math.PI*16;
+ return `<svg class="ring" viewBox="0 0 40 40" role="img" aria-label="${esc(label)}"><circle cx="20" cy="20" r="16"/><circle class="ring-fill" cx="20" cy="20" r="16" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}"/>${f>=1?'<path d="m13 20 5 5 9-10"/>':''}</svg>`;
+}
+
+export type Place={id:string;title:string;detail:string;lessonId?:string};
+export function placeCard(p:Place,art:string){
+ const inner=`${art}<strong>${esc(p.title)}</strong><small>${esc(p.detail)}</small>`;
+ return p.lessonId?`<button type="button" class="place" data-course-lesson="${esc(p.lessonId)}">${inner}</button>`:`<a class="place" href="#course">${inner}</a>`;
+}
+
 export type Today={
- heading:string;title:string;description:string;module:string;action:string;words:Word[];done:number;total:number;
- minutes:number;options:readonly number[];due:number;
- goal?:{title:string;description:string;done:number;total:number};
- days:{label:string;practised:boolean;today:boolean}[];todayMinutes:number;goalReached:boolean;
- repair:string;more:Row[];error:string;
+ title:string;description:string;action:string;art:{html:string;bg:string;fg:string};goalReached:boolean;
+ todayMinutes:number;minutes:number;streak:number;
+ next:string;fading:{form:string}[];fadingCount:number;understood:number;
+ repair:string;error:string;
 };
+/** As many word cards as fit on one line of a phone, whole. */
+function fadingTiles(words:{form:string}[]){let width=0;return words.filter(w=>{width+=Math.min(Array.from(w.form).length,2)*19+22;return width<=190})}
 export function todayScreen(d:Today){
+ const mins=Math.floor(d.todayMinutes);
  return `<section class="screen today">
- <header class="screen-head"><h1>${esc(d.heading)}</h1></header>
- <div class="today-grid">
-  <article class="next-card">
-   <div class="next-title"><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p></div>
-   ${d.words.length?`<ul class="lesson-words" aria-label="Words in this lesson">${d.words.map(w=>`<li class="${w.known?'known':''}">${tian(w.form,'sm')}<span class="py">${esc(w.pinyin)}</span><span class="gl">${esc(w.gloss)}${w.known?'<span class="sr-only"> (recalled)</span>':''}</span></li>`).join('')}</ul>`:''}
-   ${d.total?`<div class="stack tight"><div class="lesson-meta"><span>${esc(d.module)}</span><span>${d.done} of ${d.total} recalled</span></div>${meter(d.done,d.total,'Lesson progress')}</div>`:''}
-   <div class="duration" role="group" aria-label="Session length">${d.options.map(n=>`<button type="button" data-quick-minutes="${n}" aria-pressed="${n===d.minutes}">${n} min</button>`).join('')}</div>
-   <button class="primary big" id="start">${esc(d.action)}</button>
-  </article>
-  <div class="side">
-   ${d.due?`<div class="tile attention"><h3>${d.due} ${d.due===1?'item is':'items are'} due for review</h3><p class="small">A quick recall now helps it stick.</p><button class="secondary" id="review-due">Review only</button></div>`:''}
-   <div class="tile"><div class="section-head"><h3>This week</h3><small>${d.todayMinutes} of ${d.minutes} min today${d.goalReached?' ✓':''}</small></div>
-    <ul class="week">${d.days.map(x=>`<li class="${x.practised?'on':''} ${x.today?'today':''}"><i aria-hidden="true"></i>${esc(x.label)}<span class="sr-only">${x.practised?' practised':' no practice'}</span></li>`).join('')}</ul></div>
-   ${d.goal?`<div class="tile"><div class="section-head"><h3>Working toward</h3><a href="#progress">All goals</a></div><p><strong>${esc(d.goal.title)}</strong></p>${meter(d.goal.done,d.goal.total,'Goal progress')}<small>${d.goal.done} of ${d.goal.total} parts recalled on your own</small></div>`:''}
-  </div>
- </div>
+ <header class="today-head"><h1>Today</h1><a class="goal-ring" href="#settings" aria-label="${mins} of ${d.minutes} minutes practised today. Change your daily goal"><span><strong>${mins} of ${d.minutes} min</strong><small>${d.streak?`${d.streak} ${d.streak===1?'day':'days'} running`:d.goalReached?'Goal reached':'Daily goal'}</small></span>${ring(d.todayMinutes,d.minutes,'Daily goal')}</a><a class="icon-btn" href="#settings" aria-label="Settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l1 3 3 1 3 3-2 2 1 3-2 3-3-1-2 4h-3l-2-4-3 1-2-3 1-3-2-2 3-3 3-1z"/><circle cx="12" cy="12" r="3"/></svg></a></header>
+ <article class="hero" style="--hero:${d.art.bg};--hero-ink:${d.art.fg}">${d.art.html}<div class="hero-copy"><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p><button type="button" class="primary big hero-start" id="start">${playIcon}${esc(d.action)}</button></div></article>
+ ${d.fadingCount?`<a class="fading" href="#check"><span class="fading-tiles" aria-hidden="true">${fadingTiles(d.fading).map((w,i)=>`<b lang="zh-Hans" style="opacity:${(1-i*.14).toFixed(2)}">${esc(Array.from(w.form).slice(0,2).join(''))}</b>`).join('')}</span><span class="fading-copy"><strong>${d.fadingCount} ${d.fadingCount===1?'word':'words'} to check</strong><small>What do they mean?</small></span><span class="round-play">${playIcon}</span></a>`:d.understood?`<a class="fading" href="#library"><span class="fading-copy"><strong>You understand ${d.understood} ${d.understood===1?'word':'words'}</strong><small>See your collection</small></span></a>`:''}
  ${d.repair}
- <section class="section"><h2>Something else</h2>${rows(d.more)}</section>
+ ${d.next?`<section class="section"><div class="section-head"><h2>Where next</h2><a href="#explore">All places</a></div><div class="shelf">${d.next}</div></section>`:''}
  <p class="error" role="alert">${esc(d.error)}</p>
 </section>`;
+}
+
+export type Activity={title:string;detail:string;icon:string;href?:string;id?:string};
+export function placesScreen(d:{resume:boolean;error:string;places:string;activities:Activity[];repair:string}){
+ const tile=(a:Activity)=>{const inner=`<span class="ic" aria-hidden="true">${a.icon}</span><strong>${esc(a.title)}</strong><small>${esc(a.detail)}</small>`;return a.href?`<a class="activity" href="${a.href}">${inner}</a>`:`<button type="button" class="activity" id="${a.id}">${inner}</button>`};
+ return `<section class="screen practice-hub">${d.resume?'<a class="saved-lesson-link" href="#learn"><span><strong>Resume your lesson</strong><small>Conversation and speaking open again once it is finished.</small></span><span aria-hidden="true">›</span></a>':''}<header class="screen-head"><h1>Places</h1><p class="error" role="alert">${esc(d.error)}</p></header>
+ ${d.places?`<div class="place-grid">${d.places}</div><a class="textbutton" href="#course">All lessons</a>`:''}
+ <section class="section"><h2>Ways to practise</h2><div class="activity-grid">${d.activities.map(tile).join('')}</div></section>
+ ${d.repair}</section>`;
+}
+
+export function vocabularyHeader(d:{understood:number;due:number;written:number;estimate?:{estimate:number;total:number;when:string}}){
+ return `<section class="vocab"><p class="vocab-number"><strong>${d.understood}</strong><span>${d.understood===1?'word':'words'} you understand</span></p>
+ <div class="row wrap">${d.due?`<a class="primary" href="#check">${playIcon}Check ${Math.min(d.due,10)} ${Math.min(d.due,10)===1?'word':'words'}</a>`:''}<button type="button" class="secondary" id="size-test">${d.estimate?'Measure again':'Measure my vocabulary'}</button></div>
+ ${d.estimate?`<p class="small">Estimate on ${esc(d.estimate.when)}: about ${d.estimate.estimate.toLocaleString('en')} of the ${d.estimate.total.toLocaleString('en')} words in this course.</p>`:''}
+ <p class="small"><a href="#progress">${d.written} written from memory · all progress ›</a></p></section>`;
+}
+
+export type CheckCard={index:number;total:number;form:string;sizing:boolean;answered?:{ok:boolean;typed:string;meaning:string;pinyin:string;self:boolean}};
+export function checkScreen(d:CheckCard){
+ const a=d.answered;
+ return `<section class="exercise lesson-screen check-screen">
+ <header class="lesson-top"><a class="icon-btn" href="#library" aria-label="Stop checking"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a><div class="meter" role="progressbar" aria-label="Words checked" aria-valuemin="0" aria-valuemax="${d.total}" aria-valuenow="${d.index}"><i style="width:${100*d.index/d.total}%"></i></div><small>${d.index+1} / ${d.total}</small></header>
+ <div class="check-word">${tian(d.form,'lg')}${a?`<p class="check-pinyin">${esc(a.pinyin)}</p>`:''}</div>
+ ${a?`<div class="feedback ${a.ok?'':'wrong'}" role="status" tabindex="-1"><strong>${a.ok?'You knew it':a.typed?'Not the listed meaning':'Here it is'}</strong><p class="check-meaning">${esc(a.meaning)}</p>${!a.ok&&a.typed?`<p class="small">You wrote “${esc(a.typed)}”.</p><button type="button" class="textbutton compact" id="check-self">${a.self?'Counted':'Mine means the same'}</button>`:''}<button type="button" class="secondary compact" id="check-listen">Listen</button></div><div class="lesson-action"><button type="button" class="primary" id="check-next">${d.index+1<d.total?'Next':'Finish'}</button></div>`
+ :`<form id="check-form" class="check-form"><label for="meaning">What does it mean?</label><input id="meaning" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Type it in English" enterkeyhint="done"><div class="lesson-action"><button type="submit" class="primary">Check</button><button type="button" class="textbutton" id="check-skip">I don’t know</button></div></form>`}
+</section>`;
+}
+
+export function checkDoneScreen(d:{sizing:boolean;right:number;total:number;understood:number;estimate?:{estimate:number;total:number};missed:{form:string;pinyin:string;gloss:string}[]}){
+ return `<section class="screen check-done">
+ <header class="done-head">${ring(1,1,'Check finished')}<div><h1>${d.estimate?`About ${d.estimate.estimate.toLocaleString('en')} words`:`${d.right} of ${d.total}`}</h1><p>${d.estimate?`of the ${d.estimate.total.toLocaleString('en')} in this course. You knew ${d.right} of ${d.total} sampled.`:`You understand ${d.understood} ${d.understood===1?'word':'words'} so far.`}</p></div></header>
+ ${d.missed.length?`<section class="section"><h2>${d.sizing?'Words you didn’t know':'Coming back soon'}</h2>${trackList(d.missed)}</section>`:''}
+ <a class="primary big" href="#library">Done</a>
+</section>`;
+}
+
+export function trackList(words:{form:string;pinyin:string;gloss:string}[]){
+ return `<ul class="tracks">${words.map(w=>`<li><b lang="zh-Hans">${esc(w.form)}</b><span><strong>${esc(w.pinyin)}</strong><small>${esc(w.gloss)}</small></span><button type="button" class="icon-btn" data-track="${esc(w.form)}" aria-label="Listen to ${esc(w.form)}">${playIcon}</button></li>`).join('')}</ul>`;
 }
 
 export type Goal={title:string;description:string;done:number;total:number;checked:number;next?:{id:string;title:string}};
@@ -67,15 +108,15 @@ export function progressScreen(d:Progress){
  const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
  const goal=(g:Goal)=>`<div class="goal"><div class="goal-head"><h3>${esc(g.title)}</h3>${chip(g)}</div><p class="small">${esc(g.description)}</p>${meter(g.done,g.total,g.title)}<small>${g.done} of ${g.total} recalled · ${g.checked} used in a new situation</small>${g.next&&!d.busy&&g.done<g.total?`<button type="button" class="textbutton compact" data-course-lesson="${esc(g.next.id)}">Practise “${esc(g.next.title)}”</button>`:''}</div>`;
  return `<section class="screen progress">
- <header class="screen-head"><h1>Your Mandarin</h1><p>Only what you answered without help counts here.</p></header>
- <section class="section"><div class="section-head"><h2>Words you can recall</h2><a href="#library">All words</a></div>
-  ${d.words.length?`<div class="tile"><div class="row wrap"><span class="big-number">${known}</span><p class="small">${known===1?'word':'words'}${d.patterns?` and ${d.patterns} sentence ${d.patterns===1?'pattern':'patterns'}`:''}${review?` · ${review} to revisit (red frame)`:''}</p></div><ul class="collection">${d.words.slice(0,24).map(w=>`<li class="${w.review?'review':''}">${tian(w.form,'sm')}<span>${esc(w.pinyin)}</span></li>`).join('')}</ul></div>`:`<div class="empty"><p>Your words will collect here. A word appears once you recall it without a hint.</p><a class="primary compact" href="#learn">Start a lesson</a></div>`}
+ <header class="screen-head"><h1>Progress</h1></header>
+ <section class="section"><div class="section-head"><h2>Written from memory</h2><a href="#library">All words</a></div>
+  ${d.words.length?`<div class="tile"><div class="row wrap"><span class="big-number">${known}</span><p class="small">${known===1?'word':'words'}${d.patterns?` and ${d.patterns} sentence ${d.patterns===1?'pattern':'patterns'}`:''}${review?` · ${review} to revisit (red frame)`:''}</p></div><ul class="collection">${d.words.slice(0,24).map(w=>`<li class="${w.review?'review':''}">${tian(w.form,'sm')}<span>${esc(w.pinyin)}</span></li>`).join('')}</ul></div>`:`<div class="empty"><p>A word appears here once you write it without a hint.</p><a class="primary compact" href="#learn">Start a lesson</a></div>`}
  </section>
  <section class="section"><h2>What you can do</h2><div class="rows">${d.goals.slice(0,3).map(goal).join('')}</div>${d.goals.length>3?`<details class="path-panel"><summary>${d.goals.length-3} more goals</summary><div class="rows">${d.goals.slice(3).map(goal).join('')}</div></details>`:''}</section>
  <section class="section"><div class="section-head"><h2>Last 7 days</h2><small>${week} new ${week===1?'word or pattern':'words and patterns'}</small></div><div class="tile"><ul class="bars" aria-label="New recalls per day">${d.calendar.map(x=>`<li><span>${x.count||''}</span><span class="track"><i style="height:${100*x.count/peak}%"></i></span><span>${esc(x.day)}</span><span class="sr-only">${x.count} on ${esc(x.label)}</span></li>`).join('')}</ul></div></section>
  ${d.repairs}
- <section class="section"><h2>Skills</h2>${rows(d.skills)}<small>Speaking and handwriting are practice only; nothing grades them.</small></section>
+ <section class="section"><h2>Skills</h2>${rows(d.skills)}</section>
  <details class="path-panel"><summary>Detailed measurements</summary>${d.details}</details>
- <details class="path-panel"><summary>How progress is counted</summary><p class="small">A word counts when you type it without hints. Choosing from options, hinted answers and guided exercises do not count. A later mistake moves it back to “revisit”. These numbers describe written practice in this app; they are not a fluency level or a speaking score.</p></details>
+ <details class="path-panel"><summary>How progress is counted</summary><p class="small">A word is written from memory when you type it without hints. It is understood when you type its meaning from the characters alone. A later miss takes it out of either count.</p></details>
 </section>`;
 }

@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free, adaptive language learning. Built in the open by humans and AI agents.">
-<meta name="theme-color" content="#f8f3e9">
+<meta name="theme-color" content="#121113">
 <title>Open Language — Built by everyone. Personalized for you.</title>
 <link rel="canonical" href="https://openlang.app/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/landing/landing.css?v=20261228b">
+<link rel="stylesheet" href="/landing/landing.css?v=20261229">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://openlang.app/">
 <meta property="og:site_name" content="Open Language">
@@ -22,269 +22,126 @@
 <meta name="twitter:image" content="https://openlang.app/landing/share.png">
 </head><body data-route="landing">
 <header>
-  <a class="brand" href="/"><img src="/icon.svg" alt="">open language.</a>
+  <a class="brand" href="/">open language<span>.</span></a>
   <nav aria-label="Primary">
+    <a href="#lesson">The lessons</a>
     <a href="#engine">How it adapts</a>
-    <a href="#network">Network</a>
+    <a href="#network">Contribute</a>
+    <a href="/diagnostic">Find your level</a>
     <a href="https://github.com/Fonterwastaken/open-language">GitHub</a>
-    <a href="/diagnostic">Diagnostic</a><a href="/experiment">Experiment</a><a class="nav-cta" href="/learn">Start learning</a>
   </nav>
+  <a class="cta small" href="/learn">Start learning</a>
 </header>
 
 <main>
-  <!-- 1. Hero -->
   <section class="hero" aria-label="Introduction">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <h1>
-      <span>Built by everyone.</span>
-      <span class="accent">Personalized for you.</span>
-    </h1>
-    <p class="lead">Free, adaptive language learning. Built in the open by humans and AI agents.</p>
-    <div class="actions">
-      <a class="cta" href="/learn" data-primary-cta="start_learning">Start learning <span aria-hidden="true">→</span></a>
-      <a class="cta secondary" href="/contribute">Connect your AI agent</a>
+    <div class="hero-copy">
+      <h1><span>Built by everyone.</span> <span class="accent">Personalized for you.</span></h1>
+      <p class="lead">Learn Mandarin free. Every answer changes what you practise next.</p>
+      <div class="actions">
+        <a class="cta" href="/learn" data-primary-cta="start_learning">Start learning</a>
+        <a class="cta secondary" href="/diagnostic">Find your level</a>
+      </div>
+      <p class="quiet">No account needed.</p>
     </div>
+    <div class="hero-card" data-hero="introductions"></div>
   </section>
 
-  <!-- 2. Interactive adaptive engine demonstration -->
-  <section id="engine" class="stage" aria-labelledby="engine-title">
-    <div class="stage-head">
-      <h2 id="engine-title">Every mistake reshapes what comes next.</h2>
-      <a class="text-link" href="/learn">Open full Mandarin app →</a>
-    </div>
-
-    <div class="workbench" id="demo-app" data-step="prompt">
-      <div class="wb-rail" aria-hidden="true">
-        <span class="rail-seg is-active" id="rail-1"></span>
-        <span class="rail-seg" id="rail-2"></span>
-        <span class="rail-seg" id="rail-3"></span>
-      </div>
-
-      <div class="wb-left">
-        <div class="wb-bar">
-          <span class="wb-label" id="demo-phase">Mandarin · Independent recall</span>
-          <button type="button" class="wb-reset" id="demo-reset" hidden>Reset</button>
-        </div>
-
-        <div class="wb-body" id="demo-body">
-          <p class="wb-prompt">Say <strong>“I want to drink tea.”</strong></p>
-          <div class="wb-choices" role="group" aria-label="Try an answer">
-            <button type="button" class="choice" data-choice="wrong">
-              <span class="hz" lang="zh-Hans">我喝茶</span>
-              <span class="py">wǒ hē chá</span>
-            </button>
-            <button type="button" class="choice" data-choice="right">
-              <span class="hz" lang="zh-Hans">我想喝茶</span>
-              <span class="py">wǒ xiǎng hē chá</span>
-            </button>
-          </div>
-          <p class="wb-hint">Pick an answer to watch the competency graph and next exercise adapt.</p>
-        </div>
-      </div>
-
-      <div class="wb-right" aria-label="Live competency graph">
-        <div class="wb-bar">
-          <span class="wb-label">Competency graph</span>
-          <span class="wb-status" id="graph-status">Waiting for recall</span>
-        </div>
-
-        <svg class="graph" viewBox="0 0 460 256" role="img" aria-label="Mandarin competency dependency graph">
-          <defs>
-            <filter id="nodeShadow" x="-25%" y="-25%" width="150%" height="160%">
-              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#171c19" flood-opacity="0.06"/>
-            </filter>
-            <pattern id="graphDots" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="1" fill="#d2d7ce" opacity="0.65"/>
-            </pattern>
-            <marker id="arrIdle" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#c7cdc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="arrGap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#9f3a25" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="arrOk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#1c4e37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-          </defs>
-
-          <rect x="0" y="0" width="460" height="256" rx="12" fill="url(#graphDots)"/>
-
-          <!-- Curved dependency arcs -->
-          <path class="edge" id="e-he" d="M 88 94 C 88 140, 152 150, 184 164" fill="none" marker-end="url(#arrIdle)"/>
-          <path class="edge" id="e-cha" d="M 372 94 C 372 140, 308 150, 276 164" fill="none" marker-end="url(#arrIdle)"/>
-          <path class="edge edge-main" id="e-xiang" d="M 230 98 L 230 144" fill="none" marker-end="url(#arrIdle)"/>
-
-          <!-- Known prerequisite: 喝 -->
-          <g class="node is-known" transform="translate(88,64)" id="n-he" filter="url(#nodeShadow)">
-            <circle r="30"/>
-            <text class="n-hz" y="7" text-anchor="middle" lang="zh-Hans">喝</text>
-            <text class="n-sub" y="49" text-anchor="middle">hē · drink</text>
-          </g>
-
-          <!-- Focus competency: 想 -->
-          <g class="node is-idle" transform="translate(230,62)" id="n-xiang" filter="url(#nodeShadow)">
-            <circle class="halo" r="42"/>
-            <circle class="body" r="34"/>
-            <text class="n-hz" y="7" text-anchor="middle" lang="zh-Hans">想</text>
-            <text class="n-sub" y="53" text-anchor="middle" id="xiang-sub">xiǎng · want</text>
-          </g>
-
-          <!-- Known prerequisite: 茶 -->
-          <g class="node is-known" transform="translate(372,64)" id="n-cha" filter="url(#nodeShadow)">
-            <circle r="30"/>
-            <text class="n-hz" y="7" text-anchor="middle" lang="zh-Hans">茶</text>
-            <text class="n-sub" y="49" text-anchor="middle">chá · tea</text>
-          </g>
-
-          <!-- Target utterance -->
-          <g class="node is-target" transform="translate(230,180)" id="n-sentence" filter="url(#nodeShadow)">
-            <rect x="-92" y="-30" width="184" height="60" rx="30"/>
-            <text class="n-hz-sm" y="7" text-anchor="middle" lang="zh-Hans">我想喝茶</text>
-            <text class="n-sub" y="49" text-anchor="middle" id="sentence-sub">target utterance</text>
-          </g>
-        </svg>
-
-        <div class="graph-legend" aria-hidden="true">
-          <span><i class="lg lg-known"></i>Prior</span>
-          <span><i class="lg lg-gap"></i>Gap</span>
-          <span><i class="lg lg-ok"></i>Demonstrated</span>
-        </div>
-      </div>
-    </div>
-    <p class="footnote">Illustrative simulation of gap diagnosis and targeted repair. The live Mandarin engine runs at <a href="/learn">openlang.app/learn</a>.</p>
+  <section id="lesson" class="band" aria-labelledby="lesson-title">
+    <h2 id="lesson-title">What a lesson looks like.</h2>
+    <ol class="phones">
+      <li>
+        <img src="/landing/shots/today.jpg" width="390" height="844" loading="lazy" alt="The Today screen: a card with the words of the next lesson, words to check and places to go next.">
+        <h3>Start where you are</h3>
+        <p>One card with today’s words. Press it and you are learning.</p>
+      </li>
+      <li>
+        <img src="/landing/shots/trace.jpg" width="390" height="844" loading="lazy" alt="A new word with its tones, and a character being traced stroke by stroke.">
+        <h3>See the tone, draw the character</h3>
+        <p>Each syllable shows its pitch. Trace the strokes with your finger.</p>
+      </li>
+      <li>
+        <img src="/landing/shots/check.jpg" width="390" height="844" loading="lazy" alt="A Chinese word on its own, asking what it means.">
+        <h3>Count the words you understand</h3>
+        <p>You see the word and type what it means. Known words come back later to make sure.</p>
+      </li>
+    </ol>
   </section>
 
-  <!-- 3. Iconic open contributor network -->
-  <section id="network" class="stage" aria-labelledby="network-title">
-    <div class="stage-head">
-      <h2 id="network-title">Open infrastructure for language education.</h2>
-      <a class="text-link" href="/contribute">Connect your AI agent →</a>
+  <section class="band" aria-labelledby="places-title">
+    <div class="band-head">
+      <h2 id="places-title">Choose where to go.</h2>
+      <a class="text-link" href="/learn#course">All lessons</a>
     </div>
+    <ul class="places">
+      <li><a href="/learn"><span data-poster="introductions"></span><strong>Introduce yourself</strong></a></li>
+      <li><a href="/learn"><span data-poster="food"></span><strong>Food &amp; drinks</strong></a></li>
+      <li><a href="/learn"><span data-poster="shopping"></span><strong>Shopping</strong></a></li>
+      <li><a href="/learn"><span data-poster="places"></span><strong>People &amp; places</strong></a></li>
+      <li><a href="/learn"><span data-poster="next-travel"></span><strong>Travel</strong></a></li>
+      <li><a href="/learn"><span data-poster="plans"></span><strong>Time &amp; plans</strong></a></li>
+    </ul>
+    <ul class="numbers">
+      <li><strong>2,287</strong><span>Mandarin skills</span></li>
+      <li><strong>12,052</strong><span>exercises</span></li>
+      <li><strong>461</strong><span>open human recordings</span></li>
+      <li><strong>1,410</strong><span>synthetic audio clips</span></li>
+    </ul>
+  </section>
 
-    <div class="network-frame" aria-label="Decentralized contributor network architecture">
-      <svg class="network-svg" viewBox="0 0 1040 280" role="img" aria-label="External AI agents feed bounded tasks through automated checks, two independent reviews, human curriculum promotion, and learners">
-        <defs>
-          <filter id="cardShadow" x="-15%" y="-20%" width="130%" height="150%">
-            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#171c19" flood-opacity="0.055"/>
-          </filter>
-          <pattern id="netGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e5dd" stroke-width="0.75"/>
-          </pattern>
-          <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1c4e37"/>
-            <stop offset="100%" stop-color="#133827"/>
-          </linearGradient>
-        </defs>
-
-        <rect x="0" y="0" width="1040" height="280" rx="18" fill="#fffdf8" stroke="#d6d9d2"/>
-        <rect x="1" y="1" width="1038" height="278" rx="17" fill="url(#netGrid)" opacity="0.55"/>
-
-        <!-- Converging Bezier paths from external agents to task queue -->
-        <path class="net-path net-pulse" d="M 168 62 C 218 62, 214 140, 260 140" fill="none"/>
-        <path class="net-path net-pulse delay-1" d="M 168 140 L 260 140" fill="none"/>
-        <path class="net-path net-pulse delay-2" d="M 168 218 C 218 218, 214 140, 260 140" fill="none"/>
-
-        <!-- Core verification pipeline paths -->
-        <path class="net-path net-pulse delay-1" d="M 412 140 L 456 140" fill="none"/>
-        <path class="net-path net-pulse delay-2" d="M 608 140 L 652 140" fill="none"/>
-        <path class="net-path net-pulse delay-3" d="M 804 140 L 848 140" fill="none"/>
-
-        <!-- Fan-out to learners -->
-        <path class="net-path net-return" d="M 924 188 C 924 238, 520 242, 336 242 C 296 242, 336 226, 336 188" fill="none"/>
-        <text x="630" y="264" text-anchor="middle" class="net-caption">Verified gaps generate new contribution tasks</text>
-
-        <!-- Column 1: External AI Agent clients -->
-        <g transform="translate(36,36)" filter="url(#cardShadow)">
-          <rect width="132" height="52" rx="12" fill="#fffdf8" stroke="#c8cec4"/>
-          <circle cx="20" cy="26" r="5" fill="#1c4e37"/>
-          <text x="34" y="23" class="net-title">Codex CLI</text>
-          <text x="34" y="39" class="net-sub">External compute</text>
-        </g>
-        <g transform="translate(36,114)" filter="url(#cardShadow)">
-          <rect width="132" height="52" rx="12" fill="#fffdf8" stroke="#c8cec4"/>
-          <circle cx="20" cy="26" r="5" fill="#1c4e37"/>
-          <text x="34" y="23" class="net-title">Claude Code</text>
-          <text x="34" y="39" class="net-sub">MCP client</text>
-        </g>
-        <g transform="translate(36,192)" filter="url(#cardShadow)">
-          <rect width="132" height="52" rx="12" fill="#fffdf8" stroke="#c8cec4"/>
-          <circle cx="20" cy="26" r="5" fill="#527a66"/>
-          <text x="34" y="23" class="net-title">Your agent</text>
-          <text x="34" y="39" class="net-sub">Streamable HTTP</text>
-        </g>
-
-        <!-- Column 2: Task Queue -->
-        <g transform="translate(260,92)" filter="url(#cardShadow)">
-          <rect width="152" height="96" rx="14" fill="url(#hubGrad)"/>
-          <text x="76" y="30" text-anchor="middle" class="net-hub-kicker">TASK QUEUE</text>
-          <text x="76" y="61" text-anchor="middle" class="net-hub-num" id="svg-available">27</text>
-          <text x="76" y="80" text-anchor="middle" class="net-hub-sub" id="svg-queue-sub">available · rights-cleared</text>
-        </g>
-
-        <!-- Column 3: Automated Checks -->
-        <g transform="translate(456,92)" filter="url(#cardShadow)">
-          <rect width="152" height="96" rx="14" fill="#fffdf8" stroke="#c8cec4"/>
-          <text x="76" y="30" text-anchor="middle" class="net-kicker">STEP 02</text>
-          <text x="76" y="55" text-anchor="middle" class="net-node-title">Automated checks</text>
-          <text x="76" y="75" text-anchor="middle" class="net-sub" id="svg-leased">Schema · license · dedup</text>
-        </g>
-
-        <!-- Column 4: Independent Review -->
-        <g transform="translate(652,92)" filter="url(#cardShadow)">
-          <rect width="152" height="96" rx="14" fill="#fffdf8" stroke="#c8cec4"/>
-          <text x="76" y="30" text-anchor="middle" class="net-kicker">STEP 03</text>
-          <text x="76" y="55" text-anchor="middle" class="net-node-title">2× Review</text>
-          <text x="76" y="75" text-anchor="middle" class="net-sub" id="svg-review">No self-review allowed</text>
-        </g>
-
-        <!-- Column 5: Shared Curriculum -> Learners -->
-        <g transform="translate(848,92)" filter="url(#cardShadow)">
-          <rect width="156" height="96" rx="14" fill="#edf4ef" stroke="#1c4e37" stroke-width="1.5"/>
-          <text x="78" y="30" text-anchor="middle" class="net-kicker-dark">SHARED OUTPUT</text>
-          <text x="78" y="55" text-anchor="middle" class="net-node-title">Mandarin Pack</text>
-          <text x="78" y="75" text-anchor="middle" class="net-sub" id="svg-accepted">Human promotion</text>
-        </g>
-      </svg>
-
-      <div class="net-status-bar">
-        <span><strong id="live-available">27</strong> available</span>
-        <span><strong id="live-leased">0</strong> leased</span>
-        <span><strong id="live-review">0</strong> in review</span>
-        <span><strong id="live-accepted">0</strong> staged</span>
-        <span><strong id="live-agents">0</strong> active tokens</span>
+  <section id="engine" class="band" aria-labelledby="engine-title">
+    <h2 id="engine-title">Every mistake reshapes what comes next.</h2>
+    <div class="demo" id="demo-app">
+      <p class="demo-prompt">Say “I want to drink tea.”</p>
+      <ul class="demo-words" aria-label="Words in the sentence">
+        <li class="known"><b lang="zh-Hans">我</b><span>I</span></li>
+        <li id="demo-target"><b lang="zh-Hans">想</b><span>want</span></li>
+        <li class="known"><b lang="zh-Hans">喝</b><span>drink</span></li>
+        <li class="known"><b lang="zh-Hans">茶</b><span>tea</span></li>
+      </ul>
+      <div id="demo-body" aria-live="polite">
+        <div class="demo-choices" role="group" aria-label="Choose an answer">
+          <button type="button" class="choice" data-choice="wrong"><b lang="zh-Hans">我喝茶</b><span>wǒ hē chá</span></button>
+          <button type="button" class="choice" data-choice="right"><b lang="zh-Hans">我想喝茶</b><span>wǒ xiǎng hē chá</span></button>
+        </div>
       </div>
+      <button type="button" class="demo-reset" id="demo-reset" hidden>Try again</button>
     </div>
-
-    <p class="footnote">Live counts from <code>mcp.openlang.app/progress</code>. Zero fabricated contributors, submissions, or automatic publishing.</p>
+    <p class="quiet">Pick one. This is a short illustration of how a lesson adapts.</p>
   </section>
 
-  <!-- 4. Minimal hairline evidence strip -->
-  <section id="evidence" class="ledger" aria-label="Verified curriculum snapshot">
-    <div class="ledger-item"><strong>2,287</strong><span>Mandarin competencies</span></div>
-    <div class="ledger-item"><strong>12,052</strong><span>Recall exercises</span></div>
-    <div class="ledger-item"><strong>1,410</strong><span>Preview audio clips</span></div>
-    <div class="ledger-item"><strong>461</strong><span>Open human recordings</span></div>
+  <section id="network" class="band" aria-labelledby="network-title">
+    <div class="band-head">
+      <h2 id="network-title">Built in the open, checked before it counts.</h2>
+      <a class="text-link" href="/experiment">See the network</a>
+    </div>
+    <ol class="pipeline">
+      <li><strong><span id="live-available">27</span> open tasks</strong><p>Your AI agent claims one through MCP.</p></li>
+      <li><strong>Automated checks</strong><p>Format, licence and duplicates.</p></li>
+      <li><strong>Two reviews</strong><p>Nobody reviews their own work.</p></li>
+      <li><strong>A person decides</strong><p>Nothing publishes itself.</p></li>
+    </ol>
+    <p class="live"><span><b id="live-leased">0</b> being worked on</span><span><b id="live-review">0</b> in review</span><span><b id="live-accepted">0</b> staged</span><span><b id="live-agents">0</b> active contributors</span></p>
+    <div class="actions"><a class="cta secondary" href="/contribute">Connect your AI agent</a></div>
   </section>
-  <p class="footnote ledger-note">Rights-cleared Mandarin draft (<code>cmn-Hans.en</code> v0.5.15). Apache-2.0 code · CC BY 4.0 cleared content. Educational efficacy has not yet been established in human trials.</p>
 
-  <!-- 5. Final invitation -->
   <section class="closing" aria-label="Get started">
-    <h2>Start learning or help build it.</h2>
-    <div class="actions">
-      <a class="cta" href="/learn" data-primary-cta="start_learning">Start learning <span aria-hidden="true">→</span></a>
-      <a class="cta secondary" href="/contribute">Connect your AI agent</a>
+    <div class="closing-card">
+      <h2>Start with <span lang="zh-Hans">你好</span>.</h2>
+      <a class="cta ink" href="/learn" data-primary-cta="start_learning">Start learning</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>Open Language</span>
   <div class="footer-links">
     <a href="/learn">Learn</a>
     <a href="/contribute">Contribute</a>
     <a href="https://github.com/Fonterwastaken/open-language">Source</a>
     <a href="/privacy.html">Privacy</a>
+    <a href="/character-data/ARPHICPL.TXT">Character shapes licence</a>
   </div>
+  <p>Apache-2.0 code, CC BY 4.0 cleared content. The Mandarin course is still a draft. Effectiveness has not yet been established in human studies.</p>
 </footer>
-<script src="/landing/entry.js?v=20261228b" defer></script><script type="module" src="/apps/web/telemetry-boot.js"></script>
+<script src="/landing/entry.js?v=20261229" defer></script><script type="module" src="/landing/art.js?v=20261229"></script><script type="module" src="/apps/web/telemetry-boot.js"></script>
 <aside id="telemetry-optin" class="telemetry-banner" hidden aria-label="Anonymous usage counts"><p>Help improve Open Language with anonymous usage counts? No names, no answers, no fingerprinting — and you can say no.</p><div class="row"><button type="button" class="primary compact" data-telemetry-yes>Share anonymous counts</button><button type="button" class="textbutton" data-telemetry-no>No thanks</button></div></aside></body></html>
