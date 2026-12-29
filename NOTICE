@@ -8,3 +8,8 @@ Fonterwastaken/open-language-core@cd1777b1 (2026-12-27) remain under
 Apache-2.0 (LICENSE); contributor attribution is preserved in
 docs/MONOREPO-MIGRATION.md. Packs scaffolded by the SDK carry license
 PENDING and are not publication-ready.
+
+Character parts and explanations (content/mandarin/character-origins.json) are an
+extract from Make Me a Hanzi (https://github.com/skishore/makemeahanzi), derived
+from Unihan and CJKlib, under the GNU LGPL, version 3 or later. Licence texts:
+content/mandarin/character-origins-licence/.

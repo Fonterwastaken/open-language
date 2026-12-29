@@ -91,7 +91,7 @@ async function normalizeChunk(db,id,records,pack,readBackup,now,verifyReview){
  return out;
 }
 
-export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now,verifyReview}){
+export function cloudHandler({db,pack,readBackup,validateActivity,deviceState,clock=Date.now,verifyReview}){
  const now=()=>clock();
  const find=async req=>{
   const token=(req.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(SESSION+'='))?.slice(SESSION.length+1);
@@ -114,7 +114,7 @@ export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now
  return async req=>{
   const path=new URL(req.url).pathname.replace(/^\/api\/learner\/?/,'').replace(/\/$/,'');
   const method=req.method;
-  if(path==='health'&&method==='GET'){let syncVersion=1;if(db)try{await db.prepare('SELECT account_id FROM learner_sync_v2 LIMIT 1').bind().first();await db.prepare('SELECT seq FROM learner_progress_records LIMIT 1').bind().first();syncVersion=2}catch{}let activitySync=false;if(db&&validateActivity)try{await db.prepare('SELECT account_id FROM learner_activity_consent LIMIT 1').bind().first();await db.prepare('SELECT seq FROM learner_activity_records LIMIT 1').bind().first();activitySync=true}catch{}return reply(200,{available:!!db,syncVersion,activitySync})}
+  if(path==='health'&&method==='GET'){let syncVersion=1;if(db)try{await db.prepare('SELECT account_id FROM learner_sync_v2 LIMIT 1').bind().first();await db.prepare('SELECT seq FROM learner_progress_records LIMIT 1').bind().first();syncVersion=2}catch{}let activitySync=false;if(db&&validateActivity)try{await db.prepare('SELECT account_id FROM learner_activity_consent LIMIT 1').bind().first();await db.prepare('SELECT seq FROM learner_activity_records LIMIT 1').bind().first();activitySync=true}catch{}let stateSync=false;if(db&&deviceState)try{await db.prepare('SELECT account_id FROM learner_state LIMIT 1').bind().first();stateSync=true}catch{}return reply(200,{available:!!db,syncVersion,activitySync,stateSync})}
   if(!db)return reply(503,{error:'Cloud accounts are not available here.'});
   if(method!=='GET'&&(method!=='POST'||req.headers.get('Origin')!==new URL(req.url).origin))return reply(403,{error:'Same-origin request required'});
   try{
@@ -144,6 +144,18 @@ export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now
     return reply(200,{deleted:true},cookie('',0))
    }
 
+
+   if(path==='state-sync'&&method==='POST'){
+    if(!deviceState)return reply(503,{error:'Settings sync is unavailable'});
+    let data,incoming;try{data=await body(req);if(data?.accountId!==account.id)return reply(409,{error:'Account changed. Nothing was uploaded.'});incoming=deviceState.read(data.state,pack,now())}catch(e){return reply(400,{error:e.message||'Invalid settings'})}
+    try{
+     const row=await sql(db,'SELECT payload FROM learner_state WHERE account_id=?',account.id).first();
+     const merged=row?deviceState.merge(deviceState.read(JSON.parse(row.payload),pack,now()),incoming):incoming,payload=JSON.stringify(merged);
+     if(encode.encode(payload).length>MAX)return reply(413,{error:'Settings history is too large to sync'});
+     await sql(db,'INSERT INTO learner_state(account_id,payload,updated_at) VALUES(?,?,?) ON CONFLICT(account_id) DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at',account.id,payload,now()).run();
+     return reply(200,{accountId:account.id,state:merged});
+    }catch{return reply(503,{error:'Settings sync is unavailable'})}
+   }
 
    if(path==='activity-sync'&&method==='POST'){
     if(!validateActivity)return reply(503,{error:'Activity sync is unavailable'});

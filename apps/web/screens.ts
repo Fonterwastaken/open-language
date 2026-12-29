@@ -11,6 +11,14 @@ export function pageHead(title:string,back?:{label:string;href?:string;id?:strin
  return `<header class="screen-head page-head">${b}<h1>${esc(title)}</h1>${aside}</header>`;
 }
 
+/** A stretch of the path: stops behind, the one you are on, and the flag at the end.
+ * Long chapters show a window around the current stop. */
+export function track(done:number,total:number){
+ const size=Math.min(total,11),from=Math.max(0,Math.min(done-2,total-size));
+ const stops=Array.from({length:size},(_,i)=>{const at=from+i;return `<i class="${at<done?'d':at===done?'h':''}"></i>`}).join('<u></u>');
+ return `<div class="road" role="img" aria-label="${Math.min(done,total)} of ${total} stops done">${stops}<u></u><i class="flag"></i></div>`;
+}
+
 /** Chinese practice-grid cells for short words; plain Han text for sentences
  * and for anything that is not Chinese. */
 export function tian(form:string,size:'sm'|'md'|'lg'='md'){
@@ -47,27 +55,30 @@ export function placeCard(p:Place,art:string){
 }
 
 export type Today={reading:string;
+ /** Where the learner is on the path, their words and their week. */
+ journey:string;
  title:string;description:string;action:string;art:{html:string;bg:string;fg:string};goalReached:boolean;
  todayMinutes:number;minutes:number;streak:number;
- next:string;fading:{form:string}[];fadingCount:number;understood:number;
  repair:string;error:string;
 };
-/** As many word cards as fit on one line of a phone, whole. */
-function fadingTiles(words:{form:string}[]){let width=0;return words.filter(w=>{width+=Math.min(Array.from(w.form).length,2)*19+22;return width<=190})}
 export function todayScreen(d:Today){
  const mins=Math.floor(d.todayMinutes);
  return `<section class="screen today">
  ${pageHead('Today',undefined,`<a class="goal-ring" href="#settings" aria-label="${mins} of ${d.minutes} minutes practised today. Change your daily goal"><span><strong>${mins} of ${d.minutes} min</strong><small>${d.streak?`${d.streak} ${d.streak===1?'day':'days'} running`:d.goalReached?'Goal reached':'Daily goal'}</small></span>${ring(d.todayMinutes,d.minutes,'Daily goal')}</a>`)}
  <article class="hero" style="--hero:${d.art.bg};--hero-ink:${d.art.fg}">${d.art.html}<div class="hero-copy"><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p><button type="button" class="primary big hero-start" id="start">${playIcon}${esc(d.action)}</button></div></article>
+ ${d.journey}
  ${d.reading}
- ${d.fadingCount?`<a class="fading" href="#check"><span class="fading-tiles" aria-hidden="true">${fadingTiles(d.fading).map((w,i)=>`<b lang="zh-Hans" style="opacity:${(1-i*.14).toFixed(2)}">${esc(Array.from(w.form).slice(0,2).join(''))}</b>`).join('')}</span><span class="fading-copy"><strong>${d.fadingCount} ${d.fadingCount===1?'word':'words'} to check</strong><small>What do they mean?</small></span><span class="round-play">${playIcon}</span></a>`:d.understood?`<a class="fading" href="#library"><span class="fading-copy"><strong>You understand ${d.understood} ${d.understood===1?'word':'words'}</strong><small>See your collection</small></span></a>`:''}
  ${d.repair}
- ${d.next?`<section class="section"><div class="section-head"><h2>Where next</h2><a href="#explore">All places</a></div><div class="shelf">${d.next}</div></section>`:''}
  <p class="error" role="alert">${esc(d.error)}</p>
 </section>`;
 }
 
 export type Activity={title:string;detail:string;icon:string;href?:string;id?:string};
+export const resumeLink='<a class="saved-lesson-link" href="#learn"><span><strong>Resume your lesson</strong><small>Conversation and speaking open again once it is finished.</small></span><span aria-hidden="true">›</span></a>';
+export function waysToPractise(activities:Activity[]){
+ const tile=(a:Activity)=>{const inner=`<span class="ic" aria-hidden="true">${a.icon}</span><strong>${esc(a.title)}</strong><small>${esc(a.detail)}</small>`;return a.href?`<a class="activity" href="${a.href}">${inner}</a>`:`<button type="button" class="activity" id="${a.id}">${inner}</button>`};
+ return `<section class="section"><h2>Ways to practise</h2><div class="activity-grid">${activities.map(tile).join('')}</div></section>`;
+}
 export function placesScreen(d:{resume:boolean;error:string;places:string;activities:Activity[];repair:string}){
  const tile=(a:Activity)=>{const inner=`<span class="ic" aria-hidden="true">${a.icon}</span><strong>${esc(a.title)}</strong><small>${esc(a.detail)}</small>`;return a.href?`<a class="activity" href="${a.href}">${inner}</a>`:`<button type="button" class="activity" id="${a.id}">${inner}</button>`};
  return `<section class="screen practice-hub">${d.resume?'<a class="saved-lesson-link" href="#learn"><span><strong>Resume your lesson</strong><small>Conversation and speaking open again once it is finished.</small></span><span aria-hidden="true">›</span></a>':''}${pageHead('Places')}<p class="error" role="alert">${esc(d.error)}</p>
@@ -113,23 +124,19 @@ export function trackList(words:{form:string;pinyin:string;gloss:string}[]){
 
 export type Goal={title:string;description:string;done:number;total:number;checked:number;started?:boolean;next?:{id:string;title:string}};
 export type Progress={
- words:Word[];patterns:number;calendar:{day:string;label:string;count:number}[];
+ journey:string;
  goals:Goal[];skills:Row[];repairs:string;details:string;busy:boolean;
 };
 export function progressScreen(d:Progress){
- const known=d.words.filter(w=>!w.review).length,review=d.words.length-known,week=d.calendar.reduce((n,x)=>n+x.count,0),peak=Math.max(1,...d.calendar.map(x=>x.count));
  const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done||g.started?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
  const goal=(g:Goal)=>`<div class="goal"><div class="goal-head"><h3>${esc(g.title)}</h3>${chip(g)}</div><p class="small">${esc(g.description)}</p>${meter(g.done,g.total,g.title)}<small>${g.done} of ${g.total} recalled · ${g.checked} used in a new situation</small>${g.next&&!d.busy&&g.done<g.total?`<button type="button" class="textbutton compact" data-course-lesson="${esc(g.next.id)}">Practise “${esc(g.next.title)}”</button>`:''}</div>`;
  return `<section class="screen progress">
- ${pageHead('Progress',{label:'Back to Words',href:'#library'})}
- <section class="section"><div class="section-head"><h2>Written from memory</h2><a href="#library">All words</a></div>
-  ${d.words.length?`<div class="tile"><div class="row wrap"><span class="big-number">${known}</span><p class="small">${known===1?'word':'words'}${d.patterns?` and ${d.patterns} sentence ${d.patterns===1?'pattern':'patterns'}`:''}${review?` · ${review} to revisit (red frame)`:''}</p></div><ul class="collection">${d.words.slice(0,24).map(w=>`<li class="${w.review?'review':''}">${tian(w.form,'sm')}<span>${esc(w.pinyin)}</span></li>`).join('')}</ul></div>`:`<div class="empty"><p>A word appears here once you write it without a hint.</p><a class="primary compact" href="#learn">Start a lesson</a></div>`}
- </section>
- <section class="section"><h2>What you can do</h2><div class="rows">${d.goals.slice(0,3).map(goal).join('')}</div>${d.goals.length>3?`<details class="path-panel"><summary>${d.goals.length-3} more goals</summary><div class="rows">${d.goals.slice(3).map(goal).join('')}</div></details>`:''}</section>
- <section class="section"><div class="section-head"><h2>Last 7 days</h2><small>${week} new ${week===1?'word or pattern':'words and patterns'}</small></div><div class="tile"><ul class="bars" aria-label="New recalls per day">${d.calendar.map(x=>`<li><span>${x.count||''}</span><span class="track"><i style="height:${100*x.count/peak}%"></i></span><span>${esc(x.day)}</span><span class="sr-only">${x.count} on ${esc(x.label)}</span></li>`).join('')}</ul></div></section>
+ ${pageHead('Your journey',{label:'Back to your path',href:'#explore'})}
+ ${d.journey}
+ <details class="path-panel"><summary>What you can do</summary><div class="rows">${d.goals.map(goal).join('')}</div></details>
  ${d.repairs}
  <section class="section"><h2>Skills</h2>${rows(d.skills)}</section>
  <details class="path-panel"><summary>Detailed measurements</summary>${d.details}</details>
- <details class="path-panel"><summary>How progress is counted</summary><p class="small">A word is written from memory when you type it without hints. It is understood when you type its meaning from the characters alone. A later miss takes it out of either count.</p></details>
+ <details class="path-panel"><summary>How progress is counted</summary><p class="small">Seen: you have met the word. Know: you picked or typed its meaning in a review, with no help. Can write: you typed it from memory. Tiles and hints count as practice, not as proof.</p></details>
 </section>`;
 }

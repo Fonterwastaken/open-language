@@ -172,6 +172,26 @@
       "notes": "Short grammar and pronunciation explanations with one example each."
     },
     {
+      "id": "prov-character-origins",
+      "sourceId": "src-makemeahanzi-dictionary",
+      "sourceUrl": "https://github.com/skishore/makemeahanzi",
+      "authorOrRightsHolder": "Make Me a Hanzi contributors (Shaunak Kishore and others); derived from Unihan and CJKlib",
+      "license": "LGPL-3.0-or-later",
+      "attributionRequirements": "Keep the notice and the LGPL-3.0 and GPL-3.0 texts in content/mandarin/character-origins-licence/ with the extract, credit Make Me a Hanzi where the data is shown, and share changes to the extract under the same licence.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "dictionary.txt and COPYING downloaded from the repository on 2026-12-29 at the owner's request; the source hash is recorded in the extract. Explanations are learning aids, not checked as historical etymology.",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "content/mandarin/character-origins.json",
+        "content/mandarin/character-origins-licence/LGPL-3.0.txt",
+        "content/mandarin/character-origins-licence/GPL-3.0.txt",
+        "content/mandarin/character-origins-licence/NOTICE-makemeahanzi.txt"
+      ],
+      "quarantine": false,
+      "notes": "Extract for the characters this course uses, made by scripts/extract-character-origins.mjs."
+    },
+    {
       "id": "prov-lesson-content",
       "sourceId": "src-lesson-content-ai-draft",
       "sourceUrl": "packages/learner-experience/src/lesson-content.ts",
