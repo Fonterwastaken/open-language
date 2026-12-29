@@ -1,5 +1,6 @@
 /** One lesson, one step at a time: meet, hear, say, write, use, read. */
 import type {Exercise,Pack} from '../../packages/language-ir/src/index.js';
+import {evaluate} from '../../packages/learning-runtime/src/index.js';
 import type {LessonScript,Step,Word} from '../../packages/learner-experience/src/lesson-script.js';
 import {pathTexts,pathTokens} from '../../packages/learner-experience/src/path-reading.js';
 import {ReadingRun,type ReadingPassage} from '../../packages/learner-experience/src/reading-practice.js';
@@ -15,6 +16,8 @@ export type LessonHost={
  stack:(form:string,pinyin:string)=>string;
  note:(forms:string[],here:string)=>string;
  record:(exercise:Exercise,response:string,assisted:boolean,ms:number)=>void;
+ /** Whether this learner asked for character tiles in place of typing. */
+ tiles:{get:()=>boolean;set:(on:boolean)=>void};
  passage:(textId:string)=>ReadingPassage|undefined;
  finishReading:(run:ReadingRun)=>void;
  /** Called once at the end; returns the lesson that follows, if any. */
@@ -146,13 +149,38 @@ export function openLesson(host:LessonHost){
     for(const x of [chosen,b]){x.dataset.result='correct';x.disabled=true}chosen=null;
     if(!--left)carryOn('<strong>All paired.</strong>');
    });break}
+  case 'write':{
+   const w=step.word,e=step.exercise,card=promptCard(e.prompt),han=/\p{Script=Han}/u;
+   const head=`${step.review?'<p class="lp-label">Review</p>':''}<h2${han.test(card.ask)?' lang="zh-Hans"':''}>${esc(card.ask)}</h2>${card.note?`<p>${esc(card.note)}</p>`:''}`;
+   const after=`<strong>${esc(w.pinyin)}</strong><span>${esc(w.gloss)}</span>`;
+   let logged=false;
+   const log=(response:string,helped:boolean)=>{if(logged)return;logged=true;void host.record(e,response,helped,Date.now()-started)};
+   const withTiles=()=>{
+    compose(head,[w.form,...e.answers.filter(a=>han.test(a))],step.tiles,w.form,after,response=>log(response,true));
+    if(!step.review)return;
+    q('.lp-foot').insertAdjacentHTML('beforeend','<button type="button" class="textbutton" data-type>Type it instead</button>');
+    q<HTMLButtonElement>('[data-type]').onclick=()=>{host.tiles.set(false);typed()};
+   };
+   /* writing with nothing to copy from, which is what a review is for */
+   const typed=()=>{
+    const latin=e.answers.some(a=>!han.test(a));
+    frame(`${head}<form class="lp-type"><input type="text" aria-label="Your answer" placeholder="${latin?'Characters or pinyin':'Chinese characters'}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="submit" class="lp-listen">Check</button></form><p class="small lp-status" role="status"></p>`,`<button type="button" class="textbutton" data-tiles>Use character tiles</button>`);
+    q<HTMLButtonElement>('[data-tiles]').onclick=()=>{host.tiles.set(true);withTiles()};
+    q<HTMLFormElement>('.lp-type').onsubmit=event=>{
+     event.preventDefault();const input=q<HTMLInputElement>('.lp-type input'),response=input.value.trim();if(!response)return;
+     log(response,false);
+     if(!evaluate(pack,e,response,true)){q('.lp-status').textContent='Not that one. Try again, or use the tiles.';input.select();return}
+     input.disabled=true;q<HTMLButtonElement>('.lp-type button').disabled=true;q('.lp-status').textContent='';say(w.form);carryOn(`<strong lang="zh-Hans">${esc(w.form)}</strong><span>${esc(w.pinyin)} · ${esc(w.gloss)}</span>`);
+    };
+   };
+   if(step.review&&!host.tiles.get())typed();else withTiles();break}
   case 'read':{
    /* wrong answers come from this lesson's words, so the pick takes some thought */
    const w=step.word,answer=step.exercise.answers[0],same=(a:string,b:string)=>a.toLowerCase()===b.toLowerCase();
    const near=rotate(script.words.map(x=>x.gloss),at%Math.max(1,script.words.length));
    const wrong=[...new Set([...near,...step.exercise.choices??[]])].filter(g=>!same(g,answer)&&!same(g,w.gloss)).slice(0,2);
    const list=[answer,...wrong];
-   frame(`<h2>${step.review?'From last time':'Now without help'}</h2><p class="lp-hanzi" lang="zh-Hans">${esc(w.form)}</p><p>What does it mean?</p>${choices(rotate(list,at%list.length).map(c=>[c,esc(same(c,w.gloss)?w.gloss:c)] as const))}`);
+   frame(`<h2>${step.review?'Review':'Now without help'}</h2><p class="lp-hanzi" lang="zh-Hans">${esc(w.form)}</p><p>What does it mean?</p>${choices(rotate(list,at%list.length).map(c=>[c,esc(same(c,w.gloss)?w.gloss:c)] as const))}`);
    choose(answer,(_,response)=>{void host.record(step.exercise,response,false,Date.now()-started);say(w.form);carryOn(`<strong>${esc(w.pinyin)}</strong><span>${esc(w.gloss)}</span>`)});break}
   case 'scene':{
    let turn=0;
@@ -168,9 +196,6 @@ export function openLesson(host:LessonHost){
     });
    };
    show();break}
-  case 'write':{
-   const w=step.word;
-   compose(`${step.review?'<p class="lp-label">From last time</p>':''}<h2>Write “${esc(w.gloss)}”</h2><p>Tap the characters in order.</p>`,[w.form,...step.exercise.answers.filter(a=>/\p{Script=Han}/u.test(a))],step.tiles,w.form,`<strong>${esc(w.pinyin)}</strong><span>${esc(w.gloss)}</span>`,response=>void host.record(step.exercise,response,true,Date.now()-started));break}
   case 'pattern':{
    const e=step.exercise,card=promptCard(e.prompt,true);
    compose(`<p class="lp-label">A sentence pattern</p><h2 lang="zh-Hans">${esc(step.pattern)}</h2><p>${esc(step.gloss)}</p><p class="lp-what">${esc(card.ask)}</p>`,e.answers,e.tiles??[],e.answers[0],`<strong lang="zh-Hans">${esc(e.answers[0])}</strong>`,response=>void host.record(e,response,true,Date.now()-started));break}
