@@ -77,6 +77,7 @@
     "packages/learner-experience/src/handwriting.ts",
     "packages/learner-experience/src/immersion.ts",
     "packages/learner-experience/src/immersive-reading.ts",
+    "packages/learner-experience/src/path-reading.ts",
     "packages/learner-experience/src/index.ts",
     "packages/learner-experience/src/integration.ts",
     "packages/learner-experience/src/learner-portrait.ts",

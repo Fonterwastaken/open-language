@@ -8,6 +8,7 @@ import {r47Dialogues} from '../dist/packages/learner-experience/src/r47-dialogue
 import {dialogues} from '../dist/packages/learner-experience/src/dialogue.js';
 import {domainPassages} from '../dist/packages/learner-experience/src/domain-reading.js';
 import {immersivePassages} from '../dist/packages/learner-experience/src/immersive-reading.js';
+import {pathTexts} from '../dist/packages/learner-experience/src/path-reading.js';
 import {inspectWav} from '../packages/content-factory/audio.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const normalize=s=>s.normalize('NFKC').replace(/[\p{P}\s]/gu,'');
@@ -21,7 +22,7 @@ for(const t of queue.targets){if(!hidden.has(normalize(t.text))&&/\p{Script=Han}
 for(const u of pack.units){if(u.kind==='grapheme'&&u.transliteration&&!hidden.has(normalize(u.form)))allowed.set(u.form,u.form)}
 // Dialogue partners need audio even when they are not in the written exercise queue.
 for(const d of dialogues)for(const t of d.turns)if(!hidden.has(normalize(t.partner)))allowed.set(t.partner.normalize('NFC'),t.partner);
-for(const passage of [...immersivePassages,...domainPassages])for(const [text] of passage.lines)if(!hidden.has(normalize(text)))allowed.set(text.normalize('NFC'),text);
+for(const passage of [...immersivePassages,...domainPassages,...pathTexts])for(const [text] of passage.lines)if(!hidden.has(normalize(text)))allowed.set(text.normalize('NFC'),text);
 const source='content/mandarin/practice-media';
 const existingManifest=JSON.parse(await readFile(source+'/manifest.json','utf8'));
 const stale=existingManifest.assets.length!==allowed.size||existingManifest.assets.some(e=>!allowed.has(e.text));

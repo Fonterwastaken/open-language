@@ -46,7 +46,7 @@ export function placeCard(p:Place,art:string){
  return p.lessonId?`<button type="button" class="place" data-course-lesson="${esc(p.lessonId)}">${inner}</button>`:`<a class="place" href="#course">${inner}</a>`;
 }
 
-export type Today={
+export type Today={reading:string;
  title:string;description:string;action:string;art:{html:string;bg:string;fg:string};goalReached:boolean;
  todayMinutes:number;minutes:number;streak:number;
  next:string;fading:{form:string}[];fadingCount:number;understood:number;
@@ -59,6 +59,7 @@ export function todayScreen(d:Today){
  return `<section class="screen today">
  ${pageHead('Today',undefined,`<a class="goal-ring" href="#settings" aria-label="${mins} of ${d.minutes} minutes practised today. Change your daily goal"><span><strong>${mins} of ${d.minutes} min</strong><small>${d.streak?`${d.streak} ${d.streak===1?'day':'days'} running`:d.goalReached?'Goal reached':'Daily goal'}</small></span>${ring(d.todayMinutes,d.minutes,'Daily goal')}</a>`)}
  <article class="hero" style="--hero:${d.art.bg};--hero-ink:${d.art.fg}">${d.art.html}<div class="hero-copy"><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p><button type="button" class="primary big hero-start" id="start">${playIcon}${esc(d.action)}</button></div></article>
+ ${d.reading}
  ${d.fadingCount?`<a class="fading" href="#check"><span class="fading-tiles" aria-hidden="true">${fadingTiles(d.fading).map((w,i)=>`<b lang="zh-Hans" style="opacity:${(1-i*.14).toFixed(2)}">${esc(Array.from(w.form).slice(0,2).join(''))}</b>`).join('')}</span><span class="fading-copy"><strong>${d.fadingCount} ${d.fadingCount===1?'word':'words'} to check</strong><small>What do they mean?</small></span><span class="round-play">${playIcon}</span></a>`:d.understood?`<a class="fading" href="#library"><span class="fading-copy"><strong>You understand ${d.understood} ${d.understood===1?'word':'words'}</strong><small>See your collection</small></span></a>`:''}
  ${d.repair}
  ${d.next?`<section class="section"><div class="section-head"><h2>Where next</h2><a href="#explore">All places</a></div><div class="shelf">${d.next}</div></section>`:''}

@@ -1,3 +1,4 @@
+import {isPathText} from './path-reading.js';
 import type {Pack} from '../../language-ir/src/index.js';
 import {validateEvidence,type Evidence,type LearnerState} from '../../learning-runtime/src/index.js';
 import {observedForm,suppliedLexicalReading} from '../../learning-runtime/src/knowledge.js';
@@ -61,7 +62,7 @@ export function sessionStory(pack:Pack,state:LearnerState,session:readonly Evide
  const known=familiarUnits(pack,state),recent=applicationCooldown(pack,history,now);
  const hidden=new Set(pack.exercises.filter(e=>e.partition==='assessment').flatMap(e=>e.answers.map(normalize)));
  const candidates:{passage:ReadingPassage;score:number}[]=[],completed=new Set(readPracticeRecords(pack,history,now).filter(r=>r.kind==='story'&&r.at<=now&&practiceResult(pack,r)?.achieved).map(r=>r.contentId));
- for(const p of allReading(pack)){if(p.story.id.startsWith('composed-v2-')&&!completed.has(p.story.id.replace('composed-v2-','composed-v1-')))continue;if(recent.has('story|'+p.story.id)||p.story.lines.length>4||!p.questions.length||p.questions.length>2||p.story.lines.some(l=>hidden.has(normalize(l.text))))continue;
+ for(const p of allReading(pack)){if(isPathText(p.story.id))continue;if(p.story.id.startsWith('composed-v2-')&&!completed.has(p.story.id.replace('composed-v2-','composed-v1-')))continue;if(recent.has('story|'+p.story.id)||p.story.lines.length>4||!p.questions.length||p.questions.length>2||p.story.lines.some(l=>hidden.has(normalize(l.text))))continue;
   const tokens=p.story.lines.flatMap(l=>tokenize(l.text,pack)).filter(t=>t.lexical);if(tokens.length>48||tokens.length<4)continue;
   const coverage=tokens.filter(t=>t.units.some(u=>known.has(u.id))).length/tokens.length;
   if(coverage<.78)continue;
