@@ -8,7 +8,8 @@ import {readBackup} from '../dist/packages/learner-experience/src/backup.js';
 import {readDeviceState,mergeDeviceState} from '../dist/packages/learner-experience/src/device-state.js';
 import {vocabularyUnits} from '../dist/packages/learner-experience/src/vocabulary.js';
 
-const pack=JSON.parse(readFileSync(new URL('../language-packs/mandarin.json',import.meta.url)));
+// Only the word list matters here, so the test needs no built course.
+const pack={units:[{id:'word-a',kind:'lexeme'},{id:'word-b',kind:'lexeme'}]};
 const NOW=Date.UTC(2026,11,29,12),ORIGIN='https://learn.test';
 
 function d1(){
