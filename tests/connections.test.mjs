@@ -1,23 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {connections,explanationAddsInfo,hanCharacters} from '../dist/packages/learner-experience/src/connections.js';
 
-const pack=JSON.parse(readFileSync(new URL('../dist/packs/mandarin.json',import.meta.url),'utf8'));
+// An inline course: CI compiles the sources but does not build the full pack.
+const unit=(id,form,transliteration,gloss,kind='lexeme',linguisticFeatures)=>({id,form,transliteration,gloss,kind,linguisticFeatures});
+const pack={targetLanguage:'zh-Hans',units:[
+  unit('g','好','hǎo','good','grapheme',{components:['女','子']}),
+  unit('hello','你好','nǐ hǎo','hello'),
+  unit('tasty','好吃','hǎo chī','delicious'),
+  unit('thanks','谢谢','xiè xie','thank you'),
+  unit('mum','妈','mā','mum'),
+  unit('woman','女','nǚ','woman'),
+]};
 
 test('a character links to course words and its parts, met words first',()=>{
   const good=connections(pack,'好');
   assert.equal(good.pinyin,'hǎo');
-  assert.ok(good.words.every(w=>w.form.includes('好')&&w.form!=='好'));
+  assert.deepEqual(good.words.map(w=>w.form),['你好','好吃']);
   assert.deepEqual(good.parts,['女','子']);
   assert.ok(good.similar.every(c=>!good.parts.includes(c)));
-  assert.ok(good.total>=good.words.length&&good.words.length<=6);
-  const later=pack.units.find(u=>u.form===good.words.at(-1).form&&u.kind==='lexeme');
-  assert.equal(connections(pack,'好',new Set([later.id])).words[0].form,later.form);
+  assert.equal(good.total,2);
+  assert.equal(connections(pack,'好',new Set(['tasty'])).words[0].form,'好吃');
+  assert.equal(connections(pack,'好',new Set(),1).words.length,1);
 });
 
 test('a character without its own entry takes its syllable from a word',()=>{
-  assert.match(connections(pack,'谢').pinyin,/^xi/);
+  assert.equal(connections(pack,'谢').pinyin,'xiè');
 });
 
 test('only Han characters can be opened',()=>{
