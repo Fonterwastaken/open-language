@@ -31,7 +31,7 @@ export function extraReading(pack:Pack):ReadingPassage[]{
  if(!/^(cmn|zh)(-|$)/.test(pack.targetLanguage))return [];
  const initial=source.map(([id,title,lines,prompt,choices,answer])=>materialize(pack,{id,title,lines,questions:[{prompt,choices,answer}]}));
  /* the right answer is written first in the path texts; vary where it shows */
- const path=pathTexts.map((t,n)=>{const [prompt,choices,answer]=t.question,shift=n%3;return materialize(pack,{id:t.id,title:t.title,translation:t.translation,lines:t.lines,questions:[{prompt,choices:[...choices.slice(shift),...choices.slice(0,shift)],answer:(answer-shift+3)%3}]})});
+ const path=pathTexts.map((t,n)=>materialize(pack,{id:t.id,title:t.title,translation:t.translation,lines:t.lines,questions:t.questions.map(([prompt,choices,answer],i)=>{const shift=((Number(t.id.slice(5))||n+1)-1+i)%3;return {prompt,choices:[...choices.slice(shift),...choices.slice(0,shift)],answer:(answer-shift+3)%3}})}));
  const result=[...path,...initial,...passages.map(p=>materialize(pack,p)),...immersivePassages.map(p=>materialize(pack,p)),...domainPassages.map(p=>materialize(pack,p))];readingCache.set(pack,result);return result;
 }
 /** Temporary reading rehearsal, deliberately separate from proficiency evidence. */
