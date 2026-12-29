@@ -186,6 +186,8 @@ if(process.env.OL_BASIC_WORDS_EARLY==='1'){
  }
  console.log('SAME-GLOSS ANSWERS '+aliased);
 }
+// Words linked to each other: containment, shared characters and the drafted semantic table.
+{const {addWordGraph}=await import('./mandarin-word-graph.mjs');await addWordGraph(pack)}
 await writeFile('language-packs/mandarin.json',JSON.stringify(pack,null,2)+'\n');
 const recordingTargets=[...pack.units.filter(u=>u.kind==='lexeme'||['desire','negation','question'].includes(u.id)).map(u=>({id:`audio.${u.id}`,text:u.form,citationPinyin:u.transliteration,kind:'lexical',sourceId:u.id})),...pack.learningContent.stories.flatMap(story=>story.lines.map((l,i)=>({id:`audio.story.${story.id}.${i+1}`,text:l.text,citationPinyin:l.transliteration,kind:'utterance',sourceId:story.id})))];
 for(const group of [labSource.tones,labSource.phonemes,labSource.listening])for(const [id,text,citationPinyin] of group)recordingTargets.push({id:`audio.lab.${id}`,text,citationPinyin,kind:'utterance',sourceId:id});

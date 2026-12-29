@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "originalSourceModules": 64,
-  "addedSourceModules": 52,
-  "totalSourceModules": 116,
+  "addedSourceModules": 53,
+  "totalSourceModules": 117,
   "files": {
     "packages/language-intelligence/src/assignments.ts": "c39f204350e105c7ea57ccae5758712b0b7d0e19a043fa56a50c4f8925a92c75",
     "packages/language-intelligence/src/competency.ts": "8db61e17807884903ad9664ef40eb45f33f5726801c73f4f62e4255d671c894b",
@@ -54,7 +54,7 @@
     "packages/learner-experience/src/learning-path.ts": "cc6126dc277d752c64fc9db90d28748bfba7420a8ef45c9a62f5d7b66844de97",
     "packages/learner-experience/src/learning-profile.ts": "44c51a6ddc12834c31bd36236bcb15840e32e6c046d061b70d74aa57380cdb74",
     "packages/learner-experience/src/lesson-content.ts": "4f01c962cf7fdbdb77427d8823b8f4375dfc76af6f677857eebc245259ae7c02",
-    "packages/learner-experience/src/lesson-script.ts": "a78d0cf47fc2704ec4e8e8af0687f8506d792debcf312ecf7cc71912f863cd29",
+    "packages/learner-experience/src/lesson-script.ts": "cac657011691fa77891cf2b08ddcbe516220f4e3a3c6606ac0ca670dc403c893",
     "packages/learner-experience/src/lexical-acquisition.ts": "7aa0bc4b6e8f7ca38ff2fe4cb204d0d8e8cc02ff7bdcc9b069ec535d4ab626df",
     "packages/learner-experience/src/meaning-contrasts.ts": "4e671c186b3db9197e7f1574bed4d92a9f1aacc390cc84aa73b20b4e9cf1434f",
     "packages/learner-experience/src/missions.ts": "d1a7952d300854491dd13b07f8323e07d0db26ba9482023d3a7e6080bf9bc2f3",
@@ -82,6 +82,7 @@
     "packages/learner-experience/src/unified-learning.ts": "4849ddd3aba706ee260b4c30e859deefe71cd2b61a823a58ab3655bebdd0d08c",
     "packages/learner-experience/src/vocabulary.ts": "fb90f4e7de53e1ef1b326f053c33c55d85aec6d8cb8ba21061685604b7b24f41",
     "packages/learner-experience/src/word-breakdown.ts": "0acc8f5f8ab32f0946acddb9c0eb1245c2995816cd8ab5a10969c780a9533d2c",
+    "packages/learner-experience/src/word-graph.ts": "a3cf3fce00e538dd93c8138b84295582948a594afb71ef264ac88a353bc7e173",
     "packages/learner-experience/src/workspace.ts": "afb2778087079d271039ef49dc04ae6ffddc12fa9b11165c6cc7c4d7db475f88",
     "packages/learning-runtime/src/diagnostics.ts": "63f2ccc72c08ba95e666b61324f9e42dbba78799070257aed6726a2410a707dc",
     "packages/learning-runtime/src/index.ts": "11983527d7c28e8666c154c2bd41871287b3cb244d5647dc59e306f56ddef6ca",

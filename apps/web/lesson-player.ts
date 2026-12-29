@@ -8,6 +8,7 @@ import {promptCard} from '../../packages/learner-experience/src/prompt-card.js';
 import {mountTrace} from './trace.js';
 import {esc,track} from './screens.js';
 import {pinyinKey} from '../../packages/learning-runtime/src/pinyin.js';
+import {RELATION_LABEL} from '../../packages/learner-experience/src/word-graph.js';
 
 export type LessonHost={
  pack:Pack;script:LessonScript;
@@ -139,8 +140,8 @@ export function openLesson(host:LessonHost){
   case 'writing':
    frame(`<h2>Characters, not letters</h2><p>Each character is one syllable with its own meaning. The small Latin spelling, pinyin, tells you how to say it.</p><div class="lp-glyphs">${[['人','rén','person'],['口','kǒu','mouth'],['木','mù','tree']].map(([zh,py,en])=>`<button type="button" data-say="${zh}"><small>${py}</small><b lang="zh-Hans">${zh}</b><span>${en}</span></button>`).join('')}</div>`,big('Teach me a word'));onGo();break;
   case 'meet':{
-   const w=step.word;
-   frame(`<p class="lp-label">New word</p>${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
+   const w=step.word,links=(w.links??[]).map(l=>`<span><b lang="zh-Hans">${esc(l.form)}</b> ${RELATION_LABEL[l.relation]}${l.char?` (${esc(l.char)})`:''}</span>`);
+   frame(`<p class="lp-label">New word</p>${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${links.length?`<ul class="lp-links" aria-label="Linked words">${links.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
   case 'trace':{
    frame(`<p class="lp-label">Your turn to write</p><h2><span lang="zh-Hans">${esc(step.char)}</span> stroke by stroke</h2><p>Start at the number and follow the line.</p><div class="lp-trace"></div>`,`<button type="button" class="textbutton" data-go>Skip</button>`);
    onGo();const foot=q('.lp-foot');
@@ -190,7 +191,9 @@ export function openLesson(host:LessonHost){
    /* wrong answers come from this lesson's words, so the pick takes some thought */
    const w=step.word,answer=step.exercise.answers[0],same=(a:string,b:string)=>a.toLowerCase()===b.toLowerCase();
    const near=rotate(script.words.map(x=>x.gloss),at%Math.max(1,script.words.length));
-   const wrong=[...new Set([...near,...step.exercise.choices??[]])].filter(g=>!same(g,answer)&&!same(g,w.gloss)).slice(0,2);
+   /* a word that looks alike or means the opposite is the fairest wrong answer */
+   const contrast=(w.links??[]).filter(l=>l.relation==='antonym'||l.relation==='shares-character').map(l=>l.gloss);
+   const wrong=[...new Set([...contrast,...near,...step.exercise.choices??[]])].filter(g=>!same(g,answer)&&!same(g,w.gloss)).slice(0,2);
    const list=[answer,...wrong];
    frame(`<h2>${step.review?'Review':'Now without help'}</h2><p class="lp-hanzi" lang="zh-Hans">${esc(w.form)}</p><p>What does it mean?</p>${choices(rotate(list,at%list.length).map(c=>[c,esc(same(c,w.gloss)?w.gloss:c)] as const))}`);
    choose(answer,(firstTry,response)=>{if(firstTry&&step.review)gained.set(w.form,'knew');void host.record(step.exercise,response,false,Date.now()-started);say(w.form);carryOn(`<strong>${esc(w.pinyin)}</strong><span>${esc(w.gloss)}</span>`,w.form)});break}
