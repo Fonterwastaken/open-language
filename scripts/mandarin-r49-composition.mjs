@@ -10,7 +10,7 @@ const rows={
  ['Say it is okay, then politely say goodbye.','没关系 再见','没关系 那 再见'],
  ['Say it is okay and that you are not busy.','没关系 我 不 忙']]],
  'first-people':['i.recall',[
- ['Say that you are a student and she is a teacher.','我 是 学生 她 是 老师'],
+ ['Say that you are a student, and that she is a teacher.','我 是 学生 ， 她 是 老师','我 是 学生 她 是 老师'],
  ['Say that you like tea and he likes water.','我 喜欢 茶 他 喜欢 水'],
  ['Say that you are at home and she is at school.','我 在 家 她 在 学校']]],
  'more-people':['lex.670b-53cb.recall',[
@@ -82,6 +82,9 @@ const rows={
  ['Say that the shop is next to the hospital.','商店 在 医院 旁边'],
  ['Say that your friend is next to the school.','我 的 朋友 在 学校 旁边']]]
 };
+// Held until a native or teacher review clears these AI drafts. Flip to true only after that review.
+export const RELEASE_UNREVIEWED_COMPOSITION=false;
+const punctuation=/^[，。？！]$/u;
 const norm=s=>s.normalize('NFKC').replace(/[\p{P}\s]/gu,'').toLowerCase();
 export function addR49Composition(pack,lab){
  const bySkill=new Map(pack.competencies.map(s=>[s.id,s])),skillByUnit=new Map(pack.competencies.map(s=>[s.unitId,s.id]));
@@ -92,7 +95,7 @@ export function addR49Composition(pack,lab){
   if(!lessons.get(objective)?.competencyIds.includes(skill)||!bySkill.has(skill))throw Error('R49 objective skill mismatch: '+objective+'/'+skill);
   let count=0;
   for(const [index,[prompt,...forms]] of variants.entries()){
-   const eligible=forms.map(x=>x.split(' ')).filter(tokens=>tokens.every(w=>words.has(w)||names.has(w))).filter(tokens=>!occupied.has(norm(tokens.join(''))));
+   const eligible=forms.map(x=>x.split(' ')).filter(tokens=>tokens.every(w=>words.has(w)||names.has(w)||punctuation.test(w))).filter(tokens=>!occupied.has(norm(tokens.join(''))));
    if(!eligible.length||prompts.has(norm(prompt)))continue;
    const answers=[...new Set(eligible.map(tokens=>tokens.join('')))],required=[...new Set([skill,...eligible.flat().map(w=>words.get(w)).filter(Boolean)])];
    const id='r49.compose.'+objective+'.'+(index+1);
@@ -101,7 +104,7 @@ export function addR49Composition(pack,lab){
   }
   if(count<2)missing.push({objective,count});
  }
- pack.exercises.push(...out);
- console.log('R49 COMPOSITION '+JSON.stringify({added:out.length,objectives:Object.keys(rows).length,missing,reviewed:0}));
+ if(RELEASE_UNREVIEWED_COMPOSITION)pack.exercises.push(...out);
+ console.log('R49 COMPOSITION '+JSON.stringify({added:RELEASE_UNREVIEWED_COMPOSITION?out.length:0,held:RELEASE_UNREVIEWED_COMPOSITION?0:out.length,objectives:Object.keys(rows).length,missing,reviewed:0}));
  return {out,missing};
 }
