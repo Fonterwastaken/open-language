@@ -143,7 +143,10 @@ export function openLesson(host:LessonHost){
    const w=step.word,links=(w.links??[]).map(l=>`<span><b lang="zh-Hans">${esc(l.form)}</b> ${RELATION_LABEL[l.relation]}${l.char?` (${esc(l.char)})`:''}</span>`);
    frame(`<p class="lp-label">New word</p>${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${links.length?`<ul class="lp-links" aria-label="Linked words">${links.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
   case 'trace':{
-   frame(`<p class="lp-label">Your turn to write</p><h2><span lang="zh-Hans">${esc(step.char)}</span> stroke by stroke</h2><p>Start at the number and follow the line.</p><div class="lp-trace"></div>`,`<button type="button" class="textbutton" data-go>Skip</button>`);
+   const chars=Array.from(step.word.form).filter(c=>/\p{Script=Han}/u.test(c)),at=chars.indexOf(step.char)+1;
+   /* a longer word says which of its characters this is */
+   const where=chars.length>1&&at>0?`<p>Character ${at} of ${chars.length} in <b lang="zh-Hans">${esc(step.word.form)}</b> · ${esc(step.word.gloss)}</p>`:'';
+   frame(`<p class="lp-label">Your turn to write</p><h2><span lang="zh-Hans">${esc(step.char)}</span> stroke by stroke</h2>${where}<p>Start at the number and follow the line.</p><div class="lp-trace"></div>`,`<button type="button" class="textbutton" data-go>Skip</button>`);
    onGo();const foot=q('.lp-foot');
    void mountTrace(q<HTMLElement>('.lp-trace'),step.char,{onDone:()=>{if(!foot.isConnected)return;foot.innerHTML=big('Continue');onGo()}});break}
   case 'listen':

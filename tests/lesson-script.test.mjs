@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {lessonScript,lessonTaken,lessons,dueForReview,REVIEW_MOST} from '../dist/packages/learner-experience/src/lesson-script.js';
+import {lessonScript,lessonTaken,lessons,dueForReview,REVIEW_MOST,REVIEW_LEAST} from '../dist/packages/learner-experience/src/lesson-script.js';
 import {promptCard} from '../dist/packages/learner-experience/src/prompt-card.js';
 import {scenes} from '../dist/packages/learner-experience/src/lesson-content.js';
 import {replay,evaluateDetailed,POLICY_VERSION} from '../dist/packages/learning-runtime/src/index.js';
@@ -20,7 +20,10 @@ test('the first lesson introduces the language, then works each word in differen
   const kinds=script.steps.map(s=>s.kind);
   assert.deepEqual(kinds.slice(0,4),['sounds','ear','writing','meet']);
   assert.equal(kinds.at(-1),'story');
-  for(const kind of ['trace','hand','dictation','listen','match','read','scene','write'])assert.ok(kinds.includes(kind),kind);
+  for(const kind of ['trace','dictation','listen','scene','write'])assert.ok(kinds.includes(kind),kind);
+  /* the pairing step and the second meaning check were dropped: writing from memory covers them */
+  assert.ok(!kinds.includes('match'),'no pairing step');
+  assert.ok(!kinds.includes('read'),'no meaning check for a word already written in this lesson');
   const asked=script.steps.filter(s=>s.word).map(s=>s.kind+':'+s.word.form);
   assert.equal(new Set(asked).size,asked.length,'no word is asked the same way twice');
   for(const word of script.words){
@@ -70,7 +73,7 @@ test('words that are fading come back in the next lesson, written from meaning',
 });
 
 test('what a lesson records makes its words due later, not straight away',{skip},()=>{
-  const reads=lessonScript(course,greeting.id,replay(course,[]),true).steps.filter(s=>s.kind==='read');
+  const reads=lessonScript(course,greeting.id,replay(course,[]),true).steps.filter(s=>s.kind==='write'&&!s.review);
   const state=replay(course,reads.map((step,i)=>({id:'e'+i,packId:course.id,packVersion:course.version,exerciseId:step.exercise.id,at:NOW+i,...evaluateDetailed(course,step.exercise,step.exercise.answers[0],true),hintsUsed:0,durationMs:1000,policyVersion:POLICY_VERSION})));
   assert.equal(dueForReview(course,state,[],NOW+60000).length,0);
   assert.equal(dueForReview(course,state,[],NOW+3*DAY).length,reads.length);
@@ -82,7 +85,8 @@ test('with nothing fading there is only a short warm-up, and a long absence is c
   assert.equal(lessonScript(course,polite.id,fresh,false,new Set(),NOW).steps.filter(s=>s.review).length,3);
   const many=lessons(course).slice(0,60).flatMap(l=>l.competencyIds).filter(id=>!polite.competencyIds.includes(id));
   const away=lessonScript(course,polite.id,after(many,NOW-30*DAY),false,new Set(),NOW).steps.filter(s=>s.review);
-  assert.equal(away.length,REVIEW_MOST);
+  /* a lesson that brings new words keeps its review short; the longer cap is for a lesson without new words */
+  assert.equal(away.length,lessonScript(course,polite.id,after(many,NOW-30*DAY),false,new Set(),NOW).words.length?REVIEW_LEAST:REVIEW_MOST);
 });
 
 test('a grammar lesson whose question is in English still stages from its sentences',{skip},()=>{
@@ -92,4 +96,27 @@ test('a grammar lesson whose question is in English still stages from its senten
   const pattern=script.steps.find(s=>s.kind==='pattern');
   assert.ok(pattern,'it shows the pattern');
   assert.ok(pattern.examples.length>=2,'with at least two sentences');
+});
+
+test('a drawn character is the first character of its word, in word order',{skip},()=>{
+  const han=s=>Array.from(s).filter(c=>/\p{Script=Han}/u.test(c));
+  let checked=0;
+  for(const lesson of lessons(course)){
+    const script=lessonScript(course,lesson.id,replay(course,[]),false);if(!script)continue;
+    for(const step of script.steps)if(step.kind==='trace'||step.kind==='hand'){
+      checked++;
+      assert.equal(step.char,han(step.word.form)[0],`${lesson.id}: ${step.word.form}`);
+    }
+  }
+  assert.ok(checked>10,String(checked));
+});
+
+test('a new word is not heard straight after it is met, and a review stays short beside new words',{skip},()=>{
+  for(const lesson of lessons(course)){
+    const script=lessonScript(course,lesson.id,replay(course,[]),false);if(!script)continue;
+    script.steps.forEach((step,i)=>{
+      if(step.kind==='listen')assert.notEqual(script.steps[i-1]?.word?.form,step.word.form,`${lesson.id}: ${step.word.form}`);
+    });
+    if(script.words.length)assert.ok(script.steps.filter(s=>s.review).length<=REVIEW_LEAST,lesson.id);
+  }
 });
