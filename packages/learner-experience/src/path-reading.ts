@@ -217,7 +217,7 @@ export const pathTexts:readonly PathText[]=[
   ['小明：好啊！书店离这里远吗？','xiǎo míng: hǎo a! shū diàn lí zhè lǐ yuǎn ma?','Xiaoming: Sure! Is the bookshop far from here?'],
   ['小红：不远，走路十分钟。','xiǎo hóng: bù yuǎn, zǒu lù shí fēn zhōng.','Xiaohong: Not far, ten minutes on foot.']],
   questions:[['Where will they go on Sunday?',['To the bookshop','To the mountains','To the hospital'],0]]},
- {id:'path-14',title:'面试',translation:'The interview',stage:420,names:['小明','小红'],
+ {id:'path-14',title:'面试',translation:'The interview',stage:486,names:['小明','小红'],
   extra:[],
   lines:[
   ['小红：你明天去哪里？','xiǎo hóng: nǐ míng tiān qù nǎ lǐ?','Xiaohong: Where are you going tomorrow?'],

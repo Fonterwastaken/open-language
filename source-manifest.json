@@ -59,7 +59,7 @@
     "packages/learner-experience/src/meaning-contrasts.ts": "4e671c186b3db9197e7f1574bed4d92a9f1aacc390cc84aa73b20b4e9cf1434f",
     "packages/learner-experience/src/missions.ts": "d1a7952d300854491dd13b07f8323e07d0db26ba9482023d3a7e6080bf9bc2f3",
     "packages/learner-experience/src/outcomes.ts": "c1ca8b8024e9eaf336e475be14c868a2f3a2aeb0f24d636c2d992e8b3c36fbf3",
-    "packages/learner-experience/src/path-reading.ts": "11b036e0ce3e5c5b28119066625cfcee0e7f36072ac725fc889ba6d5b1d431dc",
+    "packages/learner-experience/src/path-reading.ts": "4cddcfd541f95252d93c4f4cfe21c806baf8bd2a63056ca9fb4dc928bc0c4957",
     "packages/learner-experience/src/personal-reading.ts": "a52976d131e3f5fd7930432983efda06c5c460c0638e67a7f714d452aac7d014",
     "packages/learner-experience/src/pilot.ts": "b9a296e55ff2a7877498d9c5030d3fe599bb2ed4c4afd7182a81b278ea352045",
     "packages/learner-experience/src/placement.ts": "64858691b4178654ca355ba5fb7c2aa23cf31350c2bac7f5e6f83e87c4c6a419",
