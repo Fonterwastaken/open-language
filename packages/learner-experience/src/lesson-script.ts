@@ -227,6 +227,8 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
   if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)});
  });
  if(words.length>1)steps.push({kind:'match',words:words.slice(0,5)});
+/* the words are written from memory right after they are met, before any recognition step */
+ words.slice(0,hard?8:4).forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
  patterns.forEach((p,n)=>{
   const line=(i:number)=>p.lines[Math.min(i,p.lines.length-1)];
   const wordTiles=(at:number,answer:readonly string[])=>shuffled([...answer,...words.map(w=>w.form).filter(f=>!answer.includes(f)).slice(0,2)],at+n+1);
@@ -245,8 +247,6 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
  if(context.length)steps.push({kind:'context',lines:context});
  const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
- /* every lesson writes its words: from their meaning, and once from their sound */
- words.slice(0,hard?8:4).forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
  words.slice(0,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
  /* end on a whole text, once every word in it has been met */
  const unit=new Map(pack.competencies.map(c=>[c.id,c.unitId]));

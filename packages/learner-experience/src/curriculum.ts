@@ -25,7 +25,8 @@ export function courseDemonstrated(pack:Pack,state:LearnerState,id:string){
  const required=productiveTasks(pack).get(id);if(!required?.size)return true;
  const profile=s.knowledge??{};
  // Historical mixed notation is valid typed recall, not Hanzi evidence.
- return [profile.hanzi,profile.pinyin,profile.unknown].some(c=>c?.distinct.some(e=>required.has(e)));
+ // Learned means written again unaided on a later day: one session, however good, is not mastery.
+ return [profile.hanzi,profile.pinyin,profile.unknown].some(c=>c&&c.delayedDays>=1&&c.distinct.some(e=>required.has(e)));
 }
 export function curriculumPath(pack:Pack,state:LearnerState){
  return (pack.learningContent?.curriculum??[]).map((m,index)=>({...m,index:index+1,lessons:m.lessons.map(l=>({...l,done:l.competencyIds.filter(id=>courseDemonstrated(pack,state,id)).length,total:l.competencyIds.length,complete:l.competencyIds.every(id=>courseDemonstrated(pack,state,id))}))}));
