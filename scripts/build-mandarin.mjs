@@ -114,8 +114,8 @@ addExpandedBankContexts(pack,await read('expanded-contexts'),labSource);
 addLexicalTransfer(pack,labSource,[...await read('bank-contexts'),...await read('expanded-contexts')]);
 // Keep authored communicative grammar ahead of the large optional vocabulary expansion.
 // Its existing prerequisite graph still brings in any needed bank words on demand.
-const bankModules=pack.learningContent.curriculum.filter(m=>m.id.startsWith('bank-hsk'));
-pack.learningContent.curriculum=[...pack.learningContent.curriculum.filter(m=>!m.id.startsWith('bank-hsk')),...bankModules];
+const bankModules=pack.learningContent.curriculum.filter(m=>m.id.startsWith('bank-'));
+pack.learningContent.curriculum=[...pack.learningContent.curriculum.filter(m=>!m.id.startsWith('bank-')),...bankModules];
 const depthRows=await rows('core-depth-contexts');
 addCoreDepth(pack,labSource,depthRows,[...await read('bank-contexts'),...await read('expanded-contexts')]);
 const r43=reviseR43LexicalCues(pack);console.log('R43 EDITORIAL '+JSON.stringify({targets:r43.targets,changed:r43.changed.length}));

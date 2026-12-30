@@ -89,6 +89,76 @@ export const scenes:Readonly<Record<string,Scene>>={
   {what:'You introduce your boss.',replies:['这是我的老板。','这是我的儿子。','这是我的朋友。']},
   {what:'Someone asks where the customer is.',say:['顾客在哪里？','gù kè zài nǎ lǐ?','Where is the customer?'],replies:['在那里。','我是顾客。','我不喜欢。']},
  ]},
+ 'bank-people-12':{title:'Meeting the family',turns:[
+  {what:'Your friend asks who the man next to you is. He is your father.',replies:['父亲','朋友','同学']},
+  {what:'You tell the group the newcomer is a girl, and you do not know her name.',replies:['姑娘','先生','老师']},
+  {what:'You wave at the whole room and want to say everyone.',replies:['大家','别人','自己']},
+ ]},
+ 'bank-time-7':{title:'Running late',turns:[
+  {what:'You arrive and say you have just come from work.',replies:['刚','久','永远']},
+  {what:'The bus is leaving. You say there is not enough time.',replies:['来不及','来得及','突然']},
+  {what:'Your friend asks why you look tired. You stayed up late last night.',replies:['熬夜','空闲','过期']},
+ ]},
+ 'bank-food-5':{title:'Dinner out',turns:[
+  {what:'The waiter brings a whole roast duck to your table.',replies:['烤鸭','海鲜','小吃']},
+  {what:'Everyone raises their glasses for the toast.',say:['干杯！','gān bēi','Cheers!'],replies:['干杯','谢谢','再见']},
+  {what:'Your friend says the soup smells good. You want to try it.',replies:['尝','香','炒']},
+ ]},
+ 'bank-travel-9':{title:'Getting around',turns:[
+  {what:'You need the bus, so you ask where the bus stop is.',replies:['公共汽车','地点','郊区']},
+  {what:'The road is blocked and the cars are not moving.',replies:['堵车','交通','郊区']},
+  {what:'At the gate you show your card to board the plane.',replies:['登机牌','地点','加油站']},
+ ]},
+ 'bank-things-16':{title:'Tidying up',turns:[
+  {what:'You want to dry your hands after washing them.',replies:['毛巾','牙膏','盒子']},
+  {what:'You want to look at your hair in the glass.',replies:['镜子','沙发','瓶子']},
+  {what:'You throw the empty bottle away into the bin.',replies:['垃圾桶','盒子','毛巾']},
+ ]},
+ 'bank-body-9':{title:'Keeping fit',turns:[
+  {what:'You have been running and your face is wet with sweat.',replies:['汗','脸','骨头']},
+  {what:'You go to the hairdresser for a cut.',replies:['理发','跑步','锻炼']},
+  {what:'The doctor tells you to take a deep breath.',replies:['呼吸','发抖','骨头']},
+ ]},
+ 'bank-nature-10':{title:'A walk outside',turns:[
+  {what:'The sky is clear and the sun is shining.',replies:['晴','阴','刮风']},
+  {what:'The air is pleasant and cool after the rain.',replies:['凉快','暖和','潮湿']},
+  {what:'A bird sits in the tree above you.',replies:['鸟','树','草']},
+ ]},
+ 'bank-money-8':{title:'At the shop',turns:[
+  {what:'The shop has a sale and everything is cheaper.',replies:['打折','免费','工资']},
+  {what:'You are at the counter and you want to pay now.',replies:['付款','赚','欠']},
+  {what:'The sample is given away for nothing.',replies:['免费','节约','花']},
+ ]},
+ 'bank-work-18':{title:'First day at work',turns:[
+  {what:'You start work at nine in the morning.',replies:['上班','加班','毕业']},
+  {what:'Your boss asks you to write a short report.',replies:['报告','教室','答案']},
+  {what:'The work is not finished, so you stay late at the office.',replies:['加班','上班','辞职']},
+ ]},
+ 'bank-numbers-7':{title:'Buying in bulk',turns:[
+  {what:'You buy one kilogram of apples.',replies:['公斤','公里','厘米']},
+  {what:'You order two portions of rice for the table.',replies:['份','层','种']},
+  {what:'The room measures twenty square metres.',replies:['平方','克','吨']},
+ ]},
+ 'bank-describe-24':{title:'Describing a place',turns:[
+  {what:'The sky over the sea is clear and bright blue.',replies:['蓝','绿','暗']},
+  {what:'The box is easy to carry, so it is not heavy.',replies:['轻','厚','宽']},
+  {what:'The street is very wide and has space for cars.',replies:['宽','薄','暗']},
+ ]},
+ 'bank-feelings-26':{title:'How you feel',turns:[
+  {what:'Your friend is leaving the city tomorrow and you are sad.',replies:['伤心','兴奋','骄傲']},
+  {what:'You are looking forward to the trip tomorrow.',replies:['兴奋','失望','感动']},
+  {what:'Your team wins the match and you feel very proud.',replies:['骄傲','懒','友好']},
+ ]},
+ 'bank-actions-54':{title:'Asking for help',turns:[
+  {what:'You ask a friend to help you carry the bags.',replies:['帮忙','告诉','看见']},
+  {what:'You want to tell your friend the answer.',replies:['告诉','看见','说话']},
+  {what:'You remind your friend not to forget the meeting.',replies:['提醒','邀请','推']},
+ ]},
+ 'bank-connect-35':{title:'Linking your ideas',turns:[
+  {what:'You praise the plan, but you want to add a doubt: however, ...',replies:['不过','既然','尽管']},
+  {what:'You say we will go, even if it rains.',replies:['不管','既然','毕竟']},
+  {what:'Since you are here already, let us start.',replies:['既然','尽管','甚至']},
+ ]},
 };
 
 /** Everything a lesson says aloud, so the build can give it a recording. */

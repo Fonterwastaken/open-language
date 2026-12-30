@@ -1120,6 +1120,7 @@ body:has(.summary-screen) main { padding-bottom: 8px; }
 .legend .know::before { border-color: var(--ok); }
 .legend .seen::before { background: var(--control); border-color: var(--control); }
 .legend b { color: var(--ink); }
+.path-screen .legend { gap: 4px 10px; font-size: 0.75rem; }
 
 /* ---------- the road: a short stretch of it ---------- */
 .road { display: flex; align-items: center; width: 100%; padding: 6px 0; }

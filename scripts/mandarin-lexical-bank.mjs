@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 // Additive vocabulary curriculum from the pinned CC BY 4.0 candidate inventory.
 // Existing exercises, historical evidence and previous lesson IDs are untouched.
 // Corrections checked against standard dictionary readings and senses. The HSK 2.0
@@ -18,6 +19,8 @@ const CORRECTIONS={
  '朝':{gloss:'towards (formal)'},
  '称':{gloss:'to call (by name); to weigh'},
 };
+/* Chapter 5 topics, in learning order: concrete things first, linking words last. */
+const BANK_TOPICS=[{id:'people',title:'People & relationships'},{id:'time',title:'Time & dates'},{id:'food',title:'Food & drink'},{id:'travel',title:'Places & travel'},{id:'things',title:'Home & objects'},{id:'body',title:'Body & health'},{id:'nature',title:'Nature, weather & animals'},{id:'money',title:'Shopping & money'},{id:'work',title:'Work & study'},{id:'numbers',title:'Numbers & measure words'},{id:'describe',title:'Describing things'},{id:'feelings',title:'Feelings & character'},{id:'actions',title:'Verbs & actions'},{id:'connect',title:'Linking words & grammar'}];
 export function addLexicalBank(pack,bank,lab){
  for(const e of bank.entries){const c=CORRECTIONS[e.form];if(c)Object.assign(e,c)}
  const version='0.5.1', norm=s=>s.normalize('NFKC').replace(/[\p{P}\s]/gu,'').toLowerCase();
@@ -62,12 +65,18 @@ export function addLexicalBank(pack,bank,lab){
   exercise('1',{type:'recall',prompt:'Recall the vocabulary target ('+e.pos+'): '+gloss+'.'+cue+(answers.length===1?' Write in Hanzi.':' Type Hanzi or tone-marked pinyin.'),answers,hint:pinyin,explanation,durationSec:20});
   exercise('2',{type:'recognize',prompt:'Choose the citation pinyin for this written word.',display:form,choices:pick(entry,'transliteration',41),answers:[pinyin],hint:gloss,explanation,durationSec:15});
  }
- for(const [level,entries] of [...levels].sort((a,b)=>a[0]-b[0])){
+ /* Chapter 5 is grouped by topic (content/mandarin/bank-topics.tsv), easiest source level first within each topic. */
+ const topicOf=new Map(readFileSync(new URL('../content/mandarin/bank-topics.tsv',import.meta.url),'utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.split('\t')));
+ const byTopic=new Map(BANK_TOPICS.map(t=>[t.id,[]]));
+ for(const x of units){const t=topicOf.get(x.u.form);if(!byTopic.has(t))throw Error('No chapter 5 topic for '+x.u.form);byTopic.get(t).push({sid:x.sid,pos:x.e.pos,level:x.e.sourceLevel,sourceId:x.e.sourceId})}
+ if([...topicOf.keys()].length!==units.length)throw Error('Chapter 5 topics must cover every bank word exactly once');
+ for(const topic of BANK_TOPICS){
+  const entries=byTopic.get(topic.id).sort((a,b)=>a.level-b.level||a.sourceId-b.sourceId);
   // Interleave parts of speech rather than presenting long synonym/verb lists.
   const groups=new Map();for(const x of entries){const bucket=groups.get(x.pos)??[];bucket.push(x);groups.set(x.pos,bucket)}
   const mixed=[];while(mixed.length<entries.length)for(const group of groups.values())if(group.length)mixed.push(group.shift());
-  const lessons=[];for(let i=0;i<mixed.length;i+=5)lessons.push({id:'bank-hsk'+level+'-'+(i/5+1),title:'Vocabulary '+level+' · '+(i/5+1),objective:'Recognize the meaning, retrieve the form and identify citation pinyin for five useful words.',competencyIds:mixed.slice(i,i+5).map(x=>x.sid)});
-  pack.learningContent.curriculum.push({id:'bank-hsk'+level,title:'Vocabulary expansion · source level '+level,lessons});
+  const lessons=[];for(let i=0;i<mixed.length;i+=5)lessons.push({id:'bank-'+topic.id+'-'+(i/5+1),title:'Vocabulary · '+topic.title+' · '+(i/5+1),objective:'Recognize the meaning, retrieve the form and identify citation pinyin for five useful words.',competencyIds:mixed.slice(i,i+5).map(x=>x.sid)});
+  pack.learningContent.curriculum.push({id:'bank-'+topic.id,title:'Vocabulary by topic · '+topic.title,lessons});
  }
  pack.learningContent.languageFeatures.lexicalSources=[{...bank.source,modifications:'Selection, citation-pinyin formatting, grouping and original practice exercises. Source level labels do not establish learner proficiency.'}];
  return units.length;
