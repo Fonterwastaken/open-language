@@ -501,6 +501,24 @@
       ],
       "quarantine": false,
       "notes": "Synthetic preview WAV files for learner listening practice; not human recordings or pronunciation assessment."
+    },
+    {
+      "id": "prov-mandarin-word-relations-cow",
+      "sourceId": "src-chinese-open-wordnet-1-1",
+      "sourceUrl": "https://github.com/bond-lab/cow/releases/download/v1.1/cow-1.1.tar.xz",
+      "authorOrRightsHolder": "Francis Bond, Shan Wang, Luís Morgado da Costa (Chinese Open Wordnet)",
+      "license": "Chinese Open Wordnet licence (permissive, notice required): https://bond-lab.github.io/cow/LICENSE",
+      "attributionRequirements": "Keep the COW copyright notice on all copies (content/mandarin/cow-LICENSE.txt). Cite Wang and Bond 2013 (ALR-11). Derived rows name their COW synset.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "cow-1.1.tar.xz sha256 checked on download; content/mandarin/word-relations-cow.tsv header records the cow-1.1.xml sha256; scripts/derive-cow-relations.mjs",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "content/mandarin/word-relations-cow.tsv",
+        "content/mandarin/cow-LICENSE.txt"
+      ],
+      "quarantine": false,
+      "notes": "Dictionary sense relations (synonym, antonym, hypernym) for taught words. Not checked for teaching use by a linguist or native speaker; loose synsets are excluded from synonym links; status licensed-derived in the pack."
     }
   ]
 }

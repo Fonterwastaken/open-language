@@ -107,7 +107,8 @@ function tokens(pack:Pack,zh:string,fixed:string):Token[]|undefined{
 function englishOf(prompt:string){
  const quoted=prompt.match(/“([^”]+)”/u);if(quoted)return quoted[1];
  const plain=prompt.replace(/\s*Write in Hanzi using .+$/u,'').trim();
- return /^(Which|Ask|Say|Answer|Write|Choose|Complete|Translate|Make|Use|Add)\b/u.test(plain)?undefined:plain;
+ /* "Which sentence…?" asks about the task; "Which item…?" is itself the thing to say */
+ return /^(Which (sentence|word|character|version|tone)|Ask|Say|Answer|Write|Choose|Complete|Translate|Make|Use|Add)\b/u.test(plain)?undefined:plain;
 }
 /** Sentences showing one pattern, the ones made of words already met first. */
 function sentences(pack:Pack,id:string,shape:string,met:ReadonlySet<string>){

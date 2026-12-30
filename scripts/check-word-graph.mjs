@@ -11,8 +11,10 @@ for(const u of words)for(const r of u.relations??[]){
  if(!TYPES.has(r.type)){problems.push(`${u.form}: unknown relation ${r.type}`);continue}
  if(!ids.has(r.target)){problems.push(`${u.form}: ${r.type} points at a missing word ${r.target}`);continue}
  if(r.target===u.id){problems.push(`${u.form}: links to itself`);continue}
- if(['synonym','antonym','hypernym','hyponym'].includes(r.type)&&(!String(r.source).startsWith('draft-table:')||r.status!=='draft'||r.evidence!=='none'))
-  problems.push(`${u.form}: ${r.type} lacks its draft source`);
+ const drafted=String(r.source).startsWith('draft-table:')&&r.status==='draft'&&r.evidence==='none';
+ const licensed=String(r.source).startsWith('cow-1.1:')&&r.status==='licensed-derived'&&r.evidence==='lexical-resource';
+ if(['synonym','antonym','hypernym','hyponym'].includes(r.type)&&!drafted&&!licensed)
+  problems.push(`${u.form}: ${r.type} has no draft or licensed source`);
  stored.push([u.id,r.type,r.target]);
 }
 const key=(a,b)=>[a,b].sort().join('|');

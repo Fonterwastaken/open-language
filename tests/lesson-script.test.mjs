@@ -84,3 +84,12 @@ test('with nothing fading there is only a short warm-up, and a long absence is c
   const away=lessonScript(course,polite.id,after(many,NOW-30*DAY),false,new Set(),NOW).steps.filter(s=>s.review);
   assert.equal(away.length,REVIEW_MOST);
 });
+
+test('a grammar lesson whose question is in English still stages from its sentences',{skip},()=>{
+  /* "Which item…?" is a question to say, not an instruction: the lesson must not fall back to the old flow */
+  const script=lessonScript(course,'expanded-pattern-which',replay(course,[]),false);
+  assert.ok(script,'the which-pattern lesson is staged');
+  const pattern=script.steps.find(s=>s.kind==='pattern');
+  assert.ok(pattern,'it shows the pattern');
+  assert.ok(pattern.examples.length>=2,'with at least two sentences');
+});

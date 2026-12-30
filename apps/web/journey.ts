@@ -39,7 +39,7 @@ export function pathScreen(d:PathView){
  ${pageHead('Your path',undefined,'<a class="head-link" href="#progress">Your journey ›</a>')}
  ${d.resume}
  <div class="overview">${chapters.map((c,i)=>`<span class="${i===here?.chapter?'now':''}" style="flex:${Math.max(1,Math.sqrt(c.stops.length))}" title="${esc(c.title)}">${bar(c.done,c.stops.length)}<small>${i+1}</small></span>`).join('')}</div>
- ${now?`<p class="small">Chapter ${here!.chapter+1} of ${chapters.length} · ${esc(now.title)} · ${now.done} of ${now.stops.length} stops</p>`:''}
+ ${now?`<p class="small">Chapter ${here!.chapter+1} of ${chapters.length} · ${now.done} of ${now.stops.length} stops</p>`:''}
  ${legend}
  ${chapters.map((c,i)=>i===here?.chapter?current(c,i,here!.stop,d.locked):`<details class="chapter" data-chapter="${i}"><summary><span><strong>${i+1} · ${esc(c.title)}</strong><small>${esc(c.goal)}</small></span><em>${c.done} of ${c.stops.length}</em>${bar(c.done,c.stops.length)}</summary><div></div></details>`).join('')}
  ${side.length?`<details class="chapter" data-chapter="side"><summary><span><strong>Sounds &amp; tones</strong><small>A side road, whenever your ear wants it.</small></span><em>${side.filter(s=>s.done).length} of ${side.length}</em></summary><div></div></details>`:''}
