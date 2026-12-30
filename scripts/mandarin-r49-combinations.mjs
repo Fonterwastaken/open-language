@@ -7,6 +7,8 @@ const activities=[['school','在 学校 学习','study at school','studies at sc
 const professions=[['student','学生','student'],['doctor','医生','doctor'],['teacher','老师','teacher']];
 const abilities=[['cook','做饭','cook'],['drive','开车','drive'],['chinese','说 中文','speak Chinese']];
 const objects=[['phone','手机','a phone'],['book','书','a book'],['computer','电脑','a computer']];
+// Held until a native or teacher review clears these AI drafts. Flip to true only after that review.
+export const RELEASE_UNREVIEWED_COMBINATIONS=false;
 export function addR49Combinations(pack,lab){
  const bySkill=new Set(pack.competencies.map(s=>s.id)),byUnit=new Map(pack.competencies.map(s=>[s.unitId,s.id]));
  const words=new Map(pack.units.filter(u=>u.transliteration&&/^\p{Script=Han}+$/u.test(u.form)&&u.kind!=='grapheme'&&byUnit.has(u.id)).map(u=>[u.form,byUnit.get(u.id)]));
@@ -28,5 +30,5 @@ export function addR49Combinations(pack,lab){
   for(const [key,a,an] of abilities)for(const [other,b,bn] of abilities)if(key!==other)add('ability',person+'-'+key+'-'+other,'grammar.skill-hui.writing','Say that '+en+' can '+an+' but cannot '+bn+'.',[s+' 会 '+a+' 不 会 '+b,s+' 会 '+a+' 但 不 会 '+b]);
   for(const [key,a,an] of objects)for(const [other,b,bn] of objects)if(key!==other)add('possession',person+'-'+key+'-'+other,'grammar.negative-possession.writing','Say that '+en+' '+(person==='i'?'have':'has')+' '+an+' but '+(person==='i'?'do':'does')+' not have '+bn+'.',[s+' 有 '+a+' 没 有 '+b,s+' 有 '+a+' '+s+' 没 有 '+b]);
  }
- pack.exercises.push(...out);console.log('R49B GENERATED '+JSON.stringify({tasks:out.length,families:counts,rejected,reviewed:0}));return out;
+ if(RELEASE_UNREVIEWED_COMBINATIONS)pack.exercises.push(...out);console.log('R49B GENERATED '+JSON.stringify({tasks:RELEASE_UNREVIEWED_COMBINATIONS?out.length:0,held:RELEASE_UNREVIEWED_COMBINATIONS?0:out.length,families:counts,rejected,reviewed:0}));return out;
 }
