@@ -3,7 +3,7 @@
  * words met earlier open it. */
 import type {Pack,Exercise} from '../../language-ir/src/index.js';
 import {introduced,type LearnerState,type Decision,type Evidence} from '../../learning-runtime/src/index.js';
-import {curriculumPath,activeLesson,planGuidedCourse,reviewCandidates} from './curriculum.js';
+import {curriculumPath,activeLesson,planGuidedCourse,reviewCandidates,courseDemonstrated} from './curriculum.js';
 import {courseEligible} from './course.js';
 import {lessonTaken,dueForReview} from './lesson-script.js';
 import type {LearningGoal} from './adaptive-session.js';
@@ -27,15 +27,22 @@ export function foundationSkills(pack:Pack){
 const settled=(l:{done:number;total:number})=>l.done>=Math.ceil(l.total*.7);
 /* Past this many overdue words, the next session is a review of them, not new material. */
 const BACKLOG=6;
-export function dailyLesson(pack:Pack,state:LearnerState){
+/* A lesson waiting only for tomorrow: every word still missing was already practised today.
+ * Its next step is a written recall on a later day, so today's session moves on. */
+const awaitingDay=(pack:Pack,state:LearnerState,lesson:{competencyIds:readonly string[]},now:number)=>{
+ const start=new Date(now);start.setHours(0,0,0,0);
+ const missing=lesson.competencyIds.filter(id=>!courseDemonstrated(pack,state,id));
+ return missing.length>0&&missing.every(id=>(state[id]?.lastAt??0)>=start.getTime());
+};
+export function dailyLesson(pack:Pack,state:LearnerState,now=Date.now()){
  const rows=curriculumPath(pack,state);
- const overdue=dueForReview(pack,state,[],Date.now());
+ const overdue=dueForReview(pack,state,[],now);
  if(overdue.length>BACKLOG){
   const holder=rows.flatMap(m=>m.lessons.filter(l=>!l.extension&&l.competencyIds.some(id=>overdue.includes(id))).map(lesson=>({module:m,lesson})))[0];
   if(holder)return holder;
  }
  /* the first lesson not yet settled: a new lesson waits for the ones before it */
- for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!settled(l)&&!isFoundation(pack,m.id,l));if(lesson)return {module:m,lesson}}
+ for(const extension of [false,true])for(const m of rows){const lesson=m.lessons.find(l=>!!l.extension===extension&&!settled(l)&&!isFoundation(pack,m.id,l)&&!awaitingDay(pack,state,l,now));if(lesson)return {module:m,lesson}}
  return activeLesson(pack,state);
 }
 export function nextFoundation(pack:Pack,state:LearnerState){
