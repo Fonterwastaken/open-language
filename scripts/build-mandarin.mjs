@@ -18,6 +18,7 @@ import {addR49Composition} from './mandarin-r49-composition.mjs';
 import {addR49Combinations} from './mandarin-r49-combinations.mjs';
 import {addProductiveGrammar} from './mandarin-productive-grammar.mjs';
 import {addTransferVariants} from './mandarin-transfer.mjs';
+import {addTransferProbes} from './mandarin-transfer-probes.mjs';
 import {appendPracticeAudio} from './mandarin-practice-audio.mjs';
 import {buildCurriculum} from './mandarin-curriculum.mjs';
 import {expandResponseGrammar} from './response-grammar.mjs';
@@ -145,6 +146,8 @@ const r79=addFullLexicalDepth(pack,labSource,{reserve:await rows('core-reserve-d
 // Excluded sources: content/mandarin/r93-contexts.tsv and r99-contexts.tsv are
 // omitted per docs/MANDARIN-MIGRATION-EXCLUSIONS.md.
 const r101=lexicalGapQueue(pack,labSource);await writeFile('work/r101-editorial-queue.json',JSON.stringify(r101,null,2)+'\n');const {queue:r101queue,...r101summary}=r101;console.log('R101 EDITORIAL '+JSON.stringify({...r101summary,next:r101queue.slice(0,100).map(({form,gloss,contexts})=>({form,gloss,contexts}))}));
+// Held-out transfer probes are assessment items: added after all lessons exist, before the reserve is computed.
+const transferProbes=addTransferProbes(pack,await rows('transfer-probes'),labSource);console.log('TRANSFER PROBES '+JSON.stringify(transferProbes));
 const repairAudit=repairCoverage(pack);await writeFile('work/repair-coverage.json',JSON.stringify(repairAudit,null,2)+'\n');const {gaps:repairGaps,...repairSummary}=repairAudit;console.log('R64 REPAIR COVERAGE '+JSON.stringify({...repairSummary,remainingSkills:repairGaps.length,firstCoreGaps:repairGaps.filter(r=>r.core&&r.hanzi<3).slice(0,40).map(r=>[r.form,r.hanzi,r.local]),remainingCoreLocal:repairGaps.filter(r=>r.core&&r.local<3).map(r=>r.form)}));
 const reserve=buildCoreReserve(pack,await rows('core-reserve-draft'),depthRows,labSource);await mkdir('work',{recursive:true});await writeFile('work/core-lexical-reserve.json',JSON.stringify(reserve,null,2)+'\n');console.log('R34 CORE RESERVE '+JSON.stringify({candidates:reserve.items.length,sourceRows:reserve.sourceRows,skips:reserve.skips,status:reserve.status}));
 // All language-specific source data stays outside the universal runtime.
