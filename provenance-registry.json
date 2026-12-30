@@ -519,6 +519,23 @@
       ],
       "quarantine": false,
       "notes": "Dictionary sense relations (synonym, antonym, hypernym) for taught words. Not checked for teaching use by a linguist or native speaker; loose synsets are excluded from synonym links; status licensed-derived in the pack."
+    },
+    {
+      "id": "prov-open-audio-candidate-cc0",
+      "sourceId": "src-lingualibre-cmn-cc0-candidate",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-cmn",
+      "authorOrRightsHolder": "Lingua Libre speaker CanonNi (recordings on Wikimedia Commons, Lingua Libre project)",
+      "license": "CC0 1.0 (public domain dedication)",
+      "attributionRequirements": "Not legally required under CC0; per-asset creator, source URL and SHA-256 are kept in content/mandarin/open-audio-candidate/open-audio-manifest.json.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Commons imageinfo (licence CC0 1.0, SHA-1 matches the downloaded file); manifest records SHA-256 per file; scripts/build-open-practice-audio.mjs checks size, RIFF/WAVE, SHA-256 and the licence gate.",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "content/mandarin/open-audio-candidate/**"
+      ],
+      "quarantine": false,
+      "notes": "Human recordings of single Mandarin words, unreviewed by a native speaker or teacher (kind human-source-preview). Not assessment audio. Eleven core words in the snapshot candidate."
     }
   ]
 }
