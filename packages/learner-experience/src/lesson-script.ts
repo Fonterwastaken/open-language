@@ -148,7 +148,7 @@ function tiles(answer:string,others:readonly string[],seed:number){
 export const lessons=(pack:Pack)=>(pack.learningContent?.curriculum??[]).flatMap(m=>m.lessons);
 /** How many words one lesson brings back at most, and at least once there are some. */
 export const REVIEW_MOST=8;
-const REVIEW_LEAST=3;
+export const REVIEW_LEAST=3;
 /** When a word wants seeing again: as soon as recognising it or writing it starts to fade.
  * The runtime keeps the two memories apart; writing a word later than it was last
  * recognised stands for both. A word only ever seen with help waits a day. */
@@ -204,7 +204,8 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];
  const choiceTiles=(word:Word,i:number)=>tiles(word.form,turned(others(word),i).map(w=>w.form),i+1);
- const firstChar=(word:Word)=>word.characters[0]?.char??han(word.form)[0];
+ /* the first character of the word, in word order: the one a learner reads first */
+ const firstChar=(word:Word)=>han(word.form)[0];
  const steps:Step[]=[];
  if(first)steps.push({kind:'sounds'},{kind:'ear'},{kind:'writing'});
  /* characters without a word of their own are met and traced first */
@@ -212,7 +213,9 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* what is fading comes back first; a short warm-up stands in when nothing is */
  /* words met before that are not yet written from memory come back first, then what is due */
  const open=known.filter(id=>wordOf(pack,id)&&meaningCheck(pack,id)&&!courseDemonstrated(pack,state,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0)).slice(0,REVIEW_LEAST);
- const due=dueForReview(pack,state,[...lesson.competencyIds,...open],now).slice(0,Math.max(0,REVIEW_MOST-open.length));
+ /* a lesson that brings new words keeps its review short, so the new words get the room */
+ const reviewCap=words.length?REVIEW_LEAST:REVIEW_MOST;
+ const due=dueForReview(pack,state,[...lesson.competencyIds,...open],now).slice(0,Math.max(0,reviewCap-open.length));
  const recent=known.filter(id=>!open.includes(id)&&!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
  [...open,...due,...recent.slice(0,Math.max(0,REVIEW_LEAST-open.length-due.length))].forEach((id,i)=>{
   const word=wordOf(pack,id)!,recall=written(pack,id,state[id].attempts);
@@ -221,14 +224,13 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
   if(!produce)steps.push({kind:'read',word,exercise:meaningCheck(pack,id)!,review:true});
   else steps.push({kind:hard&&i%3===2?'dictation':'write',word,exercise:recall!,tiles:choiceTiles(word,i),typed:true,review:true});
  });
- words.forEach((word,i)=>{
-  steps.push({kind:'meet',word});
-  if(i===0)steps.push({kind:'trace',char:firstChar(word),word});
-  if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)});
- });
- if(words.length>1)steps.push({kind:'match',words:words.slice(0,5)});
-/* the words are written from memory right after they are met, before any recognition step */
- words.slice(0,hard?8:4).forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
+ /* every new word is met first; hearing and choosing come after, so no word is asked twice in a row */
+ words.forEach(word=>steps.push({kind:'meet',word}));
+ if(words.length)steps.push({kind:'trace',char:firstChar(words[0]),word:words[0]});
+ words.forEach((word,i)=>{if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)})});
+ /* the words are written from memory before any other step asks about them; pairing them is dropped, as writing covers it */
+ const wroteNow=words.slice(0,hard?8:4);
+ wroteNow.forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
  patterns.forEach((p,n)=>{
   const line=(i:number)=>p.lines[Math.min(i,p.lines.length-1)];
   const wordTiles=(at:number,answer:readonly string[])=>shuffled([...answer,...words.map(w=>w.form).filter(f=>!answer.includes(f)).slice(0,2)],at+n+1);
@@ -240,14 +242,16 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
   steps.push({kind:'gap',sentence:gap.sentence,at,exercise:gap.exercise,tiles:wordTiles(2,[missing]),typed:hard});}
   if(hard&&p.lines.length>2){const own=line(p.lines.length>2?2:0);steps.push({kind:'build',sentence:own.sentence,exercise:own.exercise,tiles:wordTiles(3,own.sentence.tokens.map(t=>t.form)),typed:true})}
  });
- words.forEach(word=>steps.push({kind:'read',word,exercise:firstCheck(pack,word.competencyId)!,review:false}));
+ /* a word already written in this lesson is not asked for its meaning again */
+ words.filter(word=>!wroteNow.includes(word)).forEach(word=>steps.push({kind:'read',word,exercise:firstCheck(pack,word.competencyId)!,review:false}));
  /* the words in whole sentences, where the course has one that uses only words already met */
  /* the course words taught up to this lesson, in course order: a sentence may use only these */
  const taughtBefore=new Set(lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).flatMap(id=>wordOf(pack,id)?.form??[]));
  const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
  if(context.length)steps.push({kind:'context',lines:context});
  const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
- words.slice(0,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
+ /* the first word was traced above; by hand from memory only for the second word, in hard mode */
+ words.slice(1,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
  /* end on a whole text, once every word in it has been met */
  const unit=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
  const units=new Set([...known,...lesson.competencyIds].map(id=>unit.get(id)!));
