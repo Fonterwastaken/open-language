@@ -52,6 +52,8 @@ export function nextRepair(pack:Pack,state:LearnerState,candidates:readonly Deci
   if(last?.competencyIds.includes(row.skillId)){
    const gap=pool.find(d=>typed(d.exercise)&&!d.exercise.competencyIds.includes(row.skillId)&&d.exercise.competencyIds.every(id=>introduced(state[id])&&!state[id].recentFailure)&&state[d.exercise.competencyIds[0]]?.exercises.includes(d.exercise.id));
    if(gap)return {exercise:gap.exercise,kind:'space',skillId:row.skillId};
+   /* Right after its own miss the same word is not asked again in new wording: other items come first, and the retry waits for the next choice. */
+   continue;
   }
   return {exercise:retry.exercise,kind:'retry',skillId:row.skillId};
  }

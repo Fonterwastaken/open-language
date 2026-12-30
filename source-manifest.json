@@ -72,7 +72,7 @@
     "packages/learner-experience/src/reading-practice.ts": "7e3b9519c79876b93997974eae6db5240c4be3348f8226dc3cb3dd9c54010a23",
     "packages/learner-experience/src/repair-followups.ts": "877acf76ecbd13106017de74d7c879d61d3ec7ab2ba180521c7cd3ef7c980865",
     "packages/learner-experience/src/repair-knowledge-map.ts": "94135e7528749f1c6a9227010e318b5c888b3066ca564b5403995fc5f8257aed",
-    "packages/learner-experience/src/repair-loop.ts": "0b2970933fcfd1475bfd3750c161376437e6a147912d5f34aa0a1b8e1588ffe4",
+    "packages/learner-experience/src/repair-loop.ts": "1c4255395427e480c790fdbb44ca6a9abfe67d100271f4b0e9ff3a9fb4b497a4",
     "packages/learner-experience/src/session-mission.ts": "37ef607ac5065c20b6a0121c7eb0c1068639ea46b25d66447fcfb8925980d803",
     "packages/learner-experience/src/speaking.ts": "956e93e9825938cc5d24bd4a42004250738ecdec4df023e9400e80ded464c556",
     "packages/learner-experience/src/study-control.ts": "381f661c90b169abe56e63c940dd8a769d9f752afa86e8c27bd8a97e554f3493",
