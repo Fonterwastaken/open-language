@@ -1203,7 +1203,7 @@ details.chapter .stop.done > .dot { background: var(--accent); }
 .growth { display: flex; align-items: stretch; gap: 6px; height: 180px; margin: 0; padding: 0; list-style: none; }
 .growth li { flex: 1; max-width: 40px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px; text-align: center; font-size: 0.75rem; color: var(--muted); }
 .growth em { font-style: normal; }
-.growth span { display: flex; flex-direction: column; justify-content: flex-end; }
+.growth span { display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid var(--line); }
 .growth span i { display: block; }
 .growth span i:first-child { border-radius: 6px 6px 0 0; }
 .growth i.seen { background: var(--control); }
