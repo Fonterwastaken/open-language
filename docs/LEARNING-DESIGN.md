@@ -36,6 +36,14 @@ Human review: required before any change to learner-facing content, and before a
 5. **Calmer type.** The rounded display face is replaced by the system UI face. No weight is above 600. Body labels use 500.
 6. **Graph nodes drag.** Dragging a node moves it; linked nodes follow on a spring. Dragging empty space still pans.
 
+## Tone contrasts, unlocked readings, native review
+
+- **Tone contrasts in listening.** Before this change, none of the 1,615 listening steps offered a word that shared a syllable and differed only in tone (see the audit in [INPUT-AND-TONE-AUDIT.md](INPUT-AND-TONE-AUDIT.md)). Now 1,502 of them do, when a taught word of that kind exists. The two tone lessons open with a step that plays one sound in four tones and asks which tone was heard. Basis: high-variability perception training relies on hearing the contrast across instances (theory, point 5 in the mapping). Audio quality is not checked here: see the review packet.
+- **Unlocked reading.** A text whose words are all met and which is not read yet is shown on Today, until it is read. A text cannot be missed this way.
+- **Native review packet.** `node scripts/build-review-packet.mjs` writes `work/review/native-review.md`: the reading texts, a sample of origin hints, same-syllable tone pairs for audio checks, and the held drafts. It is not committed, and nothing in it is reviewed until a named reviewer signs it.
+
+Not changed here: the conversation route and the order of chapters. Moving conversation earlier changes the course, so it waits for review.
+
 ## Adaptive rules
 
 Two rules adapt the course to the learner's own record. Both are heuristics, with thresholds chosen by hand. Neither is calibrated.

@@ -1319,3 +1319,9 @@ details.chapter .stop.done > .dot { background: var(--accent); }
 .lp-origins span { display: grid; gap: 4px; }
 .lp-origins small { color: var(--muted); }
 .lp-origins em { font-style: normal; color: var(--ink); }
+
+/* New reading unlocked: shown on Today until the learner reads it */
+.unlock-card { padding: 16px; border-radius: 18px; background: var(--accent-soft); display: grid; gap: 6px; }
+.unlock-card .eyebrow { color: var(--accent); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em; }
+.unlock-card h2 { font-size: 1.5rem; }
+.unlock-card .primary { justify-self: start; }
