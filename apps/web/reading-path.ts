@@ -136,7 +136,7 @@ export function openReader(host:ReaderHost){
 export function unlockBanner(steps:readonly PathStep[]){
  const s=steps.find(x=>x.state==='ready');
  if(!s)return '';
- return `<section class="section unlock-card" aria-label="New reading unlocked"><p class="eyebrow">New reading unlocked</p><h2 lang="zh-Hans">${esc(s.text.title)}</h2><p class="small">${esc(s.text.translation)}${s.text.story?' · a longer story':''}</p><button type="button" class="primary big" data-read="${esc(s.text.id)}">Read it</button></section>`;
+ return `<section class="section unlock-card" aria-label="New reading unlocked"><h2 lang="zh-Hans">${esc(s.text.title)}</h2><p class="small">${esc(s.text.translation)}${s.text.story?' · a longer story':''}</p><p class="small unlock-note">New reading unlocked</p><button type="button" class="primary big" data-read="${esc(s.text.id)}">Read it</button></section>`;
 }
 
 /** Characters in every text the learner has finished. */
