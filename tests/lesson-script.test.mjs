@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {lessonScript,lessonTaken,lessons,dueForReview,REVIEW_MOST,REVIEW_LEAST} from '../dist/packages/learner-experience/src/lesson-script.js';
+import {lessonScript,lessonTaken,lessons,dueForReview,REVIEW_MOST,REVIEW_LEAST,useCharacterOrigins} from '../dist/packages/learner-experience/src/lesson-script.js';
 import {promptCard} from '../dist/packages/learner-experience/src/prompt-card.js';
 import {scenes} from '../dist/packages/learner-experience/src/lesson-content.js';
 import {replay,evaluateDetailed,POLICY_VERSION} from '../dist/packages/learning-runtime/src/index.js';
@@ -10,6 +10,8 @@ import {replay,evaluateDetailed,POLICY_VERSION} from '../dist/packages/learning-
 let course;
 try{course=JSON.parse(await readFile(new URL('../dist/packs/mandarin.json',import.meta.url),'utf8'))}catch{course=null}
 const skip=course?false:'course pack not built';
+/* the app loads the origin data at start; the lessons depend on it, so the test does too */
+useCharacterOrigins(JSON.parse(await readFile(new URL('../content/mandarin/character-origins.json',import.meta.url),'utf8')).characters);
 
 test('every scene offers three different replies',()=>{
   for(const scene of Object.values(scenes))for(const turn of scene.turns)assert.equal(new Set(turn.replies).size,3,turn.what);
@@ -19,8 +21,8 @@ test('the first lesson introduces the language, then works each word in differen
   const script=lessonScript(course,'first-greeting',replay(course,[]),true);
   const kinds=script.steps.map(s=>s.kind);
   assert.deepEqual(kinds.slice(0,4),['sounds','ear','writing','meet']);
-  assert.equal(kinds.at(-1),'story');
-  for(const kind of ['trace','dictation','listen','scene','write'])assert.ok(kinds.includes(kind),kind);
+  assert.ok(!kinds.includes('story'),'readings are not part of a lesson');
+  for(const kind of ['origin','dictation','listen','scene','write'])assert.ok(kinds.includes(kind),kind);
   /* the pairing step and the second meaning check were dropped: writing from memory covers them */
   assert.ok(!kinds.includes('match'),'no pairing step');
   assert.ok(!kinds.includes('read'),'no meaning check for a word already written in this lesson');
@@ -98,17 +100,20 @@ test('a grammar lesson whose question is in English still stages from its senten
   assert.ok(pattern.examples.length>=2,'with at least two sentences');
 });
 
-test('a drawn character is the first character of its word, in word order',{skip},()=>{
-  const han=s=>Array.from(s).filter(c=>/\p{Script=Han}/u.test(c));
-  let checked=0;
+test('no character is drawn: each new word is explained by its origin, never traced',{skip},()=>{
+  let explained=0;
   for(const lesson of lessons(course)){
     const script=lessonScript(course,lesson.id,replay(course,[]),false);if(!script)continue;
-    for(const step of script.steps)if(step.kind==='trace'||step.kind==='hand'){
-      checked++;
-      assert.equal(step.char,han(step.word.form)[0],`${lesson.id}: ${step.word.form}`);
+    for(const step of script.steps){
+      assert.ok(step.kind!=='trace'&&step.kind!=='hand',lesson.id+': a drawing step');
+      if(step.kind==='origin'){
+        explained++;
+        assert.ok(step.word.characters.length,lesson.id+': '+step.word.form);
+        for(const c of step.word.characters)if(c.look)assert.ok(c.look.hint&&c.look.type,c.char);
+      }
     }
   }
-  assert.ok(checked>10,String(checked));
+  assert.ok(explained>10,String(explained));
 });
 
 test('a new word is not heard straight after it is met, and a review stays short beside new words',{skip},()=>{

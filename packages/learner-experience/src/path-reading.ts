@@ -20,15 +20,6 @@ export type PathText={
 };
 
 export const pathTexts:readonly PathText[]=[
- {id:'path-01',title:'再见！再见！',translation:'The long goodbye',stage:1,names:['小明','小红'],
-  extra:[],
-  lines:[
-  ['小明：你好！','xiǎo míng: nǐ hǎo','Xiaoming: Hello!'],
-  ['小红：你好！再见！','xiǎo hóng: nǐ hǎo! zài jiàn','Xiaohong: Hi! Bye!'],
-  ['小明：再见？你好！','xiǎo míng: zài jiàn? nǐ hǎo','Xiaoming: Bye? Hello!'],
-  ['小红：谢谢。再见！','xiǎo hóng: xiè xie. zài jiàn','Xiaohong: Thanks. Bye!'],
-  ['小明：……再见。','xiǎo míng: zài jiàn','Xiaoming: …Bye.']],
-  questions:[['Who wants to keep talking?',['Xiaoming','Xiaohong','Both of them'],0]]},
  {id:'path-02',title:'对不起，我的狗',translation:'Sorry about my dog',stage:13,names:['小明','小红','豆豆'],
   extra:[['的','de','’s (my, your)'],['狗','gǒu','dog'],['包子','bāo zi','steamed bun'],['呢','ne','where is…?']],
   lines:[
@@ -218,7 +209,7 @@ export const pathTexts:readonly PathText[]=[
   ['小红：不远，走路十分钟。','xiǎo hóng: bù yuǎn, zǒu lù shí fēn zhōng.','Xiaohong: Not far, ten minutes on foot.']],
   questions:[['Where will they go on Sunday?',['To the bookshop','To the mountains','To the hospital'],0]]},
  {id:'path-14',title:'面试',translation:'The interview',stage:420,names:['小明','小红'],
-  extra:[],
+  extra:[['怕','pà','afraid'],['错','cuò','wrong'],['成功','chéng gōng','succeed']],
   lines:[
   ['小红：你明天去哪里？','xiǎo hóng: nǐ míng tiān qù nǎ lǐ?','Xiaohong: Where are you going tomorrow?'],
   ['小明：去公司面试。','xiǎo míng: qù gōng sī miàn shì.','Xiaoming: To a company, for an interview.'],

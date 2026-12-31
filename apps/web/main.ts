@@ -1,4 +1,5 @@
 import {courseDemonstrated} from '../../packages/learner-experience/src/curriculum.js';
+import {strengthView} from '../../packages/learner-experience/src/word-strength.js';
 import {todayScreen,progressScreen,tian,placesScreen,placeCard,vocabularyHeader,mapEntry,checkScreen,checkDoneScreen,trackList,ring,pageHead,type Activity,resumeLink,waysToPractise} from './screens.js';
 import {poster,heroArt,banner,cover,topicArt,hydrateGlyphs} from './art.js';
 import {toneSyllables} from '../../packages/learner-experience/src/tones.js';
@@ -7,13 +8,14 @@ import {nextReadingCard,readingPathScreen,bindReadingPath,openReader,charactersR
 import {readingPath,nextText,isPathText,pathTokens} from '../../packages/learner-experience/src/path-reading.js';
 import {pickNote,noteFor,type GrammarNote} from '../../packages/learner-experience/src/grammar-notes.js';
 import {promptCard} from '../../packages/learner-experience/src/prompt-card.js';
+import {scaffoldFor,FADE_RUN} from '../../packages/learner-experience/src/scaffold-ladder.js';
 import {lessonScript,lessonTaken,dueForReview,REVIEW_MOST,useCharacterOrigins,type LessonScript} from '../../packages/learner-experience/src/lesson-script.js';
 import {openLesson} from './lesson-player.js';
 import {openBreakdown,closeBreakdown} from './breakdown.js';
 import {bindPath,journeyMarkup,pathCard,pathScreen,weekCard,wordsCard} from './journey.js';
 import {coursePath,journeyDays} from '../../packages/learner-experience/src/learning-path.js';
 import {readDeviceState} from '../../packages/learner-experience/src/device-state.js';
-import {openExplorer,openWriteStep,closeExplorer,explorerOpen,exploreTile} from './explore.js';
+import {openExplorer,openOriginStep,closeExplorer,explorerOpen,exploreTile} from './explore.js';
 import {hanCharacters,explanationAddsInfo,knownLink,lookalike} from '../../packages/learner-experience/src/connections.js';
 import {vocabularyUnits,matchesMeaning,readChecks,mergeChecks,wordStates,understoodCount,dueWords,metWords,sizeSample,estimateSize,MAX_CHECKS,type VocabCheck,type SizeEstimate} from '../../packages/learner-experience/src/vocabulary.js';
 import {activityRecords,validateActivityRecord,localOutcome,mergeLabResults,activityConsentToken,hasActivityConsent,type ActivityRecord} from '../../packages/learner-experience/src/activity-sync.js';
@@ -303,7 +305,7 @@ function bindReport(exerciseId?:string){const form=document.querySelector<HTMLFo
 function pilotPanel(){return `<section class="stack tight pilot-panel"><h2>Help improve the beta</h2><p class="small">Your learning history stays on this device. You can download a summary of usage without answers, account IDs, exact dates or recordings. Sharing it is optional.</p><label class="checkline"><input id="diag-opt" type="checkbox" ${optDiagnostics()?'checked':''}> Keep local counts of technical errors</label><p class="small">No error messages, URLs or stack traces are collected. Turning this off clears those counts.</p><button class="secondary" id="pilot-export">Download beta activity summary</button><p id="pilot-status" role="status" class="small"></p>${reportForm()}</section>`}
 function bindPilot(){const opt=document.querySelector<HTMLInputElement>('#diag-opt');if(opt)opt.onchange=()=>{try{if(opt.checked)localStorage.setItem(DIAG_OPT,'yes');else{localStorage.removeItem(DIAG_OPT);localStorage.removeItem(DIAG)} }catch{opt.checked=optDiagnostics();document.querySelector('#pilot-status')!.textContent='Could not save this preference.'}};on('pilot-export',()=>{const raw=readLocal(FIRST_OPEN);const first=raw===null?null:Number(raw);downloadJSON('open-language-beta-activity.json',pilotReport(RELEASE,pack.id,daily(),first,diagnosticCounts()));document.querySelector('#pilot-status')!.textContent='Summary prepared. Share it only if you choose.'});bindReport()}
 function settings(){const mandarin=language.key==='mandarin'&&!studyPolicy;app.innerHTML=`<section class="screen settings-screen">${pageHead('Settings')}
-<section class="section"><h2>Lessons</h2><div class="card"><div class="setting"><h3>Session length</h3>${optionGroup(MINUTES,prefs.minutes,x=>`${x} min`,'minutes')}</div><div class="setting"><h3>What matters most to you</h3>${optionGroup(GOALS,prefs.goal,x=>labels[x],'goal')}<small>Guides what you practise. Foundations and reviews still come when needed.</small></div><div class="setting"><h3>How hard you want it</h3>${optionGroup(['standard','challenge'] as const,prefs.practice,x=>x==='challenge'?'Challenge':'Guided','practice')}<small>Guided starts with tiles and choices. Challenge has you write from memory, by keyboard and by hand. It takes more effort.</small></div><div class="setting"><label class="checkline"><input id="feedback-sound" type="checkbox" ${soundsEnabled()?'checked':''}> Sounds after an answer</label><label class="checkline"><input id="pinyin" type="checkbox" ${prefs.showPinyin?'checked':''}> Show pinyin when I ask for a hint</label></div></div></section>
+<section class="section"><h2>Lessons</h2><div class="card"><div class="setting"><h3>Session length</h3>${optionGroup(MINUTES,prefs.minutes,x=>`${x} min`,'minutes')}</div><div class="setting"><h3>What matters most to you</h3>${optionGroup(GOALS,prefs.goal,x=>labels[x],'goal')}<small>Guides what you practise. Foundations and reviews still come when needed.</small></div><div class="setting"><h3>How hard you want it</h3>${optionGroup(['standard','challenge'] as const,prefs.practice,x=>x==='challenge'?'Challenge':'Guided','practice')}<small>Guided starts with tiles and choices, and moves to typing once your own answers are solid. Challenge types from the start. It takes more effort.</small></div><div class="setting"><label class="checkline"><input id="feedback-sound" type="checkbox" ${soundsEnabled()?'checked':''}> Sounds after an answer</label><label class="checkline"><input id="pinyin" type="checkbox" ${prefs.showPinyin?'checked':''}> Show pinyin when I ask for a hint</label></div></div></section>
 <section class="section"><h2>Appearance</h2><div class="card">${optionGroup(['system','light','dark'] as const,prefs.theme,x=>x,'theme')}</div></section>
 <section class="section"><h2>Account and course</h2><div class="card">${accountLink()}<p id="cloud-status" class="small" role="status"></p>${mandarin&&cloudAvailable?'<a class="secondary" href="#sync">Device sync</a>':''}<p class="small">Course: ${esc(language.label)}${language.key==='mandarin'?'':' (experimental sample)'}</p>${studyPolicy?'<button class="secondary" id="edit-learning-plan">Change learning plan</button>':language.key!=='mandarin'?'<a class="secondary" href="?language=mandarin#learn">Return to Mandarin</a>':''}</div></section>
 <section class="section"><h2>Your data</h2><div class="card"><p class="small">${cloudId?'Completed learning history syncs to your account when online.':'Your progress is stored on this device only. Keep a backup.'}</p><div class="button-row"><button class="secondary compact" id="export">Export progress</button><button class="secondary compact" id="import" ${j.item?'disabled':''}>Import backup</button><button class="textbutton compact danger" id="reset">Delete local progress</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><p id="backup-status" role="status" class="small"></p><p class="error" role="alert" id="progress-error"></p></div></section>
@@ -424,14 +426,25 @@ function questionCard({ask,note}:{ask:string;note:string}){
  return `<h2 class="practice-question${chinese?' chinese':''}"${chinese?' lang="zh-Hans"':''}>${esc(ask)}</h2>${note?`<p class="practice-note">${esc(note)}</p>`:''}`;
 }
 /* ---- a new lesson runs as a set sequence; reviews and checks use the planner ---- */
-const INTRO=ns('open-language-intro-v1'),TILES=ns('open-language-recall-tiles-v1');
+const INTRO=ns('open-language-intro-v1'),TILES=ns('open-language-recall-tiles-v1'),ENDS=ns('open-language-lesson-ends-v1');
+/* How the last lessons ended, newest last: true for finished. Two unfinished in a row make the next lesson brief. */
+function lessonEnds():boolean[]{try{const v=JSON.parse(localStorage.getItem(ENDS)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='boolean').slice(-3):[]}catch{return []}}
+function rememberLessonEnd(finished:boolean){try{localStorage.setItem(ENDS,JSON.stringify([...lessonEnds(),finished].slice(-3)))}catch{/* private mode */}}
+/* The learner's last recall answers, newest first, for the scaffold ladder: right on the first try, and done without help. */
+function recallRecords(){
+ const by=new Map(pack.exercises.map(e=>[e.id,e]));
+ return j.events.slice().sort((a,b)=>b.at-a.at).flatMap(v=>{const e=by.get(v.exerciseId);return e&&validateEvidence(v,pack,by)&&e.partition==='practice'&&e.type!=='recognize'&&!e.choices&&!e.guidedStage&&!e.probeFor?.length&&!suppliedLexicalReading(e)?[{correct:v.correct,independent:!v.hintsUsed&&(v.confidence??1)>=.7}]:[]}).slice(0,FADE_RUN);
+}
 /* the character notes on a new word; the card works without them until they arrive */
 fetch('./character-data/origins.json').then(r=>r.ok?r.json():null).then(d=>{if(d?.characters)useCharacterOrigins(d.characters)}).catch(()=>{});
 function scriptFor(id:string){
  const read=new Set(practiceRecords().filter(r=>isPathText(r.contentId)&&practiceResult(pack,r)?.achieved).map(r=>r.contentId));
  /* the introduction is for anyone early in the course who has not had it */
  const early=Object.values(j.state).filter(s=>s.attempts>0).length<12;
- return lessonScript(pack,id,j.state,early&&!localStorage.getItem(INTRO),read,Date.now(),prefs.practice==='challenge');
+ /* writing from memory once the learner's own answers have earned it; Challenge always types */
+ const typed=prefs.practice==='challenge'||scaffoldFor(recallRecords())==='typed';
+ const ends=lessonEnds().slice(-2);const brief=ends.length===2&&ends.every(x=>!x);
+ return lessonScript(pack,id,j.state,early&&!localStorage.getItem(INTRO),read,Date.now(),typed,brief);
 }
 /** Said on Today, so it is clear that reviewing is part of the lesson. */
 function reviewNote(){
@@ -467,7 +480,7 @@ function runLesson(script:LessonScript){
   },
   finishReading:run=>persistPractice(run,recordReading(pack,run,crypto.randomUUID(),Date.now(),'reading')),
   next:()=>{const next=dailyLesson(pack,j.state)?.lesson;return next&&scriptFor(next.id)?{title:next.title,open:()=>start()}:undefined},
-  closed:(finished,activeMs)=>{void Promise.all(pending).then(()=>{j.logLesson(answered,activeMs,finished);if(!j.item)render()})}});
+  closed:(finished,activeMs)=>{rememberLessonEnd(finished);void Promise.all(pending).then(()=>{j.logLesson(answered,activeMs,finished);if(!j.item)render()})}});
 }
 function toneBar(){return `<div class="tone-bar" role="group" aria-label="Add a tone to the last syllable">${[1,2,3,4].map(n=>`<button type="button" class="t${n}" data-tone="${n}" aria-label="Tone ${n}"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="${CONTOURS[n]}"/></svg>${n}</button>`).join('')}</div>`}
 function breakdownList(words:ReturnType<typeof sentenceBreakdown>){return words.length?`<div class="word-breakdown">${words.map(w=>`<div>${target(w.form,'inline-form')}<small>${esc(w.pinyin)}</small><span>${esc(w.meaning||'Name / supplied text')}</span></div>`).join('')}</div>`:''}
@@ -554,7 +567,7 @@ function renderExercise(){
   app.querySelectorAll<HTMLButtonElement>('[data-tile-char],[data-tile-clear]').forEach(b=>b.onclick=()=>{const field=document.querySelector<HTMLInputElement>('#answer');if(!field||j.busy||s.pending)return;field.value=b.dataset.tileChar?field.value+b.dataset.tileChar:'';field.dispatchEvent(new Event('input',{bubbles:true}))});
   on('unknown',()=>{const p=j.submit(true);render();void p.then(ok=>{if(j.item!==s)return;if(!ok)countDiagnostic('save');if(document.hidden)j.pause();render();if(ok)settled();else document.getElementById('check')?.focus()})});
   const proceed=()=>{if(j.item!==s)return;const next:SessionNext=focusMode?nextActivity:{supplement:nextLessonSupplement(e.competencyIds)};const supplement=next.supplement;const remaining=j.budgetMs-j.elapsed;if(next.speaking&&j.item&&remaining>=60000&&j.markSessionActivity('speaking')){j.pause();beginSessionSpeaking(next.speaking);return}if(next.application&&j.item&&remaining>=(next.application.kind==='story'?75000:90000)&&j.markSessionActivity(next.application.kind)){j.pause();beginSessionApplication(next.application);return}if(supplement&&j.item&&lab&&remaining>=(supplement.kind==='dictation'?55000:45000)&&(!focusMode||((supplement.kind==='listening'||supplement.kind==='tone'||supplement.kind==='dictation'||supplement.kind==='phoneme')&&j.markSessionActivity(supplement.kind)))){j.pause();stopMedia();supplementStarted=Date.now();lab.practiceOne(supplement.kind,()=>{settleSupplement();if(j.activeMs>=j.budgetMs)j.finish('planned');else{j.resume();j.next(prefs)}transition()},supplement.preferredIds);focusMain();return}j.next(prefs);transition()};
-  on('next',()=>{closeExplorer();const char=focusMode?writeDue(e.competencyIds[0]):'';if(char)openWriteStep(char,linkHost(),proceed);else proceed()});
+  on('next',()=>{closeExplorer();const char=focusMode?writeDue(e.competencyIds[0]):'';if(char)openOriginStep(char,linkHost(),proceed);else proceed()});
   app.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(b=>b.onclick=()=>{j.answer(e.choices![Number(b.dataset.choice)]);app.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const check=document.querySelector<HTMLButtonElement>('#check')!;check.disabled=false;if(oneTap)check.click()});
   bindExplore();
  }
@@ -826,7 +839,7 @@ function myProgress(){
  const records=practiceRecords(),heard=learningProfile(pack,j.state,j.events,labPack,labPack?labHistory(labPack):[],assets,records,Date.now(),openAudio).listening.size,read=records.filter(r=>r.kind==='story').length,talked=records.filter(r=>r.kind==='conversation').length;
  const count=(n:number,one:string,many:string)=>n?n+' '+(n===1?one:many):'Not tried yet';
  const road=coursePath(pack,j.state);
- app.innerHTML=progressScreen({journey:journeyMarkup(road,journeyDays(pack,j.events.filter(e=>validateEvidence(e,pack)))),goals,busy:!!j.item,
+ app.innerHTML=progressScreen({journey:journeyMarkup(road,journeyDays(pack,j.events.filter(e=>validateEvidence(e,pack)))),goals,busy:!!j.item,strength:strengthView(pack,j.state),
   skills:[{icon:uiIcon('book'),title:'Reading',detail:count(read,'story practised','stories practised'),href:'#stories'},{icon:uiIcon('headphones'),title:'Listening',detail:count(heard,'target heard','targets heard'),href:'#lab'},{icon:uiIcon('chat'),title:'Conversations',detail:count(talked,'conversation','conversations'),href:'#dialogue'}],
   repairs:repairPanel(),details:outcomesPanel()+repairMapMarkup()+abilityOverview()});
  bindExplore();bindCourseActions();bindRepairActions();on('export-learning-outcomes',()=>downloadJSON('open-language-learning-evidence.json',{schemaVersion:1,version:RELEASE,packId:pack.id,measure:'device-local descriptive evidence, not proof of efficacy',...{...learningOutcomes(pack,j.events,j.state),durableProduction:durableProduction(pack,j.events),durableProduction30:durableProduction(pack,j.events,30)}}));

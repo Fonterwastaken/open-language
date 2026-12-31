@@ -37,7 +37,7 @@ export function nextReadingCard(pack:Pack,steps:readonly PathStep[],lessonFor:Le
  const have=s.words.filter(w=>w.known).length,ready=s.state==='ready',lesson=ready?undefined:lessonFor(s);
  const action=ready?`data-read="${s.text.id}"`:lesson?`data-course-lesson="${esc(lesson)}"`:'data-read-path';
  return `<section class="section next-read"><div class="section-head"><h2>${ready?'You can read this':'Your next reading'}</h2><a href="#read">All ${steps.length}</a></div>
- <button type="button" class="page-card ${s.state}" ${action}><span class="page-text" lang="zh-Hans">${filling(pack,s)}</span><span class="page-meter" role="progressbar" aria-label="Words of this text you have met" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${have}"><i style="width:${Math.round(100*have/s.words.length)}%"></i></span><span class="page-foot"><strong>${status(s)}</strong><span>${ready?'Read it ›':lesson?'Learn them ›':`${have} of ${s.words.length} words in`}</span></span></button></section>`;
+ <button type="button" class="page-card ${s.state}" ${action}><span class="page-text" lang="zh-Hans">${filling(pack,s)}</span><span class="page-meter" role="progressbar" aria-label="Words of this text you have met" aria-valuemin="0" aria-valuemax="${s.words.length}" aria-valuenow="${have}"><i style="width:${Math.round(100*have/s.words.length)}%"></i></span><span class="page-foot"><strong>${status(s)}</strong><span>${ready?'Read it ›':lesson?'Learn them ›':`${Math.round(100*have/Math.max(1,s.words.length))}% · ${have} of ${s.words.length} words in`}</span></span></button></section>`;
 }
 
 export function readingPathScreen(steps:readonly PathStep[],pace:Readonly<Record<string,Pace>>,lessonFor:LessonFor){

@@ -2,7 +2,7 @@
  * the shapes it is built from and the characters that look like it. */
 import {connections,hanCharacters} from '../../packages/learner-experience/src/connections.js';
 import type {Pack} from '../../packages/language-ir/src/index.js';
-import {mountTrace} from './trace.js';
+import {characterLook,originKind} from '../../packages/learner-experience/src/lesson-script.js';
 import {webGraph,type WebNode} from './web-graph.js';
 import {esc} from './screens.js';
 
@@ -22,13 +22,19 @@ let close:(()=>void)|null=null;
 export function closeExplorer(){close?.()}
 export const explorerOpen=()=>!!close;
 
-/** One short writing turn between two exercises. Skippable, and nothing about
- * it is recorded as evidence. `done` runs once the learner moves on. */
-export function openWriteStep(char:string,host:ExplorerHost,done:()=>void){
+/** How a character was made, in words: never drawn. Empty when the course has no origin for it. */
+const originMarkup=(char:string)=>{
+ const look=characterLook(char);
+ return look?`<div class="explorer-origin"><p><b lang="zh-Hans">${esc(char)}</b> ${esc(look.hint)}</p><small>${esc(originKind[look.type]??look.type)}</small></div>`:`<p class="small">No picture is recorded for this character.</p>`;
+};
+
+/** One short look at a character between two exercises: why it looks as it does. Skippable,
+ * and nothing about it is recorded as evidence. `done` runs once the learner moves on. */
+export function openOriginStep(char:string,host:ExplorerHost,done:()=>void){
  closeExplorer();
  const data=connections(host.pack,char,host.met);
- const dialog=document.createElement('dialog');dialog.className='explorer write-step';dialog.setAttribute('aria-label','Write '+char);
- dialog.innerHTML=`<h2>Now write it</h2><div class="explorer-reading"><p><strong>${esc(data.pinyin)}</strong>${data.gloss?` <span>${esc(data.gloss)}</span>`:''}</p><button type="button" class="icon-btn" data-say aria-label="Listen to ${esc(char)}">${speaker}</button></div><div class="explorer-pad"></div><button type="button" class="textbutton" data-next>Skip</button>`;
+ const dialog=document.createElement('dialog');dialog.className='explorer origin-step';dialog.setAttribute('aria-label','Why '+char+' looks like this');
+ dialog.innerHTML=`<h2>Why it looks like this</h2><div class="explorer-reading"><p><strong>${esc(data.pinyin)}</strong>${data.gloss?` <span>${esc(data.gloss)}</span>`:''}</p><button type="button" class="icon-btn" data-say aria-label="Listen to ${esc(char)}">${speaker}</button></div>${originMarkup(char)}<button type="button" class="primary big" data-next>Continue</button>`;
  const next=dialog.querySelector<HTMLButtonElement>('[data-next]')!;
  let advance=true;
  const end=()=>{if(close!==abandon)return;close=null;window.removeEventListener('hashchange',abandon);host.stop();if(dialog.open)dialog.close();dialog.remove();if(advance)done()};
@@ -36,7 +42,6 @@ export function openWriteStep(char:string,host:ExplorerHost,done:()=>void){
  close=abandon;dialog.addEventListener('close',end);window.addEventListener('hashchange',abandon);
  next.onclick=end;dialog.querySelector<HTMLButtonElement>('[data-say]')!.onclick=()=>host.play(char);
  document.body.append(dialog);dialog.showModal();
- void mountTrace(dialog.querySelector<HTMLElement>('.explorer-pad')!,char,{onDone:()=>{next.textContent='Continue';next.className='primary big'}});
 }
 
 export function openExplorer(start:string,host:ExplorerHost){
@@ -44,24 +49,20 @@ export function openExplorer(start:string,host:ExplorerHost){
  if(!first.length)return;
  closeExplorer();
  const dialog=document.createElement('dialog');dialog.className='explorer';dialog.setAttribute('aria-label','Write and explore');
- let tabs=first,char=first[0],memory=false;
+ let tabs=first,char=first[0];
  dialog.innerHTML=`<header><div class="explorer-tabs" role="group" aria-label="Characters"></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="explorer-reading"></div>
-  <div class="segmented" role="group" aria-label="Writing mode"><button type="button" data-mode="trace">Trace</button><button type="button" data-mode="memory">From memory</button></div>
-  <div class="explorer-pad"></div>
   <section class="explorer-links"><h2>Linked in this course</h2><p class="small">Tap to grow it. Drag to move, pinch to zoom.</p><div class="explorer-web"></div><div class="graph-detail" role="status"></div></section>`;
  const show=()=>{
   const data=connections(host.pack,char,host.met);
   dialog.querySelector('.explorer-tabs')!.innerHTML=tabs.map(c=>`<button type="button" lang="zh-Hans" data-char="${esc(c)}" aria-pressed="${c===char}">${esc(c)}</button>`).join('');
-  dialog.querySelector('.explorer-reading')!.innerHTML=`<p><strong>${esc(data.pinyin)}</strong>${data.gloss?` <span>${esc(data.gloss)}</span>`:''}</p><button type="button" class="icon-btn" data-say="${esc(char)}" aria-label="Listen to ${esc(char)}">${speaker}</button>`;
-  dialog.querySelectorAll<HTMLElement>('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='memory')===memory)));
-  void mountTrace(dialog.querySelector<HTMLElement>('.explorer-pad')!,char,{memory});
+  dialog.querySelector('.explorer-reading')!.innerHTML=`<p><strong>${esc(data.pinyin)}</strong>${data.gloss?` <span>${esc(data.gloss)}</span>`:''}</p><button type="button" class="icon-btn" data-say="${esc(char)}" aria-label="Listen to ${esc(char)}">${speaker}</button>${originMarkup(char)}`;
  };
  const detail=(node:WebNode)=>{
   const panel=dialog.querySelector<HTMLElement>('.graph-detail')!;
   const word=node.kind==='word'?connections(host.pack,hanCharacters(node.form)[0],host.met,999).words.find(w=>w.form===node.form):undefined;
   const data=word??connections(host.pack,node.form,host.met);
-  panel.innerHTML=`<div><b lang="zh-Hans">${esc(node.form)}</b><span><strong>${esc(data.pinyin)}</strong><small>${esc(data.gloss)}</small></span><button type="button" class="icon-btn" data-say="${esc(node.form)}" aria-label="Listen to ${esc(node.form)}">${speaker}</button></div>${node.kind==='char'&&node.form!==char?`<p><button type="button" class="secondary compact" data-write="${esc(node.form)}">Write ${esc(node.form)}</button></p>`:''}`;
+  panel.innerHTML=`<div><b lang="zh-Hans">${esc(node.form)}</b><span><strong>${esc(data.pinyin)}</strong><small>${esc(data.gloss)}</small></span><button type="button" class="icon-btn" data-say="${esc(node.form)}" aria-label="Listen to ${esc(node.form)}">${speaker}</button></div>${node.kind==='char'&&node.form!==char?`<p><button type="button" class="secondary compact" data-look="${esc(node.form)}">Show ${esc(node.form)}</button></p>`:''}`;
   panel.scrollIntoView({block:'nearest'});
  };
  dialog.addEventListener('click',ev=>{
@@ -69,8 +70,7 @@ export function openExplorer(start:string,host:ExplorerHost){
   if(el.hasAttribute('data-close'))closeExplorer();
   else if(el.dataset.char){char=el.dataset.char;show();web.focus(char)}
   else if(el.dataset.say)host.play(el.dataset.say);
-  else if(el.dataset.mode){memory=el.dataset.mode==='memory';show()}
-  else if(el.dataset.write){host.stop();char=el.dataset.write;if(!tabs.includes(char))tabs=[...first,char];show();el.parentElement!.remove();dialog.scrollTo({top:0})}
+  else if(el.dataset.look){host.stop();char=el.dataset.look;if(!tabs.includes(char))tabs=[...first,char];show();el.parentElement!.remove();dialog.scrollTo({top:0})}
  });
  const done=()=>{if(close!==done)return;close=null;window.removeEventListener('hashchange',done);host.stop();if(dialog.open)dialog.close();dialog.remove()};
  close=done;dialog.addEventListener('close',done);window.addEventListener('hashchange',done);

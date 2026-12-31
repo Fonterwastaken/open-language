@@ -5,28 +5,27 @@ import type {Pack,Exercise,Unit} from '../../language-ir/src/index.js';
 import {DAY,dueAt,type LearnerState} from '../../learning-runtime/src/index.js';
 import {promptCard} from './prompt-card.js';
 import {characterNotes,scenes,type CharacterNote,type Scene} from './lesson-content.js';
-import {readingPath} from './path-reading.js';
 import {wordLinks,type WordLink} from './word-graph.js';
 import {courseDemonstrated} from './curriculum.js';
 
-export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string}[];links?:WordLink[]};
+/** `look` is where the shape comes from: a picture, two parts, or a sound part. Absent when the course has no origin for it. */
+export type CharacterLook={type:string;hint:string};
+export type Word={form:string;pinyin:string;gloss:string;competencyId:string;characters:{char:string;pinyin:string;meaning:string;parts:string;look?:CharacterLook}[];links?:WordLink[]};
 export type Step=
  |{kind:'sounds'}|{kind:'ear'}|{kind:'writing'}
  |{kind:'meet';word:Word}
  |{kind:'listen';word:Word;options:Word[]}
- |{kind:'trace';char:string;word:Word}
+ |{kind:'origin';word:Word}
  |{kind:'match';words:Word[]}
  |{kind:'read';word:Word;exercise:Exercise;review:boolean}
  |{kind:'scene';scene:Scene;typed:boolean}
  |{kind:'write';word:Word;exercise:Exercise;tiles:string[];typed:boolean;review?:boolean}
  |{kind:'dictation';word:Word;exercise:Exercise;tiles:string[];typed:boolean;review?:boolean}
- |{kind:'hand';char:string;word:Word}
  |{kind:'pattern';gloss:string;shape:string;examples:Sentence[]}
  |{kind:'build';sentence:Sentence;exercise:Exercise;tiles:string[];typed:boolean}
  |{kind:'gap';sentence:Sentence;at:number;exercise:Exercise;tiles:string[];typed:boolean}
  |{kind:'context';lines:{word:string;zh:string;english:string}[]}
- |{kind:'check';exercise:Exercise}
- |{kind:'story';textId:string};
+ |{kind:'check';exercise:Exercise};
 export type Token={form:string;pinyin:string;gloss:string;fixed:boolean};
 export type Sentence={zh:string;english:string;tokens:Token[]};
 export type LessonScript={lessonId:string;title:string;words:Word[];steps:Step[]};
@@ -37,10 +36,10 @@ const han=(text:string)=>Array.from(text).filter(c=>/\p{Script=Han}/u.test(c));
 const turned=<T,>(items:T[],by:number)=>items.map((_,i)=>items[(i+by)%items.length]);
 const pick=<T,>(correct:T,others:T[],by:number)=>turned([correct,...others.slice(0,2)],by%3);
 
-type Origin={p:string;d:string;parts?:readonly (readonly [string,string])[]};
+type Origin={p:string;d:string;parts?:readonly (readonly [string,string])[];t?:string;h?:string};
 let origins:Readonly<Record<string,Origin>>={};
-/** Make Me a Hanzi readings, meanings and parts (loaded once by the app) for every
- * character the hand-written notes do not cover. */
+/** Make Me a Hanzi readings, meanings, parts and origin (type and hint), loaded once by the app
+ * for every character the hand-written notes do not cover. */
 export function useCharacterOrigins(data:Readonly<Record<string,Origin>>){origins=data}
 function noteFor(char:string):CharacterNote|undefined{
  const hand=characterNotes[char];if(hand)return hand;
@@ -48,10 +47,20 @@ function noteFor(char:string):CharacterNote|undefined{
  const parts=(o.parts??[]).map(([c,role])=>role==='sound'?`${c} (sound)`:c).join(' + ');
  return [o.p,o.d.split(',')[0].trim(),parts||undefined];
 }
+/** How each kind of origin is said in plain words. */
+export const originKind:Readonly<Record<string,string>>={pictographic:'A picture of the thing',ideographic:'Two ideas put together',pictophonetic:'A meaning part and a sound part'};
+/** Why a character looks as it does, if the course has an origin for it. */
+export function characterLook(char:string):CharacterLook|undefined{return charOf(char)?.look}
+/** The character with its reading, meaning, parts and, where the course has one, why it looks as it does. */
+function charOf(char:string){
+ const n=noteFor(char);if(!n)return undefined;
+ const o=origins[char];
+ return {char,pinyin:n[0],meaning:n[1],parts:n[2]??'',look:o?.t&&o.h?{type:o.t,hint:o.h}:undefined};
+}
 function wordOf(pack:Pack,competencyId:string):Word|undefined{
  const unitId=pack.competencies.find(c=>c.id===competencyId)?.unitId,unit:Unit|undefined=pack.units.find(u=>u.id===unitId);
  if(!unit||!WORDS.includes(unit.kind)||!unit.transliteration||!han(unit.form).length)return undefined;
- const characters=[...new Set(han(unit.form))].flatMap(char=>{const n=noteFor(char);return n?[{char,pinyin:n[0],meaning:n[1],parts:n[2]??''}]:[]});
+ const characters=[...new Set(han(unit.form))].flatMap(char=>{const c=charOf(char);return c?[c]:[]});
  return {form:unit.form,pinyin:unit.transliteration,gloss:unit.gloss,competencyId,characters};
 }
 const exerciseIndex=new WeakMap<Pack,Map<string,Exercise[]>>();
@@ -169,8 +178,10 @@ const tried=(state:LearnerState,id:string)=>(state[id]?.attempts??0)>0;
 export const lessonTaken=(state:LearnerState,competencyIds:readonly string[])=>competencyIds.every(id=>tried(state,id));
 
 /** The script for a lesson, or nothing if the course cannot stage it yet.
- * `hard` trades tapping and choosing for writing from memory. */
-export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:boolean,read:ReadonlySet<string>=new Set(),now=Date.now(),hard=false):LessonScript|undefined{
+ * `hard` trades tapping and choosing for writing from memory. `brief` is for a learner
+ * who has left the last two lessons unfinished: fewer checks and reviews, no scene or
+ * context step, so the lesson is something they can finish. */
+export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:boolean,read:ReadonlySet<string>=new Set(),now=Date.now(),hard=false,brief=false):LessonScript|undefined{
  if(!/^(cmn|zh)(-|$)/i.test(pack.targetLanguage))return undefined;
  const lesson=lessons(pack).find(l=>l.id===lessonId);if(!lesson)return undefined;
  /* every word of the course, to offer wrong answers from */
@@ -192,7 +203,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
    const tasks=pack.exercises.filter(e=>e.partition==='practice'&&e.competencyIds.includes(id)&&e.type==='recognize'&&!!e.choices&&!e.guidedStage);
    if(!tasks.length)return undefined;
    checks.push(...tasks);
-   if(unit.kind==='grapheme'&&unit.transliteration)marks.push({form:unit.form,pinyin:unit.transliteration,gloss:unit.gloss,competencyId:id,characters:[]});
+   if(unit.kind==='grapheme'&&unit.transliteration)marks.push({form:unit.form,pinyin:unit.transliteration,gloss:unit.gloss,competencyId:id,characters:han(unit.form).flatMap(c=>{const x=charOf(c);return x?[x]:[]})});
    continue;
   }
   return undefined;
@@ -204,17 +215,17 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];
  const choiceTiles=(word:Word,i:number)=>tiles(word.form,turned(others(word),i).map(w=>w.form),i+1);
- /* the first character of the word, in word order: the one a learner reads first */
- const firstChar=(word:Word)=>han(word.form)[0];
+ /* a word's shape is explained, never drawn: the origin card says why it looks as it does */
+ const explained=(word:Word)=>word.characters.some(c=>c.look);
  const steps:Step[]=[];
  if(first)steps.push({kind:'sounds'},{kind:'ear'},{kind:'writing'});
- /* characters without a word of their own are met and traced first */
- marks.forEach(word=>steps.push({kind:'meet',word},{kind:'trace',char:firstChar(word),word}));
+ /* characters without a word of their own are met, and their origin is shown */
+ marks.forEach(word=>{steps.push({kind:'meet',word});if(explained(word))steps.push({kind:'origin',word})});
  /* what is fading comes back first; a short warm-up stands in when nothing is */
  /* words met before that are not yet written from memory come back first, then what is due */
  const open=known.filter(id=>wordOf(pack,id)&&meaningCheck(pack,id)&&!courseDemonstrated(pack,state,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0)).slice(0,REVIEW_LEAST);
  /* a lesson that brings new words keeps its review short, so the new words get the room */
- const reviewCap=words.length?REVIEW_LEAST:REVIEW_MOST;
+ const reviewCap=brief?Math.min(2,words.length?REVIEW_LEAST:REVIEW_MOST):words.length?REVIEW_LEAST:REVIEW_MOST;
  const due=dueForReview(pack,state,[...lesson.competencyIds,...open],now).slice(0,Math.max(0,reviewCap-open.length));
  const recent=known.filter(id=>!open.includes(id)&&!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
  [...open,...due,...recent.slice(0,Math.max(0,REVIEW_LEAST-open.length-due.length))].forEach((id,i)=>{
@@ -226,8 +237,10 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  });
  /* every new word is met first; hearing and choosing come after, so no word is asked twice in a row */
  words.forEach(word=>steps.push({kind:'meet',word}));
- if(words.length)steps.push({kind:'trace',char:firstChar(words[0]),word:words[0]});
+ /* at most two origin cards a lesson. The first word's comes before any hearing, so no word is heard straight after its own card */
+ words.slice(0,1).filter(w=>w.characters.length).forEach(word=>steps.push({kind:'origin',word}));
  words.forEach((word,i)=>{if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)})});
+ words.slice(1).filter(explained).slice(0,1).forEach(word=>steps.push({kind:'origin',word}));
  /* the words are written from memory before any other step asks about them; pairing them is dropped, as writing covers it */
  const wroteNow=words.slice(0,hard?8:4);
  wroteNow.forEach((word,i)=>steps.push({kind:i%3===1?'dictation':'write',word,exercise:written(pack,word.competencyId)!,tiles:choiceTiles(word,i),typed:hard}));
@@ -248,15 +261,9 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* the course words taught up to this lesson, in course order: a sentence may use only these */
  const taughtBefore=new Set(lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).flatMap(id=>wordOf(pack,id)?.form??[]));
  const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
- if(context.length)steps.push({kind:'context',lines:context});
- const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
- /* the first word was traced above; by hand from memory only for the second word, in hard mode */
- words.slice(1,hard?2:1).forEach(word=>steps.push({kind:'hand',char:firstChar(word),word}));
- /* end on a whole text, once every word in it has been met */
- const unit=new Map(pack.competencies.map(c=>[c.id,c.unitId]));
- const units=new Set([...known,...lesson.competencyIds].map(id=>unit.get(id)!));
- checks.slice(0,6).forEach(exercise=>steps.push({kind:'check',exercise}));
- const story=readingPath(pack,units,read).find(s=>s.state==='ready'&&!s.missing.length);
- if(story)steps.push({kind:'story',textId:story.text.id});
+ if(context.length&&!brief)steps.push({kind:'context',lines:context});
+ const scene=scenes[lessonId];if(scene&&!brief)steps.push({kind:'scene',scene,typed:hard});
+ checks.slice(0,brief?3:6).forEach(exercise=>steps.push({kind:'check',exercise}));
+ /* readings are not part of a lesson: they open from the Reading page, once their words are met */
  return {lessonId,title:lesson.title,words,steps};
 }

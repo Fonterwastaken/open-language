@@ -6,13 +6,13 @@ import {pathTexts,pathTokens,readingPath,nextText} from '../dist/packages/learne
 const unit=(id,form)=>({id,kind:'lexeme',form,gloss:id});
 const pack={targetLanguage:'zh-Hans',script:'Hans',normalization:{caseFold:false},units:[unit('hello','你好'),unit('thanks','谢谢'),unit('bye','再见')]};
 
-test('a text opens when at most one word is new',()=>{
-  const state=known=>readingPath(pack,new Set(known),new Set())[0];
-  assert.equal(state([]).state,'locked');
-  assert.deepEqual(state([]).missing,['你好','再见','谢谢']);
-  assert.equal(state(['hello','thanks']).state,'ready');
-  assert.equal(readingPath(pack,new Set(),new Set(['path-01']))[0].state,'read');
-  assert.equal(nextText(readingPath(pack,new Set(['hello','thanks']),new Set())).text.id,'path-01');
+test('the first reading is a real story, and it stays locked until its words are met',()=>{
+  const first=readingPath(pack,new Set(),new Set())[0];
+  assert.equal(first.text.id,'path-02');
+  assert.equal(first.state,'locked');
+  assert.ok(first.missing.length>1);
+  assert.equal(readingPath(pack,new Set(),new Set([first.text.id]))[0].state,'read');
+  assert.equal(nextText(readingPath(pack,new Set(),new Set())).text.id,'path-02');
 });
 
 test('names are kept whole and never counted as new words',()=>{

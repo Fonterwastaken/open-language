@@ -125,14 +125,27 @@ export function trackList(words:{form:string;pinyin:string;gloss:string}[]){
 export type Goal={title:string;description:string;done:number;total:number;checked:number;started?:boolean;next?:{id:string;title:string}};
 export type Progress={
  journey:string;
- goals:Goal[];skills:Row[];repairs:string;details:string;busy:boolean;
+ goals:Goal[];skills:Row[];repairs:string;details:string;busy:boolean;strength:Strengths;
 };
+/** How firmly the course words are held, by chapter. Levels 0-4, see word-strength. */
+export type Strengths={total:number;learned:number;durable:number;chapters:{title:string;levels:number[]}[]};
+const pct=(n:number,total:number)=>total?Math.round(100*n/total):0;
+/** Every word of the course as one square, coloured by how firmly it is held. The number is a count, not a grade. */
+export function strengthPanel(s:Strengths){
+ const legend=['Not met','Met','Fading','Learned','Durable'].map((label,i)=>`<li><i data-level="${i}" aria-hidden="true"></i>${label}</li>`).join('');
+ return `<section class="section strength" aria-label="Word strength">
+ <div class="strength-head">${ring(s.learned,s.total,'Words learned')}<div><strong class="big-number">${pct(s.learned,s.total)}%</strong><p class="small">of the course words are learned, and ${s.durable} are durable. Counted from your own record, not a test score.</p></div></div>
+ <ul class="strength-legend">${legend}</ul>
+ <div class="strength-chapters">${s.chapters.map(c=>{const learned=c.levels.filter(l=>l>=3).length;return `<details class="strength-chapter"><summary><span>${esc(c.title)}</span><b>${pct(learned,c.levels.length)}%</b></summary><div class="strength-grid" role="img" aria-label="${learned} of ${c.levels.length} words learned">${c.levels.map(l=>`<i data-level="${l}"></i>`).join('')}</div></details>`}).join('')}</div>
+ </section>`;
+}
 export function progressScreen(d:Progress){
  const chip=(g:Goal)=>g.total&&g.done>=g.total?(g.checked>=g.total?'<span class="chip good">Done</span>':'<span class="chip good">All recalled</span>'):g.done||g.started?'<span class="chip warn">In progress</span>':'<span class="chip">Not started</span>';
  const goal=(g:Goal)=>`<div class="goal"><div class="goal-head"><h3>${esc(g.title)}</h3>${chip(g)}</div><p class="small">${esc(g.description)}</p>${meter(g.done,g.total,g.title)}<small>${g.done} of ${g.total} recalled · ${g.checked} used in a new situation</small>${g.next&&!d.busy&&g.done<g.total?`<button type="button" class="textbutton compact" data-course-lesson="${esc(g.next.id)}">Practise “${esc(g.next.title)}”</button>`:''}</div>`;
  return `<section class="screen progress">
  ${pageHead('Your journey',{label:'Back to your path',href:'#explore'})}
  ${d.journey}
+ ${strengthPanel(d.strength)}
  <details class="path-panel"><summary>What you can do</summary><div class="rows">${d.goals.map(goal).join('')}</div></details>
  ${d.repairs}
  <section class="section"><h2>Skills</h2>${rows(d.skills)}</section>
