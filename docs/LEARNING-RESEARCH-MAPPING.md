@@ -20,8 +20,8 @@ Human review: required before any learner-facing change, and for any claim about
 | Source | What was checked | Status |
 | --- | --- | --- |
 | Cepeda et al. 2006, Psychological Bulletin 132(3) | Abstract-level details via search (839 assessments, 317 experiments) | Partly checked |
-| Kim and Webb 2022, L2 spacing meta-analysis | Only search snippets; study counts disagree between snippets | Not verified |
-| Dunlosky et al. 2013, PSPI 14(1) | Ratings from search snippets; primary PDF returned 403 | Not verified at primary level |
+| Kim and Webb 2022, *Language Learning* 72(1), 269–319 | Bibliographic record from search results (published 6 Feb 2022; authors Su Kyung Kim and Stuart Webb). Snippets give 98 effect sizes from 48 experiments (N = 3,411) in one and 37 studies in another; full text not read | Record confirmed; effect sizes not verified |
+| Dunlosky et al. 2013, PSPI 14(1), 4–58, DOI 10.1177/1529100612453266 | Bibliographic record from the publisher listing in search results. Utility ratings from search snippets; primary PDF returned 403 earlier | Record confirmed; ratings not verified at primary level |
 | Chen and Zhao 2022, Frontiers in Psychology | Abstract numbers confirmed (r = 0.41, 0.36, 0.38; 42 effect sizes, 1103 participants); details from a summary | Partly checked |
 | Xu and Ke 2025, Reading and Writing | Search snippet (13 studies, 26 samples, N = 1403) | Not verified |
 | Dong et al. 2019, PeerJ, and HVPT aptitude study 2014 | Search snippets | Not verified |

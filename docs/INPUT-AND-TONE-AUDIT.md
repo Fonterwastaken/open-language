@@ -59,9 +59,10 @@ Lessons with the least input include `tone-pinyin` and `tone-changes`, each with
 - Learner state is empty, so the review load in real use is not measured.
 - Minutes, attention and fatigue are not measured.
 
-## Next steps (proposals, nothing implemented)
+## Next steps (status, 2026-12-31)
 
-1. Decide whether tone contrasts should be listening items. If yes, that is a content change that needs native review and a release decision.
-2. Confirm where the speech-lab tone audio is generated and which speakers it uses.
-3. Decide whether the low-input lessons are acceptable as drills, or whether they need reading or listening before production.
-4. Any claim about learning from these changes needs a registered human study. These counts cannot support one.
+1. **Tone contrasts as listening items: done, without native review.** PR #59 (merged as `6c97a4a`) pairs listen steps with a same-syllable, different-tone distractor (1,502 of 1,615 listen steps). The owner chose to ship without native review. The content has not been checked by a native speaker.
+2. **Speech-lab tone audio and speakers: answered, no bug.** The tone audio is synthetic. `practice-media/manifest.json` lists 1,410 `synthetic-preview` clips. `dist/audio-manifest.json` has zero reviewed assets. `recording-queue.json` has status `recordings-not-yet-produced` and requires several reviewed native speakers with permission. The empty speaker lists are the accurate state. The lab shows "No eligible listening check" until a held-out human speaker exists.
+3. **Low-input lessons: open, needs a decision.** 145 of 597 lessons have under 30% input, and 133 have production with no input. Options: (a) keep them as drills; (b) add a listen or read step before the first production step, using the synthetic practice audio, labelled synthetic. Option (b) changes lesson structure and needs a learning evaluation before any claim.
+4. **Conversation route: open, needs a decision.** The "Longer conversations" chapter starts at lesson 167 of 597 in curriculum order (counting extension lessons, at `connected-people-1`). By then the learner has met about 530 distinct words. An earlier estimate of about 190 did not match this count. Chapter order is course content, so it stays as it is until someone decides to move it.
+5. Any claim about learning from these changes needs a registered human study. These counts cannot support one.
