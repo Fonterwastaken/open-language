@@ -2,10 +2,9 @@
 import type {Exercise,Pack} from '../../packages/language-ir/src/index.js';
 import {evaluate} from '../../packages/learning-runtime/src/index.js';
 import type {LessonScript,Step,Token,Word} from '../../packages/learner-experience/src/lesson-script.js';
-import {pathTexts,pathTokens} from '../../packages/learner-experience/src/path-reading.js';
+import {originKind} from '../../packages/learner-experience/src/lesson-script.js';
 import {ReadingRun,type ReadingPassage} from '../../packages/learner-experience/src/reading-practice.js';
 import {promptCard} from '../../packages/learner-experience/src/prompt-card.js';
-import {mountTrace} from './trace.js';
 import {esc,track} from './screens.js';
 import {pinyinKey} from '../../packages/learning-runtime/src/pinyin.js';
 import {RELATION_LABEL} from '../../packages/learner-experience/src/word-graph.js';
@@ -142,13 +141,14 @@ export function openLesson(host:LessonHost){
   case 'meet':{
    const w=step.word,links=(w.links??[]).map(l=>`<span><b lang="zh-Hans">${esc(l.form)}</b> ${RELATION_LABEL[l.relation]}${l.char?` (${esc(l.char)})`:''}</span>`);
    frame(`<p class="lp-label">New word</p>${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${links.length?`<ul class="lp-links" aria-label="Linked words">${links.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
-  case 'trace':{
-   const chars=Array.from(step.word.form).filter(c=>/\p{Script=Han}/u.test(c)),at=chars.indexOf(step.char)+1;
-   /* a longer word says which of its characters this is */
-   const where=chars.length>1&&at>0?`<p>Character ${at} of ${chars.length} in <b lang="zh-Hans">${esc(step.word.form)}</b> · ${esc(step.word.gloss)}</p>`:'';
-   frame(`<p class="lp-label">Your turn to write</p><h2><span lang="zh-Hans">${esc(step.char)}</span> stroke by stroke</h2>${where}<p>Start at the number and follow the line.</p><div class="lp-trace"></div>`,`<button type="button" class="textbutton" data-go>Skip</button>`);
-   onGo();const foot=q('.lp-foot');
-   void mountTrace(q<HTMLElement>('.lp-trace'),step.char,{onDone:()=>{if(!foot.isConnected)return;foot.innerHTML=big('Continue');onGo()}});break}
+  case 'origin':{
+   const w=step.word,looked=w.characters.some(c=>c.look);
+   /* the shape is explained, not drawn: one line on how each character was made */
+   const rows=w.characters.map(c=>c.look
+    ?`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)} · ${esc(c.meaning)}</strong><small>${esc(originKind[c.look.type]??c.look.type)}</small><em>${esc(c.look.hint)}</em></span></li>`
+    :`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)} · ${esc(c.meaning)}</strong><small>${esc(c.parts||'No picture is recorded for this one')}</small></span></li>`).join('');
+   frame(`<p class="lp-label">${looked?'Why it looks like this':'What each part means'}</p><h2 lang="zh-Hans">${esc(w.form)}</h2><p class="lp-what">${esc(w.gloss)}</p><ul class="lp-origins">${rows}</ul>${looked?'<p class="small">Learning aids from the source dictionary, not checked history.</p>':''}`,big('Got it'));
+   onGo();say(w.form);break}
   case 'listen':
    frame(`<h2>What did you hear?</h2>${listenButton(step.word.form,'Play again')}${choices(step.options.map(o=>[o.form,esc(o.gloss)] as const))}`);
    choose(step.word.form,()=>carryOn(`<strong lang="zh-Hans">${esc(step.word.form)}</strong><span>${esc(step.word.pinyin)} · ${esc(step.word.gloss)}</span>`));say(step.word.form);break;
@@ -185,11 +185,6 @@ export function openLesson(host:LessonHost){
     if(heard)say(w.form);
    };
    if(step.typed&&!host.tiles.get())keyboard();else{withTiles();if(heard)say(w.form)}break}
-  case 'hand':{
-   const w=step.word;
-   frame(`<p class="lp-label">Write it by hand, from memory</p><h2>${esc(step.char)===w.form?esc(w.gloss):`The ${Array.from(w.form).indexOf(step.char)===0?'first':'next'} character of “${esc(w.gloss)}”`}</h2><p>${esc(w.pinyin)}</p><div class="lp-trace"></div>`,`<button type="button" class="textbutton" data-go>Skip</button>`);
-   onGo();const foot=q('.lp-foot');
-   void mountTrace(q<HTMLElement>('.lp-trace'),step.char,{memory:true,onDone:()=>{if(!foot.isConnected)return;carryOn(`<strong lang="zh-Hans">${esc(w.form)}</strong><span>${esc(w.pinyin)} · ${esc(w.gloss)}</span>`,w.form)}});break}
   case 'read':{
    /* wrong answers come from this lesson's words, so the pick takes some thought */
    const w=step.word,answer=step.exercise.answers[0],same=(a:string,b:string)=>a.toLowerCase()===b.toLowerCase();
@@ -255,25 +250,6 @@ export function openLesson(host:LessonHost){
    const keyboard=()=>typed({...task,done:response=>log(response,!!gap)},gap?'The missing word':'Your sentence',
     response=>gap?hanOnly(response)===whole||!!sound(response)&&sound(response)===sound(x.tokens[gap.at].pinyin):hanOnly(response)===x.zh||evaluate(pack,e,response,true),withTiles);
    if(step.typed&&!host.tiles.get())keyboard();else withTiles();break}
-  case 'story':{
-   const text=pathTexts.find(t=>t.id===step.textId),passage=host.passage(step.textId);
-   if(!text||!passage){go();break}
-   const intro=()=>{
-    frame(`<p class="lp-label">Read it yourself</p><h2 lang="zh-Hans">${esc(text.title)}</h2><p>A short scene made of words you have met. Play a line, read it, and tap it if you want the meaning.</p><p class="small">Names: ${text.names.map(n=>`<span lang="zh-Hans">${esc(n)}</span> ${NAMES[n]??''}`).join(', ')}</p><ol class="lp-story">${text.lines.map(([zh,py,en])=>`<li><button type="button" class="lp-line" aria-expanded="false"><span lang="zh-Hans">${pathTokens(pack,zh,text.names,text.extra).map(t=>esc(t.text)).join('')}</span><small hidden>${esc(py)}<br>${esc(en)}</small></button><button type="button" class="icon-btn" data-say="${esc(zh)}" aria-label="Listen to this line">${speaker}</button></li>`).join('')}</ol>`,big('I’ve read it','data-asked'));
-    all<HTMLButtonElement>('.lp-line').forEach(b=>b.onclick=()=>{const s=b.querySelector('small')!;s.hidden=!s.hidden;b.setAttribute('aria-expanded',String(!s.hidden))});
-    q<HTMLButtonElement>('[data-asked]').onclick=()=>{silence();ask(new ReadingRun(passage,'reading'))};
-   };
-   const ask=(run:ReadingRun)=>{
-    const question=run.current!;
-    frame(`<p class="lp-label">Did you get it?</p><h2>${esc(question.prompt)}</h2>${choices(question.choices.map((c,i)=>[String(i),esc(c)] as const))}`,`<button type="button" class="textbutton" data-again>Read it again</button>`);
-    q<HTMLButtonElement>('[data-again]').onclick=intro;
-    choose(String(question.answer),(_,response)=>{
-     run.answer(Number(response));run.next();
-     if(!run.complete){timer=window.setTimeout(()=>ask(run),700);return}
-     host.finishReading(run);carryOn('<strong>You read it.</strong>');
-    });
-   };
-   intro();break}
   }
  };
 
@@ -281,7 +257,9 @@ export function openLesson(host:LessonHost){
   finished=true;const next=host.next(),stand=host.standing(),words=script.words as Word[];
   const reviewed=[...new Map(script.steps.flatMap(s=>'review' in s&&s.review?[[s.word.form,s.word]]:[])).values()].filter(w=>gained.has(w.form));
   const moved=(w:Word)=>{const how=gained.get(w.form);return how==='wrote'?'<em class="good">written from memory</em>':how==='knew'?'<em class="good">you know it</em>':'<em>new · comes back tomorrow</em>'};
-  frame(`<h2>${stand?'One stop further':'Lesson done'}</h2>${stand?`${track(stand.done,stand.total)}<p class="small">${esc(stand.chapter)} · ${stand.done} of ${stand.total}</p>`:''}<ul class="lp-learned">${[...words,...reviewed].map(w=>`<li><button type="button" data-break="${esc(w.form)}"><b lang="zh-Hans">${esc(w.form)}</b><span><strong>${esc(w.pinyin)}</strong>${esc(w.gloss)}${moved(w)}</span>${linked}</button></li>`).join('')}</ul>`,`${next?big(`Next: ${esc(next.title)}`,'data-next'):''}<button type="button" class="${next?'textbutton':'primary big'}" data-done>Done for now</button>`);
+  /* what this lesson moved, in numbers: new words, words strengthened, and how much of the course is now met */
+  const strengthened=reviewed.filter(w=>gained.has(w.form)).length,fresh=words.filter(w=>!gained.has(w.form)).length;
+  frame(`<h2>${stand?'One stop further':'Lesson done'}</h2><p class="lp-stats" aria-label="What this lesson moved"><span><strong>${words.length}</strong> ${words.length===1?'word':'words'} met</span><span><strong>${strengthened}</strong> strengthened</span>${fresh?`<span><strong>${fresh}</strong> to come back tomorrow</span>`:''}</p>${stand?`${track(stand.done,stand.total)}<p class="small">${esc(stand.chapter)} · ${stand.done} of ${stand.total}</p>`:''}<ul class="lp-learned">${[...words,...reviewed].map(w=>`<li><button type="button" data-break="${esc(w.form)}"><b lang="zh-Hans">${esc(w.form)}</b><span><strong>${esc(w.pinyin)}</strong>${esc(w.gloss)}${moved(w)}</span>${linked}</button></li>`).join('')}</ul>`,`${next?big(`Next: ${esc(next.title)}`,'data-next'):''}<button type="button" class="${next?'textbutton':'primary big'}" data-done>Done for now</button>`);
   dialog.querySelector('.meter i')?.setAttribute('style','width:100%');
   q<HTMLButtonElement>('[data-done]').onclick=end;
   const button=dialog.querySelector<HTMLButtonElement>('[data-next]');if(button)button.onclick=()=>{end();next!.open()};

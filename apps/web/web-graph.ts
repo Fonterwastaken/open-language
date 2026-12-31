@@ -48,6 +48,31 @@ export function webGraph(root:HTMLElement,host:ExplorerHost,start:string,onPick:
    :`<rect x="${-w/2}" y="-24" width="${w}" height="48" rx="14"/><text class="form" y="${gloss?0:7}" lang="zh-Hans">${esc(n.form)}</text><text class="gloss" y="17">${esc(gloss.length>12?gloss.slice(0,11)+'…':gloss)}</text>`}</g>`;
  };
  const render=()=>{group.innerHTML=[...edges.values()].map(([a,b])=>`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`).join('')+[...nodes.values()].map(shape).join('')};
+ /* a node is dragged by its own hold; the nodes linked to it follow on a spring, so the shape keeps its look.
+  * Dragging the empty canvas still pans, and a drag never counts as a tap. */
+ let drag:{node:WebNode;moved:boolean}|undefined,dragged=false;
+ const world=(cx:number,cy:number)=>{const r=svg.getBoundingClientRect(),unit=svg.viewBox.baseVal.width/(r.width||1);return {x:((cx-r.left-r.width/2)*unit-view.x)/view.k,y:((cy-r.top-r.height/2)*unit-view.y)/view.k}};
+ svg.addEventListener('pointerdown',e=>{
+  dragged=false;
+  const el=(e.target as Element).closest<SVGGElement>('[data-key]'),n=el&&nodes.get(el.dataset.key!);
+  if(!n)return;
+  e.stopPropagation();drag={node:n,moved:false};svg.setPointerCapture(e.pointerId);
+ },true);
+ svg.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const p=world(e.clientX,e.clientY),n=drag.node;
+  if(!drag.moved&&Math.hypot(p.x-n.x,p.y-n.y)<4)return;
+  drag.moved=true;n.x=p.x;n.y=p.y;
+  for(const [a,b] of edges.values()){
+   const other=a===n?b:b===n?a:undefined;if(!other)continue;
+   const ang=Math.atan2(other.y-n.y,other.x-n.x),tx=n.x+Math.cos(ang)*112,ty=n.y+Math.sin(ang)*112;
+   other.x+=(tx-other.x)*.25;other.y+=(ty-other.y)*.25;
+  }
+  render();
+ });
+ const release=()=>{if(!drag)return;dragged=drag.moved;drag=undefined};
+ svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);
+ svg.addEventListener('click',e=>{if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
  let frame=0;
  const centre=(n:WebNode)=>{
   cancelAnimationFrame(frame);

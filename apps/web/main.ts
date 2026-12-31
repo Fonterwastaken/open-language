@@ -1,4 +1,5 @@
 import {courseDemonstrated} from '../../packages/learner-experience/src/curriculum.js';
+import {strengthView} from '../../packages/learner-experience/src/word-strength.js';
 import {todayScreen,progressScreen,tian,placesScreen,placeCard,vocabularyHeader,mapEntry,checkScreen,checkDoneScreen,trackList,ring,pageHead,type Activity,resumeLink,waysToPractise} from './screens.js';
 import {poster,heroArt,banner,cover,topicArt,hydrateGlyphs} from './art.js';
 import {toneSyllables} from '../../packages/learner-experience/src/tones.js';
@@ -13,7 +14,7 @@ import {openBreakdown,closeBreakdown} from './breakdown.js';
 import {bindPath,journeyMarkup,pathCard,pathScreen,weekCard,wordsCard} from './journey.js';
 import {coursePath,journeyDays} from '../../packages/learner-experience/src/learning-path.js';
 import {readDeviceState} from '../../packages/learner-experience/src/device-state.js';
-import {openExplorer,openWriteStep,closeExplorer,explorerOpen,exploreTile} from './explore.js';
+import {openExplorer,openOriginStep,closeExplorer,explorerOpen,exploreTile} from './explore.js';
 import {hanCharacters,explanationAddsInfo,knownLink,lookalike} from '../../packages/learner-experience/src/connections.js';
 import {vocabularyUnits,matchesMeaning,readChecks,mergeChecks,wordStates,understoodCount,dueWords,metWords,sizeSample,estimateSize,MAX_CHECKS,type VocabCheck,type SizeEstimate} from '../../packages/learner-experience/src/vocabulary.js';
 import {activityRecords,validateActivityRecord,localOutcome,mergeLabResults,activityConsentToken,hasActivityConsent,type ActivityRecord} from '../../packages/learner-experience/src/activity-sync.js';
@@ -554,7 +555,7 @@ function renderExercise(){
   app.querySelectorAll<HTMLButtonElement>('[data-tile-char],[data-tile-clear]').forEach(b=>b.onclick=()=>{const field=document.querySelector<HTMLInputElement>('#answer');if(!field||j.busy||s.pending)return;field.value=b.dataset.tileChar?field.value+b.dataset.tileChar:'';field.dispatchEvent(new Event('input',{bubbles:true}))});
   on('unknown',()=>{const p=j.submit(true);render();void p.then(ok=>{if(j.item!==s)return;if(!ok)countDiagnostic('save');if(document.hidden)j.pause();render();if(ok)settled();else document.getElementById('check')?.focus()})});
   const proceed=()=>{if(j.item!==s)return;const next:SessionNext=focusMode?nextActivity:{supplement:nextLessonSupplement(e.competencyIds)};const supplement=next.supplement;const remaining=j.budgetMs-j.elapsed;if(next.speaking&&j.item&&remaining>=60000&&j.markSessionActivity('speaking')){j.pause();beginSessionSpeaking(next.speaking);return}if(next.application&&j.item&&remaining>=(next.application.kind==='story'?75000:90000)&&j.markSessionActivity(next.application.kind)){j.pause();beginSessionApplication(next.application);return}if(supplement&&j.item&&lab&&remaining>=(supplement.kind==='dictation'?55000:45000)&&(!focusMode||((supplement.kind==='listening'||supplement.kind==='tone'||supplement.kind==='dictation'||supplement.kind==='phoneme')&&j.markSessionActivity(supplement.kind)))){j.pause();stopMedia();supplementStarted=Date.now();lab.practiceOne(supplement.kind,()=>{settleSupplement();if(j.activeMs>=j.budgetMs)j.finish('planned');else{j.resume();j.next(prefs)}transition()},supplement.preferredIds);focusMain();return}j.next(prefs);transition()};
-  on('next',()=>{closeExplorer();const char=focusMode?writeDue(e.competencyIds[0]):'';if(char)openWriteStep(char,linkHost(),proceed);else proceed()});
+  on('next',()=>{closeExplorer();const char=focusMode?writeDue(e.competencyIds[0]):'';if(char)openOriginStep(char,linkHost(),proceed);else proceed()});
   app.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(b=>b.onclick=()=>{j.answer(e.choices![Number(b.dataset.choice)]);app.querySelectorAll('[data-choice]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const check=document.querySelector<HTMLButtonElement>('#check')!;check.disabled=false;if(oneTap)check.click()});
   bindExplore();
  }
@@ -826,7 +827,7 @@ function myProgress(){
  const records=practiceRecords(),heard=learningProfile(pack,j.state,j.events,labPack,labPack?labHistory(labPack):[],assets,records,Date.now(),openAudio).listening.size,read=records.filter(r=>r.kind==='story').length,talked=records.filter(r=>r.kind==='conversation').length;
  const count=(n:number,one:string,many:string)=>n?n+' '+(n===1?one:many):'Not tried yet';
  const road=coursePath(pack,j.state);
- app.innerHTML=progressScreen({journey:journeyMarkup(road,journeyDays(pack,j.events.filter(e=>validateEvidence(e,pack)))),goals,busy:!!j.item,
+ app.innerHTML=progressScreen({journey:journeyMarkup(road,journeyDays(pack,j.events.filter(e=>validateEvidence(e,pack)))),goals,busy:!!j.item,strength:strengthView(pack,j.state),
   skills:[{icon:uiIcon('book'),title:'Reading',detail:count(read,'story practised','stories practised'),href:'#stories'},{icon:uiIcon('headphones'),title:'Listening',detail:count(heard,'target heard','targets heard'),href:'#lab'},{icon:uiIcon('chat'),title:'Conversations',detail:count(talked,'conversation','conversations'),href:'#dialogue'}],
   repairs:repairPanel(),details:outcomesPanel()+repairMapMarkup()+abilityOverview()});
  bindExplore();bindCourseActions();bindRepairActions();on('export-learning-outcomes',()=>downloadJSON('open-language-learning-evidence.json',{schemaVersion:1,version:RELEASE,packId:pack.id,measure:'device-local descriptive evidence, not proof of efficacy',...{...learningOutcomes(pack,j.events,j.state),durableProduction:durableProduction(pack,j.events),durableProduction30:durableProduction(pack,j.events,30)}}));
