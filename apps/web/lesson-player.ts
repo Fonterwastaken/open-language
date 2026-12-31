@@ -140,19 +140,19 @@ export function openLesson(host:LessonHost){
    frame(`<h2>Characters, not letters</h2><p>Each character is one syllable with its own meaning. The small Latin spelling, pinyin, tells you how to say it.</p><div class="lp-glyphs">${[['人','rén','person'],['口','kǒu','mouth'],['木','mù','tree']].map(([zh,py,en])=>`<button type="button" data-say="${zh}"><small>${py}</small><b lang="zh-Hans">${zh}</b><span>${en}</span></button>`).join('')}</div>`,big('Teach me a word'));onGo();break;
   case 'meet':{
    const w=step.word,links=(w.links??[]).map(l=>`<span><b lang="zh-Hans">${esc(l.form)}</b> ${RELATION_LABEL[l.relation]}${l.char?` (${esc(l.char)})`:''}</span>`);
-   frame(`<p class="lp-label">New word</p>${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${links.length?`<ul class="lp-links" aria-label="Linked words">${links.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
+   frame(`${host.stack(w.form,w.pinyin)}<h2>${esc(w.gloss)}</h2>${listenButton(w.form)}${links.length?`<ul class="lp-links" aria-label="Linked words">${links.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${w.characters.length?`<ul class="lp-parts">${w.characters.map(c=>`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)}</strong> ${esc(c.meaning)}${c.parts?`<small>${esc(c.parts)}</small>`:''}</span></li>`).join('')}</ul>`:''}${host.note([w.form,...Array.from(w.form)],script.lessonId+':'+w.form)}`,`${breakButton(w.form)}${big('Got it')}`);onGo();say(w.form);break}
   case 'origin':{
    const w=step.word,looked=w.characters.some(c=>c.look);
    /* the shape is explained, not drawn: one line on how each character was made */
    const rows=w.characters.map(c=>c.look
     ?`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)} · ${esc(c.meaning)}</strong><small>${esc(originKind[c.look.type]??c.look.type)}</small><em>${esc(c.look.hint)}</em></span></li>`
     :`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)} · ${esc(c.meaning)}</strong><small>${esc(c.parts||'No picture is recorded for this one')}</small></span></li>`).join('');
-   frame(`<p class="lp-label">${looked?'Why it looks like this':'What each part means'}</p><h2 lang="zh-Hans">${esc(w.form)}</h2><p class="lp-what">${esc(w.gloss)}</p><ul class="lp-origins">${rows}</ul>${looked?'<p class="small">Learning aids from the source dictionary, not checked history.</p>':''}`,big('Got it'));
+   frame(`<h2>${looked?'Why it looks like this':'What each part means'}</h2><p class="lp-hanzi" lang="zh-Hans">${esc(w.form)}</p><p class="lp-what">${esc(w.gloss)}</p><ul class="lp-origins">${rows}</ul>${looked?'<p class="small">Learning aids from the source dictionary, not checked history.</p>':''}`,big('Got it'));
    onGo();say(w.form);break}
   case 'tones':{
    /* the same sound in four tones: hear one, pick its tone. The meaning comes after the answer. */
    const [zh,py,en]=TONES[step.tone];
-   frame(`<p class="lp-label">Hear the tone</p><h2>Same sound, four tones</h2><p>Listen, then pick the tone you heard.</p>${listenButton(zh,'Play again')}${choices(TONES.map(([,p,e],n)=>[String(n),`${contour(n)}<strong>${p}</strong><small>${e}</small>`] as const))}`);
+   frame(`<h2>Same sound, four tones</h2><p>Listen, then pick the tone you heard.</p>${listenButton(zh,'Play again')}${choices(TONES.map(([,p,e],n)=>[String(n),`${contour(n)}<strong>${p}</strong><small>${e}</small>`] as const))}`);
    choose(String(step.tone),()=>carryOn(`<strong lang="zh-Hans">${zh}</strong><span>${py} · ${en}</span>`));
    say(zh);break}
   case 'listen':
@@ -171,7 +171,7 @@ export function openLesson(host:LessonHost){
    });break}
   case 'write':case 'dictation':{
    const w=step.word,e=step.exercise,card=promptCard(e.prompt),han=/\p{Script=Han}/u,heard=step.kind==='dictation';
-   const label=step.review?'<p class="lp-label">Review</p>':'';
+   const label='';
    const head=heard?`${label}<h2>Write what you hear</h2>${listenButton(w.form,'Play again')}`:`${label}<h2${han.test(card.ask)?' lang="zh-Hans"':''}>${esc(card.ask)}</h2>${card.note?`<p>${esc(card.note)}</p>`:''}`;
    const after=`<strong lang="zh-Hans">${esc(w.form)}</strong><span>${esc(w.pinyin)} · ${esc(w.gloss)}</span>`;
    const answers=heard?[w.form]:[w.form,...e.answers.filter(a=>han.test(a))];
@@ -231,13 +231,13 @@ export function openLesson(host:LessonHost){
    const fixed=step.examples.some(x=>x.tokens.some(t=>t.fixed));
    /* lead with the word that carries the pattern, then what it does */
    const key=[...new Set(step.examples[0].tokens.filter(t=>t.fixed).map(t=>t.form))].join(' … ');
-   frame(`<p class="lp-label">A new way to build a sentence</p><h2>${key?`<span lang="zh-Hans">${esc(key)}</span> · `:''}${esc(step.gloss.charAt(0).toUpperCase()+step.gloss.slice(1))}</h2><div class="lp-examples">${step.examples.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}">${tokenRow(x.tokens)}<span>${englishWithUse(x.english)}</span></button>`).join('')}</div>${fixed?'<p>The marked word is the pattern. Change the others to say something else.</p>':''}`,big('My turn'));onGo();say(step.examples[0].zh);break}
+   frame(`<h2>${key?`<span lang="zh-Hans">${esc(key)}</span> · `:''}${esc(step.gloss.charAt(0).toUpperCase()+step.gloss.slice(1))}</h2><div class="lp-examples">${step.examples.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}">${tokenRow(x.tokens)}<span>${englishWithUse(x.english)}</span></button>`).join('')}</div>${fixed?'<p>The marked word is the pattern. Change the others to say something else.</p>':''}`,big('My turn'));onGo();say(step.examples[0].zh);break}
   case 'check':{
    const e=step.exercise;
-   frame(`<p class="lp-label">Check</p>${e.display?`<p class="lp-display" lang="zh-Hans">${esc(e.display)}</p>`:''}<h2>${esc(e.prompt)}</h2>${choices((e.choices??[]).map(c=>[c,esc(c)] as const))}`);
+   frame(`${e.display?`<p class="lp-display" lang="zh-Hans">${esc(e.display)}</p>`:''}<h2>${esc(e.prompt)}</h2>${choices((e.choices??[]).map(c=>[c,esc(c)] as const))}`);
    choose(e.answers[0],(firstTry,response)=>{void host.record(e,response,false,Date.now()-started);carryOn(esc(e.explanation??''))});break}
   case 'context':{
-   frame(`<p class="lp-label">In a sentence</p><h2>The words in use</h2><div class="lp-examples">${step.lines.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}"><span class="lp-zh" lang="zh-Hans">${esc(x.zh).replace(esc(x.word),`<mark class="lp-hit">${esc(x.word)}</mark>`)}</span><span>${esc(x.english)}</span></button>`).join('')}</div><p class="small">Tap a sentence to hear it.</p>`,big('Got it'));onGo();say(step.lines[0].zh);break}
+   frame(`<h2>In a sentence</h2><div class="lp-examples">${step.lines.map(x=>`<button type="button" class="lp-example" data-say="${esc(x.zh)}"><span class="lp-zh" lang="zh-Hans">${esc(x.zh).replace(esc(x.word),`<mark class="lp-hit">${esc(x.word)}</mark>`)}</span><span>${esc(x.english)}</span></button>`).join('')}</div><p class="small">Tap a sentence to hear it.</p>`,big('Got it'));onGo();say(step.lines[0].zh);break}
   case 'build':case 'gap':{
    const x=step.sentence,e=step.exercise,gap=step.kind==='gap'?step:undefined;
    const solution=gap?[x.tokens[gap.at].form]:x.tokens.map(t=>t.form),whole=solution.join('');

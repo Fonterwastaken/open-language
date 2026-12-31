@@ -68,15 +68,13 @@ export function poster(id:string){
 }
 
 /** The lesson's first words on a card, so the picture shows what will be learnt. */
-export function heroArt(id:string,words:{form:string;pinyin:string}[]):{html:string;bg:string;fg:string}{
- const a=artFor(id);const picked:{form:string;pinyin:string}[]=[];let count=0;
+/** The Today hero: up to three words in plain ink on the surface. No poster, no tilt, no sun. */
+export function heroArt(_id:string,words:{form:string;pinyin:string}[]):{html:string;bg:string;fg:string}{
+ const picked:{form:string;pinyin:string}[]=[];let count=0;
  for(const w of words){const n=Array.from(w.form).length;if(!Array.from(w.form).every(isHan)||count+n>4)continue;picked.push(w);count+=n;if(picked.length===3)break}
- const chars=picked.flatMap(w=>Array.from(w.form)),size=chars.length>3?58:chars.length>2?68:84,gap=picked.length>1?14:0;
- const width=chars.length*size+(picked.length-1)*gap,cardW=Math.max(196,width+48),x0=(cardW-width)/2;
- let x=x0;
- const inner=picked.map(w=>{const list=Array.from(w.form),span=list.length*size;const out=`<text x="${x+span/2}" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="${CREAM}">${esc(w.pinyin)}</text>`+list.map((c,i)=>mark(c,x+i*size,70,size,INK)).join('');x+=span+gap;return out}).join('');
- const card=picked.length?`<g transform="translate(${(358-cardW)/2} 46) rotate(-4 ${cardW/2} 82)"><rect x="7" y="10" width="${cardW}" height="170" rx="22" fill="${INK}" opacity=".22"/><rect width="${cardW}" height="170" rx="22" fill="${CREAM}"/><path d="M0 22Q0 0 22 0H${cardW-22}Q${cardW} 0 ${cardW} 22V54H0Z" fill="${INK}"/>${inner}</g>`:`<g transform="translate(78 14) scale(1.350)">${motifs[a.motif](a.bg)}</g>`;
- return {bg:a.bg,fg:a.bg===INDIGO||a.bg===PLUM?CREAM:INK,html:`<span class="art hero-art" aria-hidden="true"><svg viewBox="0 0 358 250" preserveAspectRatio="xMidYMid slice"><rect width="358" height="250" fill="${a.bg}"/>${mark(a.char,150,-58,290,shade(a.bg),8)}<circle cx="48" cy="40" r="24" fill="${a.bg===SUN?RED:SUN}"/>${card}${picked.length&&cardW<=220?`<g transform="translate(282 160) scale(.55)">${motifs[a.motif==='badge'?'cup':a.motif](a.bg)}</g>`:''}</svg></span>`};
+ if(!picked.length)return {bg:'var(--surface)',fg:'var(--ink)',html:''};
+ const cells=picked.map(w=>`<span class="calm-word"><b lang="zh-Hans">${esc(w.form)}</b><small>${esc(w.pinyin)}</small></span>`).join('');
+ return {bg:'var(--surface)',fg:'var(--ink)',html:`<span class="art hero-art calm" aria-hidden="true">${cells}</span>`};
 }
 
 /** A wide strip for a situation inside a lesson. */

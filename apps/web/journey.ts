@@ -79,13 +79,20 @@ export function weekCard(practised:ReadonlySet<string>,now=new Date()){
 const date=(day:number)=>new Date(day).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'});
 /** Words so far, one column a practised day: written under known under seen. */
 function growth(days:readonly JourneyDay[]){
- const met=new Set<string>(),knew=new Set<string>(),wrote=new Set<string>();
- const columns=days.map(d=>{d.met.forEach(w=>met.add(w));d.knew.forEach(w=>knew.add(w));d.wrote.forEach(w=>wrote.add(w));
-  const write=wrote.size,know=[...knew].filter(w=>!wrote.has(w)).length;return {day:d.day,write,know,seen:met.size-write-know,total:met.size}}).slice(-14);
+ /* the last fourteen calendar days, so a day with nothing new still has a place on the axis */
+ const midnight=new Date().setHours(0,0,0,0),fortnight:number[]=[];
+ for(let i=13;i>=0;i--){const d=new Date(midnight);d.setDate(d.getDate()-i);fortnight.push(d.getTime())}
+ const sorted=[...days].sort((a,b)=>a.day-b.day),met=new Set<string>(),knew=new Set<string>(),wrote=new Set<string>();
+ let at=0;
+ const columns=fortnight.map(day=>{
+  while(at<sorted.length&&sorted[at].day<=day){const d=sorted[at++];d.met.forEach(w=>met.add(w));d.knew.forEach(w=>knew.add(w));d.wrote.forEach(w=>wrote.add(w))}
+  const write=wrote.size,know=[...knew].filter(w=>!wrote.has(w)).length;
+  return {day,write,know,seen:met.size-write-know,total:met.size};
+ });
  const peak=Math.max(1,...columns.map(c=>c.total));
  const seg=(cls:string,n:number)=>n?`<i class="${cls}" style="height:${(100*n/peak).toFixed(1)}%"></i>`:'';
- const today=new Date().setHours(0,0,0,0),short=(day:number)=>day===today?'Today':new Date(day).toLocaleDateString('en',{day:'numeric',month:'short'});
- return `<p class="small">Words you have met, day by day</p><ol class="growth" aria-label="Words over your practice days">${columns.map(c=>`<li aria-label="${esc(date(c.day))}: ${c.total} words, ${c.know} known, ${c.write} written"><em aria-hidden="true">${c.total}</em><span aria-hidden="true">${seg('seen',c.seen)}${seg('know',c.know)}${seg('write',c.write)}</span><small aria-hidden="true">${esc(short(c.day))}</small></li>`).join('')}</ol>`;
+ const today=new Date().setHours(0,0,0,0),short=(day:number)=>String(new Date(day).getDate());
+ return `<p class="small">Words you have met, day by day</p><ol class="growth" aria-label="Words over your practice days">${columns.map(c=>`<li aria-label="${esc(date(c.day))}: ${c.total} words, ${c.know} known, ${c.write} written"><em aria-hidden="true">${c.total||''}</em><span aria-hidden="true">${seg('seen',c.seen)}${seg('know',c.know)}${seg('write',c.write)}</span><small aria-hidden="true">${esc(short(c.day))}</small></li>`).join('')}</ol>`;
 }
 const list=(label:string,words:readonly string[],cls:string)=>words.length?`<p><small>${label}</small><span class="chips">${words.slice(0,24).map(w=>`<button type="button" class="wchip ${cls}" data-explore="${esc(w)}" lang="zh-Hans">${esc(w)}</button>`).join('')}${words.length>24?`<small>+${words.length-24}</small>`:''}</span></p>`:'';
 export function journeyMarkup(path:LearningPath,days:readonly JourneyDay[]){
