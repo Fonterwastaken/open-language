@@ -178,8 +178,10 @@ const tried=(state:LearnerState,id:string)=>(state[id]?.attempts??0)>0;
 export const lessonTaken=(state:LearnerState,competencyIds:readonly string[])=>competencyIds.every(id=>tried(state,id));
 
 /** The script for a lesson, or nothing if the course cannot stage it yet.
- * `hard` trades tapping and choosing for writing from memory. */
-export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:boolean,read:ReadonlySet<string>=new Set(),now=Date.now(),hard=false):LessonScript|undefined{
+ * `hard` trades tapping and choosing for writing from memory. `brief` is for a learner
+ * who has left the last two lessons unfinished: fewer checks and reviews, no scene or
+ * context step, so the lesson is something they can finish. */
+export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:boolean,read:ReadonlySet<string>=new Set(),now=Date.now(),hard=false,brief=false):LessonScript|undefined{
  if(!/^(cmn|zh)(-|$)/i.test(pack.targetLanguage))return undefined;
  const lesson=lessons(pack).find(l=>l.id===lessonId);if(!lesson)return undefined;
  /* every word of the course, to offer wrong answers from */
@@ -223,7 +225,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* words met before that are not yet written from memory come back first, then what is due */
  const open=known.filter(id=>wordOf(pack,id)&&meaningCheck(pack,id)&&!courseDemonstrated(pack,state,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0)).slice(0,REVIEW_LEAST);
  /* a lesson that brings new words keeps its review short, so the new words get the room */
- const reviewCap=words.length?REVIEW_LEAST:REVIEW_MOST;
+ const reviewCap=brief?Math.min(2,words.length?REVIEW_LEAST:REVIEW_MOST):words.length?REVIEW_LEAST:REVIEW_MOST;
  const due=dueForReview(pack,state,[...lesson.competencyIds,...open],now).slice(0,Math.max(0,reviewCap-open.length));
  const recent=known.filter(id=>!open.includes(id)&&!due.includes(id)&&wordOf(pack,id)&&meaningCheck(pack,id)).sort((a,b)=>(state[a].lastAt??0)-(state[b].lastAt??0));
  [...open,...due,...recent.slice(0,Math.max(0,REVIEW_LEAST-open.length-due.length))].forEach((id,i)=>{
@@ -259,9 +261,9 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  /* the course words taught up to this lesson, in course order: a sentence may use only these */
  const taughtBefore=new Set(lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).flatMap(id=>wordOf(pack,id)?.form??[]));
  const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
- if(context.length)steps.push({kind:'context',lines:context});
- const scene=scenes[lessonId];if(scene)steps.push({kind:'scene',scene,typed:hard});
- checks.slice(0,6).forEach(exercise=>steps.push({kind:'check',exercise}));
+ if(context.length&&!brief)steps.push({kind:'context',lines:context});
+ const scene=scenes[lessonId];if(scene&&!brief)steps.push({kind:'scene',scene,typed:hard});
+ checks.slice(0,brief?3:6).forEach(exercise=>steps.push({kind:'check',exercise}));
  /* readings are not part of a lesson: they open from the Reading page, once their words are met */
  return {lessonId,title:lesson.title,words,steps};
 }

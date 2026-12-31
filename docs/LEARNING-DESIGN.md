@@ -36,6 +36,15 @@ Human review: required before any change to learner-facing content, and before a
 5. **Calmer type.** The rounded display face is replaced by the system UI face. No weight is above 600. Body labels use 500.
 6. **Graph nodes drag.** Dragging a node moves it; linked nodes follow on a spring. Dragging empty space still pans.
 
+## Adaptive rules
+
+Two rules adapt the course to the learner's own record. Both are heuristics, with thresholds chosen by hand. Neither is calibrated.
+
+- **Fading the tiles.** New words are written as character tiles to tap until the learner gets five recall answers in a row right, typed without help. Then they are typed. A miss, or an answer given with help, brings the tiles back at once. One response never moves the level forward. Only first-try answers count. Basis: gradual release of support is a common instructional principle (theory). Challenge still types from the start.
+- **Brief lessons.** After two unfinished lessons in a row, the next lesson has at most three checks and two reviews, and no scene or context step. A finished lesson ends the rule. Basis: a lesson the learner cannot finish teaches less than one they can (theory). The signal is whether the learner finished, not how well they answered.
+
+Both rules run inside the release gates. Both are visible: the settings say when typing comes on, and a brief lesson looks like any other.
+
 ## Predictions, untested
 
 These are predictions, written before any data exists. Each needs a registered study before it counts as evidence.
@@ -43,6 +52,8 @@ These are predictions, written before any data exists. Each needs a registered s
 - P1: learners who see the origin card for a new character recall it more often one day later than learners without the card. Null or reversed result is possible. Registration needed.
 - P2: readings with at most one new word per text are finished more often than the old texts. Registration needed.
 - P3: showing the five-level colour does not lower return rate. This guards against the progress view making learners quit. Registration needed.
+- P4: learners whose tiles fade under the rule recall words in typing better one day later than learners kept on tiles. Registration needed.
+- P5: after a brief lesson, the next lesson is finished more often than after a full lesson, for learners who had two unfinished lessons. Registration needed.
 
 ## Limitations
 

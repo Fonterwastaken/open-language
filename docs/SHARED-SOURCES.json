@@ -148,7 +148,8 @@
     "packages/learner-experience/src/tones.ts",
     "packages/learner-experience/src/vocabulary.ts",
     "packages/learner-experience/src/word-graph.ts",
-    "packages/learner-experience/src/word-strength.ts"
+    "packages/learner-experience/src/word-strength.ts",
+    "packages/learner-experience/src/scaffold-ladder.ts"
   ],
   "canonicalByPackage": {
     "language-ir": "open-language-core",

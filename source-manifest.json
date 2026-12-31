@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "originalSourceModules": 64,
-  "addedSourceModules": 54,
-  "totalSourceModules": 118,
+  "addedSourceModules": 55,
+  "totalSourceModules": 119,
   "files": {
     "packages/language-intelligence/src/assignments.ts": "c39f204350e105c7ea57ccae5758712b0b7d0e19a043fa56a50c4f8925a92c75",
     "packages/language-intelligence/src/competency.ts": "8db61e17807884903ad9664ef40eb45f33f5726801c73f4f62e4255d671c894b",
@@ -54,7 +54,7 @@
     "packages/learner-experience/src/learning-path.ts": "cc6126dc277d752c64fc9db90d28748bfba7420a8ef45c9a62f5d7b66844de97",
     "packages/learner-experience/src/learning-profile.ts": "44c51a6ddc12834c31bd36236bcb15840e32e6c046d061b70d74aa57380cdb74",
     "packages/learner-experience/src/lesson-content.ts": "0c5c7cc7dee73907d2ea133d107a94faf8173ae5c4940bef231499f8b98f4dca",
-    "packages/learner-experience/src/lesson-script.ts": "ca0ba0ff17a55975202048a010b35bf88d3419152ae3fd5007bffa051aa17f8e",
+    "packages/learner-experience/src/lesson-script.ts": "cbd0d636614c9ccbaf10d32265dc647c6d6cb473c5fc6e47ef2db187944d039c",
     "packages/learner-experience/src/lexical-acquisition.ts": "7aa0bc4b6e8f7ca38ff2fe4cb204d0d8e8cc02ff7bdcc9b069ec535d4ab626df",
     "packages/learner-experience/src/meaning-contrasts.ts": "4e671c186b3db9197e7f1574bed4d92a9f1aacc390cc84aa73b20b4e9cf1434f",
     "packages/learner-experience/src/missions.ts": "d1a7952d300854491dd13b07f8323e07d0db26ba9482023d3a7e6080bf9bc2f3",
@@ -73,6 +73,7 @@
     "packages/learner-experience/src/repair-followups.ts": "877acf76ecbd13106017de74d7c879d61d3ec7ab2ba180521c7cd3ef7c980865",
     "packages/learner-experience/src/repair-knowledge-map.ts": "94135e7528749f1c6a9227010e318b5c888b3066ca564b5403995fc5f8257aed",
     "packages/learner-experience/src/repair-loop.ts": "1c4255395427e480c790fdbb44ca6a9abfe67d100271f4b0e9ff3a9fb4b497a4",
+    "packages/learner-experience/src/scaffold-ladder.ts": "c96ea60a318dd49bd9e18be192a542a2834e46798fa87687e5555be75876c988",
     "packages/learner-experience/src/session-mission.ts": "37ef607ac5065c20b6a0121c7eb0c1068639ea46b25d66447fcfb8925980d803",
     "packages/learner-experience/src/speaking.ts": "956e93e9825938cc5d24bd4a42004250738ecdec4df023e9400e80ded464c556",
     "packages/learner-experience/src/study-control.ts": "381f661c90b169abe56e63c940dd8a769d9f752afa86e8c27bd8a97e554f3493",
