@@ -4,7 +4,7 @@ import {todayScreen,progressScreen,tian,placesScreen,placeCard,vocabularyHeader,
 import {poster,heroArt,banner,cover,topicArt,hydrateGlyphs} from './art.js';
 import {toneSyllables} from '../../packages/learner-experience/src/tones.js';
 import {characterSky,mapMarkup,bindMap} from './map.js';
-import {nextReadingCard,readingPathScreen,bindReadingPath,openReader,charactersRead,type Pace} from './reading-path.js';
+import {nextReadingCard,unlockBanner,readingPathScreen,bindReadingPath,openReader,charactersRead,type Pace} from './reading-path.js';
 import {readingPath,nextText,isPathText,pathTokens} from '../../packages/learner-experience/src/path-reading.js';
 import {pickNote,noteFor,type GrammarNote} from '../../packages/learner-experience/src/grammar-notes.js';
 import {promptCard} from '../../packages/learner-experience/src/prompt-card.js';
@@ -608,7 +608,7 @@ function home(){
  app.innerHTML=todayScreen({goalReached:day.goalReached,title:recommendation.title,description:words.length?`${words.length} ${words.length===1?'word':'words'}${reviewNote()} · about ${prefs.minutes} minutes`:recommendation.description,action:recommendation.action,art:heroArt(moduleId,words),
   todayMinutes:day.todayMinutes,minutes:prefs.minutes,streak:dayStreak(),
   journey:j.guidedCourse?pathCard(road)+wordsCard(road.words)+(j.events.length?weekCard(validDays()):'')+(cloudReady&&!cloudId&&j.events.length?'<button type="button" class="save-card" id="account-entry"><strong>Your progress is only on this device</strong><small>Save it to carry on from your phone or computer ›</small></button>':''):'',
-  repair:repairPanel(),error:saveNotice||j.error,reading:hasPath()&&!starting?nextReadingCard(pack,pathSteps(),lessonForText):''});
+  repair:repairPanel(),error:saveNotice||j.error,reading:hasPath()&&!starting?(unlockBanner(pathSteps())||nextReadingCard(pack,pathSteps(),lessonForText)):''});
  on('start',()=>start(starting?'placement':'practice'));accountEntry();bindCourseActions();bindRepairActions();bindReadingPath(app,openPathText);
 }
 function speakingHistory(){try{return validateSpeakingHistory(pack,historyJournal?.list<SpeakingAttempt>('speaking')??[])}catch{return []}}

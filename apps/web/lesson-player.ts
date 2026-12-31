@@ -149,6 +149,12 @@ export function openLesson(host:LessonHost){
     :`<li><b lang="zh-Hans">${esc(c.char)}</b><span><strong>${esc(c.pinyin)} · ${esc(c.meaning)}</strong><small>${esc(c.parts||'No picture is recorded for this one')}</small></span></li>`).join('');
    frame(`<p class="lp-label">${looked?'Why it looks like this':'What each part means'}</p><h2 lang="zh-Hans">${esc(w.form)}</h2><p class="lp-what">${esc(w.gloss)}</p><ul class="lp-origins">${rows}</ul>${looked?'<p class="small">Learning aids from the source dictionary, not checked history.</p>':''}`,big('Got it'));
    onGo();say(w.form);break}
+  case 'tones':{
+   /* the same sound in four tones: hear one, pick its tone. The meaning comes after the answer. */
+   const [zh,py,en]=TONES[step.tone];
+   frame(`<p class="lp-label">Hear the tone</p><h2>Same sound, four tones</h2><p>Listen, then pick the tone you heard.</p>${listenButton(zh,'Play again')}${choices(TONES.map(([,p,e],n)=>[String(n),`${contour(n)}<strong>${p}</strong><small>${e}</small>`] as const))}`);
+   choose(String(step.tone),()=>carryOn(`<strong lang="zh-Hans">${zh}</strong><span>${py} · ${en}</span>`));
+   say(zh);break}
   case 'listen':
    frame(`<h2>What did you hear?</h2>${listenButton(step.word.form,'Play again')}${choices(step.options.map(o=>[o.form,esc(o.gloss)] as const))}`);
    choose(step.word.form,()=>carryOn(`<strong lang="zh-Hans">${esc(step.word.form)}</strong><span>${esc(step.word.pinyin)} · ${esc(step.word.gloss)}</span>`));say(step.word.form);break;

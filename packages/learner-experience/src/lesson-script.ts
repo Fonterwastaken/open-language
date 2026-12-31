@@ -15,6 +15,7 @@ export type Step=
  |{kind:'sounds'}|{kind:'ear'}|{kind:'writing'}
  |{kind:'meet';word:Word}
  |{kind:'listen';word:Word;options:Word[]}
+ |{kind:'tones';tone:number}
  |{kind:'origin';word:Word}
  |{kind:'match';words:Word[]}
  |{kind:'read';word:Word;exercise:Exercise;review:boolean}
@@ -154,6 +155,14 @@ function tiles(answer:string,others:readonly string[],seed:number){
  return all.map((c,i)=>({c,k:(i*7+seed*3)%all.length*all.length+i})).sort((a,b)=>a.k-b.k).map(x=>x.c);
 }
 
+/** The syllables of a pinyin reading, without tone marks or tone numbers: 'nǐ hǎo' → ['ni','hao']. */
+export function bareSyllables(pinyin:string){return pinyin.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').replace(/[1-5]/gu,'').toLowerCase().split(/\s+/u).filter(Boolean)}
+/** Taught words that share a syllable with this word but read it in another tone. The fairest
+ * wrong answers to hear: the sound is nearly the same and only the tone decides. */
+export function toneContrasts(word:Word,from:readonly Word[]){
+ const mine=new Set(bareSyllables(word.pinyin));
+ return from.filter(w=>w.form!==word.form&&w.pinyin!==word.pinyin&&bareSyllables(w.pinyin).some(x=>mine.has(x)));
+}
 export const lessons=(pack:Pack)=>(pack.learningContent?.curriculum??[]).flatMap(m=>m.lessons);
 /** How many words one lesson brings back at most, and at least once there are some. */
 export const REVIEW_MOST=8;
@@ -212,6 +221,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  if(!words.length&&!patterns.length&&!checks.length)return undefined;
  words.forEach(word=>{word.links=wordLinks(pack,unitOf.get(word.competencyId)!,metUnits)});
  const pool=[...words,...known.flatMap(id=>wordOf(pack,id)??[])];
+ const taught=lessons(pack).slice(0,lessons(pack).indexOf(lesson)+1).flatMap(l=>l.competencyIds).flatMap(id=>wordOf(pack,id)??[]);
  const spare=[...pool,...lessons(pack).flatMap(l=>l.competencyIds).slice(0,12).flatMap(id=>wordOf(pack,id)??[])];
  const others=(word:Word)=>[...new Map(spare.filter(w=>w.gloss!==word.gloss&&w.form!==word.form).map(w=>[w.form,w])).values()];
  const choiceTiles=(word:Word,i:number)=>tiles(word.form,turned(others(word),i).map(w=>w.form),i+1);
@@ -239,7 +249,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  words.forEach(word=>steps.push({kind:'meet',word}));
  /* at most two origin cards a lesson. The first word's comes before any hearing, so no word is heard straight after its own card */
  words.slice(0,1).filter(w=>w.characters.length).forEach(word=>steps.push({kind:'origin',word}));
- words.forEach((word,i)=>{if(i>0)steps.push({kind:'listen',word,options:pick(word,turned(words.filter(w=>w!==word),i-1).concat(others(word)),i)})});
+ words.forEach((word,i)=>{if(i>0)steps.push({kind:'listen',word,options:pick(word,[...new Map([...toneContrasts(word,taught),...turned(words.filter(w=>w!==word),i-1),...others(word)].map(w=>[w.form,w] as const)).values()],i)})});
  words.slice(1).filter(explained).slice(0,1).forEach(word=>steps.push({kind:'origin',word}));
  /* the words are written from memory before any other step asks about them; pairing them is dropped, as writing covers it */
  const wroteNow=words.slice(0,hard?8:4);
@@ -263,6 +273,7 @@ export function lessonScript(pack:Pack,lessonId:string,state:LearnerState,first:
  const context=words.flatMap(word=>{const line=contextLine(pack,word.competencyId,taughtBefore);return line?[{word:word.form,...line}]:[]}).slice(0,4);
  if(context.length&&!brief)steps.push({kind:'context',lines:context});
  const scene=scenes[lessonId];if(scene&&!brief)steps.push({kind:'scene',scene,typed:hard});
+ if(/^tone-/u.test(lesson.id))steps.push({kind:'tones',tone:lessons(pack).indexOf(lesson)%4});
  checks.slice(0,brief?3:6).forEach(exercise=>steps.push({kind:'check',exercise}));
  /* readings are not part of a lesson: they open from the Reading page, once their words are met */
  return {lessonId,title:lesson.title,words,steps};
